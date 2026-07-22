@@ -4,6 +4,8 @@ class_name Taskbar
 static var TaskbarNode: Taskbar = null
 
 @onready var button_container: HBoxContainer = $HBoxContainer
+@onready var start_button: Button = $HBoxContainer/StartButton
+@onready var start_menu: Panel = $StartMenu
 
 var open_windows: Dictionary = {}
 
@@ -15,6 +17,33 @@ func _exit_tree() -> void:
 	if TaskbarNode == self:
 		TaskbarNode = null
 
+func _ready() -> void:
+	# Ensure the start menu is hidden when the game starts
+	if start_menu:
+		start_menu.hide()
+		
+	if start_button:
+		start_button.pressed.connect(_on_start_button_pressed)
+
+func _input(event: InputEvent) -> void:
+	# Auto-close the start menu if the user clicks anywhere else on the screen
+	if event is InputEventMouseButton and event.pressed:
+		if start_menu and start_menu.visible:
+			var global_mouse: Vector2 = event.global_position
+			
+			var clicked_in_menu: bool = start_menu.get_global_rect().has_point(global_mouse)
+			var clicked_in_button: bool = start_button.get_global_rect().has_point(global_mouse)
+			
+			# If we didn't click inside the menu, and we didn't click the start button itself
+			if not clicked_in_menu and not clicked_in_button:
+				start_menu.hide()
+
+func _on_start_button_pressed() -> void:
+	if start_menu:
+		start_menu.visible = not start_menu.visible
+		if start_menu.visible:
+			start_menu.move_to_front()
+
 func register_window(window: ComputerWindow, window_title: String = "New Window") -> void:
 	var btn: Button = Button.new()
 	btn.text = window_title
@@ -25,6 +54,7 @@ func register_window(window: ComputerWindow, window_title: String = "New Window"
 	
 	btn.pressed.connect(_on_taskbar_button_pressed.bind(window))
 	
+	# Because StartButton is the first child, new buttons will naturally populate to its right
 	button_container.add_child(btn)
 	open_windows[window] = btn
 

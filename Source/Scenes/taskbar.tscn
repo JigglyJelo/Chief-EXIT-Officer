@@ -20,3 +20,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 5
+
+[node name="StartButton" type="Button" parent="HBoxContainer" unique_id=487716165]
+layout_mode = 2
+text = "Start"
+
+[node name="StartMenu" type="Panel" parent="." unique_id=749492194]
+layout_mode = 0
+offset_top = -327.0
+offset_right = 178.0
+
+[node name="VBoxContainer" type="HFlowContainer" parent="StartMenu" unique_id=307522117]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="StartMenu/VBoxContainer" unique_id=479824256]
+layout_mode = 2
+text = "App"

@@ -37,6 +37,7 @@ func _ready() -> void:
 	if close_btn:
 		close_btn.pressed.connect(_on_close_pressed)
 
+	# Automatically register using the static Taskbar variable
 	if Taskbar.TaskbarNode != null:
 		Taskbar.TaskbarNode.register_window(self, window_title)
 
