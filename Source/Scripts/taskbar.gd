@@ -44,6 +44,29 @@ func _on_start_button_pressed() -> void:
 		if start_menu.visible:
 			start_menu.move_to_front()
 
+func launch_or_focus_app(app_scene: PackedScene, app_title: String) -> void:
+	for window: ComputerWindow in open_windows:
+		if window.window_title == app_title:
+			if window.is_minimized:
+				window.toggle_minimize()
+			window.move_to_front()
+			start_menu.hide()
+			return
+			
+	if app_scene != null:
+		var new_window: ComputerWindow = app_scene.instantiate() as ComputerWindow
+		new_window.window_title = app_title
+		
+		get_parent().add_child(new_window)
+		
+		var screen_size: Vector2 = get_viewport_rect().size
+		var window_size: Vector2 = new_window.get_size()
+		var center_position: Vector2 = (screen_size / 2.0) - (window_size / 2.0)
+		
+		new_window.set_global_position(center_position)
+		
+		start_menu.hide()
+
 func register_window(window: ComputerWindow, window_title: String = "New Window") -> void:
 	var btn: Button = Button.new()
 	btn.text = window_title

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ba16v3yy7oy17"]
 
 [ext_resource type="Script" uid="uid://bdngqyvu43kk6" path="res://Source/Scripts/taskbar.gd" id="1_k676f"]
+[ext_resource type="Script" uid="uid://1ryl0o1celyo" path="res://Source/Scripts/app_launcher.gd" id="2_rlqra"]
+[ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="3_mm80r"]
 
 [node name="Taskbar" type="Panel" unique_id=1680170918]
 anchors_preset = 12
@@ -27,10 +29,10 @@ text = "Start"
 
 [node name="StartMenu" type="Panel" parent="." unique_id=749492194]
 layout_mode = 0
-offset_top = -327.0
-offset_right = 178.0
+offset_top = -470.0
+offset_right = 488.0
 
-[node name="VBoxContainer" type="HFlowContainer" parent="StartMenu" unique_id=307522117]
+[node name="HFlowContainer" type="HFlowContainer" parent="StartMenu" unique_id=307522117]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,6 +40,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="StartMenu/VBoxContainer" unique_id=479824256]
+[node name="Button" type="Button" parent="StartMenu/HFlowContainer" unique_id=479824256]
 layout_mode = 2
 text = "App"
+script = ExtResource("2_rlqra")
+app_scene = ExtResource("3_mm80r")
+app_title = "App"
