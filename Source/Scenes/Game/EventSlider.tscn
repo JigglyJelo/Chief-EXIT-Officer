@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dcytn8ex0id6g"]
+[gd_scene format=3 uid="uid://cuw7kqx7fp5k3"]
 
 [ext_resource type="Script" uid="uid://cutjed1se23x" path="res://Source/Scripts/Game/Events/event_slider.gd" id="1_n6l28"]
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_xi2l7"]
