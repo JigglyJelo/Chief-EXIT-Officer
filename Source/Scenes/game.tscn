@@ -7,7 +7,7 @@
 
 [node name="GameScene" type="Node" unique_id=2093587990]
 script = ExtResource("1_fpa02")
-stock_chart_points = Array[int]([0, 20, 0, -20])
+stock_chart_points = Array[int]([0, 20, 0, -20, -50, 100, -20])
 
 [node name="Taskbar" parent="." unique_id=1680170918 instance=ExtResource("3_f45ob")]
 
