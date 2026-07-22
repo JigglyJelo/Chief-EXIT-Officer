@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ba16v3yy7oy17"]
+
+[ext_resource type="Script" uid="uid://bdngqyvu43kk6" path="res://Source/Scripts/taskbar.gd" id="1_k676f"]
+
+[node name="Taskbar" type="Panel" unique_id=1680170918]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -95.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_k676f")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1476414873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 5

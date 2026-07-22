@@ -2,8 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_84uv8"]
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_nt8ns"]
+[ext_resource type="PackedScene" uid="uid://ba16v3yy7oy17" path="res://Source/Scenes/taskbar.tscn" id="3_f45ob"]
 
 [node name="GameScene" type="Node" unique_id=2093587990]
+
+[node name="Taskbar" parent="." unique_id=1680170918 instance=ExtResource("3_f45ob")]
 
 [node name="DraggableWindow" parent="." unique_id=1119667702 instance=ExtResource("1_84uv8")]
 
