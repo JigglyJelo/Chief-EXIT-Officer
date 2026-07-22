@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_nt8ns"]
 [ext_resource type="PackedScene" uid="uid://ba16v3yy7oy17" path="res://Source/Scenes/taskbar.tscn" id="3_f45ob"]
+[ext_resource type="PackedScene" uid="uid://bdb4n1ialhy13" path="res://Source/Scenes/Game/background.tscn" id="4_fpa02"]
 
 [node name="GameScene" type="Node" unique_id=2093587990]
 
@@ -22,3 +23,5 @@ offset_right = 411.0
 offset_bottom = 211.0
 theme = ExtResource("1_nt8ns")
 text = "LETS GET THEM BOYSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+
+[node name="Background" parent="." unique_id=786871488 instance=ExtResource("4_fpa02")]

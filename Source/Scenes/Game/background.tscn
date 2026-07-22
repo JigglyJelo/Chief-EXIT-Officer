@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bdb4n1ialhy13"]
+
+[ext_resource type="Texture2D" uid="uid://c5lsip2wlc0o8" path="res://Assets/Images/Backgrounds/HillBackground.png" id="1_bt7tg"]
+[ext_resource type="Script" uid="uid://d1ox2ii4utab8" path="res://Source/Scripts/Game/background.gd" id="2_l308b"]
+
+[node name="Background" type="CanvasLayer" unique_id=1768311917]
+layer = -1
+script = ExtResource("2_l308b")
+textures = Array[Texture2D]([ExtResource("1_bt7tg")])
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1858855916]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
