@@ -1,0 +1,78 @@
+[gd_resource type="Theme" format=3 uid="uid://bnmlsx3j1q3cq"]
+
+[ext_resource type="Texture2D" uid="uid://m6vsg4s5iw6h" path="res://Assets/Misc/UI.png" id="1_tluy8"]
+[ext_resource type="FontFile" uid="uid://blbe872sjkjvc" path="res://Assets/Font/Barlow-Black.ttf" id="2_nor2t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nor2t"]
+atlas = ExtResource("1_tluy8")
+region = Rect2(64, 192, 128, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tluy8"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+texture = SubResource("AtlasTexture_nor2t")
+texture_margin_left = 64.0
+texture_margin_right = 64.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_407i0"]
+atlas = ExtResource("1_tluy8")
+region = Rect2(64, 64, 128, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4gi4u"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+texture = SubResource("AtlasTexture_407i0")
+texture_margin_left = 64.0
+texture_margin_right = 64.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84uv8"]
+atlas = ExtResource("1_tluy8")
+region = Rect2(64, 0, 128, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nt8ns"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+texture = SubResource("AtlasTexture_84uv8")
+texture_margin_left = 64.0
+texture_margin_right = 64.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbo8u"]
+atlas = ExtResource("1_tluy8")
+region = Rect2(64, 128, 128, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_407i0"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+texture = SubResource("AtlasTexture_wbo8u")
+texture_margin_left = 64.0
+texture_margin_right = 64.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tluy8"]
+atlas = ExtResource("1_tluy8")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nor2t"]
+texture = SubResource("AtlasTexture_tluy8")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/fonts/font = ExtResource("2_nor2t")
+Button/styles/disabled = SubResource("StyleBoxTexture_tluy8")
+Button/styles/hover = SubResource("StyleBoxTexture_4gi4u")
+Button/styles/normal = SubResource("StyleBoxTexture_nt8ns")
+Button/styles/pressed = SubResource("StyleBoxTexture_407i0")
+Label/fonts/font = ExtResource("2_nor2t")
+Panel/styles/panel = SubResource("StyleBoxTexture_nor2t")

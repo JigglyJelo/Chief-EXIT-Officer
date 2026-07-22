@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://d83x1qniosym"]
 
+[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_nt8ns"]
+
 [node name="GameScene" type="Node" unique_id=2093587990]
 
 [node name="Label" type="Label" parent="." unique_id=1608727549]
@@ -8,3 +10,12 @@ offset_top = 237.0
 offset_right = 567.0
 offset_bottom = 260.0
 text = "WOW A GAME"
+
+[node name="Button" type="Button" parent="Label" unique_id=1761499891]
+layout_mode = 0
+offset_left = -42.0
+offset_top = 59.0
+offset_right = 411.0
+offset_bottom = 211.0
+theme = ExtResource("1_nt8ns")
+text = "LETS GET THEM BOYSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
