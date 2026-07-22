@@ -94,10 +94,11 @@ func _input(event: InputEvent) -> void:
 			if get_global_rect().has_point(event.position):
 				var localMousePos: Vector2 = event.position - get_global_position()
 				
+				# Ignore the close/minimize button area
 				if localMousePos.x > get_size().x - 50.0 and localMousePos.y < GrabThreshold:
 					return 
 				
-				get_viewport().set_input_as_handled()
+				# ALWAYS bring the window to the front when clicked, no matter where
 				move_to_front()
 				
 				var rect: Rect2 = get_global_rect()
@@ -108,6 +109,9 @@ func _input(event: InputEvent) -> void:
 				var on_bottom: bool = abs(localMousePos.y - rect.size.y) < ResizeThreshold and not is_minimized
 				
 				if on_left or on_right or on_top or on_bottom:
+					# We are resizing! NOW we consume the input.
+					get_viewport().set_input_as_handled()
+					
 					if on_right:
 						start.x = event.position.x
 						initialSize.x = get_size().x
@@ -134,9 +138,16 @@ func _input(event: InputEvent) -> void:
 						resizingTop = true
 				
 				elif localMousePos.y < GrabThreshold:
+					# We are moving the window! NOW we consume the input.
+					get_viewport().set_input_as_handled()
+					
 					start = event.position
 					initialPosition = get_global_position()
 					isMoving = true
+				
+				# NOTICE: We did NOT put set_input_as_handled() in an "else" block.
+				# If they clicked the content area, Godot will now let the event 
+				# pass through to your sliders and buttons!
 			
 		if Input.is_action_pressed("LeftMouseDown"):
 			if isMoving:

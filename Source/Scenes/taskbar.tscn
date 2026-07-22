@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://1ryl0o1celyo" path="res://Source/Scripts/app_launcher.gd" id="2_rlqra"]
 [ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="3_mm80r"]
 [ext_resource type="PackedScene" uid="uid://bpde1ufj02gvi" path="res://Source/Scenes/Windows/draggable_stock_chart.tscn" id="4_mm80r"]
+[ext_resource type="PackedScene" uid="uid://b0c73pnr4146a" path="res://Source/Scenes/Windows/settings_window.tscn" id="5_7rax1"]
 
 [node name="Taskbar" type="Panel" unique_id=1680170918]
 anchors_preset = 12
@@ -55,9 +56,9 @@ script = ExtResource("2_rlqra")
 app_scene = ExtResource("4_mm80r")
 app_title = "Stock Chart"
 
-[node name="SettingsButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=1296479451]
+[node name="SettingsButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=651222785]
 layout_mode = 2
-disabled = true
 text = "Settings"
 script = ExtResource("2_rlqra")
+app_scene = ExtResource("5_7rax1")
 app_title = "Settings"
