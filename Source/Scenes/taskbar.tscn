@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://ba16v3yy7oy17"]
 
 [ext_resource type="Script" uid="uid://bdngqyvu43kk6" path="res://Source/Scripts/taskbar.gd" id="1_k676f"]
+[ext_resource type="Texture2D" uid="uid://m6vsg4s5iw6h" path="res://Assets/Misc/UI.png" id="2_avdbb"]
 [ext_resource type="Script" uid="uid://1ryl0o1celyo" path="res://Source/Scripts/app_launcher.gd" id="2_rlqra"]
 [ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="3_mm80r"]
 [ext_resource type="PackedScene" uid="uid://bpde1ufj02gvi" path="res://Source/Scenes/Windows/draggable_stock_chart.tscn" id="4_mm80r"]
 [ext_resource type="PackedScene" uid="uid://b0c73pnr4146a" path="res://Source/Scenes/Windows/settings_window.tscn" id="5_7rax1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wr65w"]
+atlas = ExtResource("2_avdbb")
+region = Rect2(0, 192, 64, 64)
 
 [node name="Taskbar" type="Panel" unique_id=1680170918]
 anchors_preset = 12
@@ -15,6 +20,7 @@ offset_top = -95.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("1_k676f")
+icon_atlas = ExtResource("2_avdbb")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1476414873]
 layout_mode = 1
@@ -27,7 +33,7 @@ theme_override_constants/separation = 5
 
 [node name="StartButton" type="Button" parent="HBoxContainer" unique_id=487716165]
 layout_mode = 2
-text = "Start"
+icon = SubResource("AtlasTexture_wr65w")
 
 [node name="StartMenu" type="Panel" parent="." unique_id=749492194]
 layout_mode = 0
@@ -55,6 +61,7 @@ text = "Stock Chart"
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("4_mm80r")
 app_title = "Stock Chart"
+app_icon = Vector2i(0, 2)
 
 [node name="SettingsButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=651222785]
 layout_mode = 2
@@ -62,3 +69,4 @@ text = "Settings"
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("5_7rax1")
 app_title = "Settings"
+app_icon = Vector2i(0, 1)

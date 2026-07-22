@@ -7,6 +7,7 @@ signal window_minimized_toggled(window: ComputerWindow, is_minimized: bool)
 @export var window_title: String = "New Window"
 @export var ResizeThreshold: float = 5.0
 
+var icon_pos: Vector2 = Vector2(-1, -1)
 var start: Vector2 = Vector2.ZERO
 var initialPosition: Vector2 = Vector2.ZERO
 var isMoving: bool = false
@@ -39,7 +40,7 @@ func _ready() -> void:
 
 	# Automatically register using the static Taskbar variable
 	if Taskbar.TaskbarNode != null:
-		Taskbar.TaskbarNode.register_window(self, window_title)
+		Taskbar.TaskbarNode.register_window(self, window_title, icon_pos)
 
 func _on_close_pressed() -> void:
 	window_closed.emit(self)

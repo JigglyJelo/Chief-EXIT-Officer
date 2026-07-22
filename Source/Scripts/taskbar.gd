@@ -3,6 +3,10 @@ class_name Taskbar
 
 static var TaskbarNode: Taskbar = null
 
+const ICON_SIZE: Vector2 = Vector2(64.0, 64.0)
+
+@export var icon_atlas: Texture2D
+
 @onready var button_container: HBoxContainer = $HBoxContainer
 @onready var start_button: Button = $HBoxContainer/StartButton
 @onready var start_menu: Panel = $StartMenu
@@ -44,7 +48,7 @@ func _on_start_button_pressed() -> void:
 		if start_menu.visible:
 			start_menu.move_to_front()
 
-func launch_or_focus_app(app_scene: PackedScene, app_title: String) -> void:
+func launch_or_focus_app(app_scene: PackedScene, app_title: String, app_icon: Vector2i = Vector2i(-1, -1)) -> void:
 	for window: ComputerWindow in open_windows:
 		if window.window_title == app_title:
 			if window.is_minimized:
@@ -56,6 +60,7 @@ func launch_or_focus_app(app_scene: PackedScene, app_title: String) -> void:
 	if app_scene != null:
 		var new_window: ComputerWindow = app_scene.instantiate() as ComputerWindow
 		new_window.window_title = app_title
+		new_window.icon_pos = Vector2(app_icon)
 		
 		get_parent().add_child(new_window)
 		
@@ -67,11 +72,22 @@ func launch_or_focus_app(app_scene: PackedScene, app_title: String) -> void:
 		
 		start_menu.hide()
 
-func register_window(window: ComputerWindow, window_title: String = "New Window") -> void:
+func register_window(window: ComputerWindow, window_title: String = "New Window", icon_pos: Vector2 = Vector2(-1, -1)) -> void:
 	var btn: Button = Button.new()
-	btn.text = window_title
 	btn.custom_minimum_size = Vector2(120.0, 30.0)
-	
+
+	_style_taskbar_button(btn)
+
+	var icon_texture: Texture2D = _get_icon_texture(icon_pos)
+	if icon_texture:
+		btn.icon = icon_texture
+		btn.expand_icon = true
+		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+		btn.text = ""
+	else:
+		btn.text = window_title
+
 	window.window_closed.connect(_on_window_closed)
 	window.window_minimized_toggled.connect(_on_window_minimized_toggled.bind(btn))
 	
@@ -80,6 +96,40 @@ func register_window(window: ComputerWindow, window_title: String = "New Window"
 	# Because StartButton is the first child, new buttons will naturally populate to its right
 	button_container.add_child(btn)
 	open_windows[window] = btn
+	
+func _style_taskbar_button(btn: Button) -> void:
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(1.0, 1.0, 1.0, 0.06)
+	normal.set_corner_radius_all(3)
+	normal.content_margin_left = 6.0
+	normal.content_margin_right = 6.0
+	normal.content_margin_top = 3.0
+	normal.content_margin_bottom = 3.0
+
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(1.0, 1.0, 1.0, 0.12)
+
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color(0.0, 0.0, 0.0, 0.15)
+	pressed.border_width_left = 1
+	pressed.border_width_right = 1
+	pressed.border_width_top = 1
+	pressed.border_width_bottom = 1
+	pressed.border_color = Color(1.0, 1.0, 1.0, 0.15)
+
+	btn.add_theme_stylebox_override("normal", normal)
+	btn.add_theme_stylebox_override("hover", hover)
+	btn.add_theme_stylebox_override("pressed", pressed)
+	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+func _get_icon_texture(icon_pos: Vector2) -> Texture2D:
+	if icon_atlas == null or icon_pos.x < 0.0 or icon_pos.y < 0.0:
+		return null
+
+	var atlas_tex := AtlasTexture.new()
+	atlas_tex.atlas = icon_atlas
+	atlas_tex.region = Rect2(icon_pos * ICON_SIZE, ICON_SIZE)
+	return atlas_tex
 
 func _on_taskbar_button_pressed(window: ComputerWindow) -> void:
 	if window.is_minimized:
