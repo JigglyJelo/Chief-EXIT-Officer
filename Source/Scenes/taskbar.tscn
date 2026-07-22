@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="3_mm80r"]
 [ext_resource type="PackedScene" uid="uid://bpde1ufj02gvi" path="res://Source/Scenes/Windows/draggable_stock_chart.tscn" id="4_mm80r"]
 [ext_resource type="PackedScene" uid="uid://b0c73pnr4146a" path="res://Source/Scenes/Windows/settings_window.tscn" id="5_7rax1"]
+[ext_resource type="PackedScene" uid="uid://db145jgce0osv" path="res://Source/Scenes/Windows/draggable_calculator.tscn" id="6_abkdu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wr65w"]
 atlas = ExtResource("2_avdbb")
@@ -62,6 +63,14 @@ script = ExtResource("2_rlqra")
 app_scene = ExtResource("4_mm80r")
 app_title = "Stock Chart"
 app_icon = Vector2i(0, 2)
+
+[node name="CalculatorButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=535005617]
+layout_mode = 2
+text = "Calculator"
+script = ExtResource("2_rlqra")
+app_scene = ExtResource("6_abkdu")
+app_title = "Calculator"
+app_icon = Vector2i(0, 4)
 
 [node name="SettingsButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=651222785]
 layout_mode = 2

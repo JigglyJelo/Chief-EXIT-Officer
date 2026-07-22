@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://db145jgce0osv"]
+
+[ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_jamfn"]
+[ext_resource type="PackedScene" uid="uid://b86xjwjfafi3n" path="res://Source/Scenes/Game/calculator.tscn" id="2_0caic"]
+
+[node name="DraggableCalculator" unique_id=1119667702 instance=ExtResource("1_jamfn")]
+offset_bottom = -777.0
+
+[node name="Calculator" parent="VBoxContainer/ContentArea/Control" parent_id_path=PackedInt32Array(515228305) index="1" unique_id=1504554964 instance=ExtResource("2_0caic")]
+layout_mode = 1
+offset_bottom = 4.0

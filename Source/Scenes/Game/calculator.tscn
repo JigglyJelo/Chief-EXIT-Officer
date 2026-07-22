@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://b86xjwjfafi3n"]
+
+[ext_resource type="Script" uid="uid://cr41hop7r7cjy" path="res://Source/Scripts/Game/calculator.gd" id="1_udt01"]
+
+[node name="Calculator" type="Control" unique_id=1504554964]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_udt01")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=2055695521]
+layout_mode = 0
+offset_right = 221.0
+offset_bottom = 252.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1175544499]
+layout_mode = 2
+alignment = 1
+
+[node name="Display" type="Label" parent="Panel/VBoxContainer" unique_id=352244813]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="GridContainer" type="GridContainer" parent="Panel/VBoxContainer" unique_id=187916608]
+layout_mode = 2
+columns = 4
+
+[node name="7" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1213219213]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "7"
+
+[node name="8" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=876675180]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "8"
+
+[node name="9" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1575747230]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "9"
+
+[node name="Divide" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1356154242]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "/"
+
+[node name="4" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=739868594]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "4"
+
+[node name="5" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1662415613]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "5
+"
+
+[node name="6" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1580924492]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "6"
+
+[node name="Multiply" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1612968763]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "X"
+
+[node name="1" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1411882498]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "1"
+
+[node name="2" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1540201632]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "2"
+
+[node name="3" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1291303546]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "3"
+
+[node name="Subtract" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1210980807]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "-"
+
+[node name="Clear" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=866650368]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "C"
+
+[node name="0" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1225062144]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "0
+"
+
+[node name="Equals" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=170562976]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "="
+
+[node name="Plus" type="Button" parent="Panel/VBoxContainer/GridContainer" unique_id=1125699864]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "+"
