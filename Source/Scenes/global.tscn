@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://fos63f7nvk3u"]
+
+[ext_resource type="Script" uid="uid://dl3g1wwb571y8" path="res://global.gd" id="1_jcera"]
+
+[node name="Global" type="Node" unique_id=1046803229]
+script = ExtResource("1_jcera")

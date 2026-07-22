@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bx5sudrtrlbdg"]
+
+[ext_resource type="Script" uid="uid://d3285ao3m4cdi" path="res://Source/Scripts/Menus/main_menu.gd" id="1_qauuv"]
+
+[node name="MenuScene" type="Node" unique_id=204958597]
+
+[node name="MainMenu" type="Node2D" parent="." unique_id=721065099]
+script = ExtResource("1_qauuv")
+
+[node name="Logo" type="Label" parent="MainMenu" unique_id=39315587]
+offset_left = 474.0
+offset_top = 165.0
+offset_right = 657.0
+offset_bottom = 188.0
+text = "VIDEO GAME THE GAME"
+
+[node name="Start" type="Button" parent="MainMenu" unique_id=1481811982]
+offset_left = 531.0
+offset_top = 315.0
+offset_right = 577.0
+offset_bottom = 346.0
+text = "Start"
+
+[connection signal="pressed" from="MainMenu/Start" to="MainMenu" method="_on_start_pressed"]

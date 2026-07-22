@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d83x1qniosym"]
+
+[node name="GameScene" type="Node" unique_id=2093587990]
+
+[node name="Label" type="Label" parent="." unique_id=1608727549]
+offset_left = 459.0
+offset_top = 237.0
+offset_right = 567.0
+offset_bottom = 260.0
+text = "WOW A GAME"
