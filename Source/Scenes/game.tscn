@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://d83x1qniosym"]
 
+[ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_84uv8"]
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_nt8ns"]
 
 [node name="GameScene" type="Node" unique_id=2093587990]
+
+[node name="DraggableWindow" parent="." unique_id=1119667702 instance=ExtResource("1_84uv8")]
 
 [node name="Label" type="Label" parent="." unique_id=1608727549]
 offset_left = 459.0
