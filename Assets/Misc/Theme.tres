@@ -55,11 +55,36 @@ texture = SubResource("AtlasTexture_wbo8u")
 texture_margin_left = 64.0
 texture_margin_right = 64.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_gr25g"]
+atlas = ExtResource("1_tluy8")
+region = Rect2(221, 0, 32, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nor2t"]
+texture = SubResource("AtlasTexture_gr25g")
+texture_margin_left = 16.0
+texture_margin_top = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gi4u"]
+atlas = ExtResource("1_tluy8")
+region = Rect2(192, 17, 64, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rpp5c"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = SubResource("AtlasTexture_4gi4u")
+texture_margin_left = 16.0
+texture_margin_top = 4.0
+texture_margin_right = 16.0
+texture_margin_bottom = 4.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tluy8"]
 atlas = ExtResource("1_tluy8")
 region = Rect2(0, 0, 64, 64)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nor2t"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gr25g"]
 texture = SubResource("AtlasTexture_tluy8")
 texture_margin_left = 16.0
 texture_margin_top = 16.0
@@ -74,5 +99,7 @@ Button/styles/disabled = SubResource("StyleBoxTexture_tluy8")
 Button/styles/hover = SubResource("StyleBoxTexture_4gi4u")
 Button/styles/normal = SubResource("StyleBoxTexture_nt8ns")
 Button/styles/pressed = SubResource("StyleBoxTexture_407i0")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_nor2t")
+HSlider/styles/slider = SubResource("StyleBoxTexture_rpp5c")
 Label/fonts/font = ExtResource("2_nor2t")
-Panel/styles/panel = SubResource("StyleBoxTexture_nor2t")
+Panel/styles/panel = SubResource("StyleBoxTexture_gr25g")

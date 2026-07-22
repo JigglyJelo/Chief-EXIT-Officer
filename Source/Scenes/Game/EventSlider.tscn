@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dcytn8ex0id6g"]
+
+[ext_resource type="Script" uid="uid://cutjed1se23x" path="res://Source/Scripts/Game/Events/event_slider.gd" id="1_n6l28"]
+[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_xi2l7"]
+
+[node name="EventSlider" type="Control" unique_id=64843832]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_n6l28")
+deletion_time = 10
+
+[node name="HSlider" type="HSlider" parent="." unique_id=152800533]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 358.0
+offset_bottom = 20.0
+theme = ExtResource("1_xi2l7")
+value = 75.0
+editable = false
+scrollable = false
