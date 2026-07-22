@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://d83x1qniosym"]
 
+[ext_resource type="Script" uid="uid://b6yx2fy16flvb" path="res://Source/Scripts/Game/game.gd" id="1_fpa02"]
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_nt8ns"]
 [ext_resource type="PackedScene" uid="uid://ba16v3yy7oy17" path="res://Source/Scenes/taskbar.tscn" id="3_f45ob"]
 [ext_resource type="PackedScene" uid="uid://bdb4n1ialhy13" path="res://Source/Scenes/Game/background.tscn" id="4_fpa02"]
 
 [node name="GameScene" type="Node" unique_id=2093587990]
+script = ExtResource("1_fpa02")
+stock_chart_points = Array[int]([0, 20, 0, -20])
 
 [node name="Taskbar" parent="." unique_id=1680170918 instance=ExtResource("3_f45ob")]
 

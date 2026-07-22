@@ -1,6 +1,7 @@
 
 extends Node
 class_name Game
+static var instance : Game
 
 @export var money : int = 0
 @export var reputation : int = 50
@@ -8,7 +9,10 @@ class_name Game
 var event_creation_timer : Timer
 var event_creation_time : int = 5
 
+@export var stock_chart_points : Array[int]
+
 func _ready() -> void:
+    instance = self
     event_creation_timer = Timer.new()
     event_creation_timer.wait_time = event_creation_time
     event_creation_timer.one_shot = false
