@@ -9,4 +9,4 @@ func _ready() -> void:
 
 
 func _on_email_button_pressed() -> void:
-	email_window_node.in_inbox = false
+	EmailWindow.email_window_node.in_inbox = false
