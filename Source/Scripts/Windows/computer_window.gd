@@ -7,6 +7,10 @@ signal window_minimized_toggled(window: ComputerWindow, is_minimized: bool)
 @export var window_title: String = "New Window"
 var resize_threshold: float = 8.0
 
+@export var minimize_duration: float = 0.25
+var _active_tween: Tween
+var _restored_position: Vector2 = Vector2.ZERO
+
 var icon_pos: Vector2 = Vector2(-1.0, -1.0)
 var start: Vector2 = Vector2.ZERO
 var initialPosition: Vector2 = Vector2.ZERO
@@ -52,12 +56,29 @@ func _on_minimize_pressed() -> void:
 	toggle_minimize()
 
 func toggle_minimize() -> void:
+	if _active_tween and _active_tween.is_running():
+		_active_tween.kill()
+
+	is_minimized = !is_minimized
+	pivot_offset = Vector2.ZERO
+	var viewport_size: Vector2 = get_viewport_rect().size
+	var bottom_left_pos: Vector2 = Vector2(0.0, viewport_size.y)
+	_active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC)
 	if is_minimized:
-		show() 
-		is_minimized = false
+		_restored_position = position
+		
+		_active_tween.set_ease(Tween.EASE_IN)
+		_active_tween.tween_property(self, "position", bottom_left_pos, minimize_duration)
+		_active_tween.tween_property(self, "scale", Vector2.ZERO, minimize_duration)
+		_active_tween.tween_property(self, "modulate:a", 0.0, minimize_duration)
+		
+		_active_tween.chain().tween_callback(hide)
 	else:
-		hide() 
-		is_minimized = true
+		show()
+		_active_tween.set_ease(Tween.EASE_OUT)
+		_active_tween.tween_property(self, "position", _restored_position, minimize_duration)
+		_active_tween.tween_property(self, "scale", Vector2.ONE, minimize_duration)
+		_active_tween.tween_property(self, "modulate:a", 1.0, minimize_duration)
 		
 	window_minimized_toggled.emit(self, is_minimized)
 
