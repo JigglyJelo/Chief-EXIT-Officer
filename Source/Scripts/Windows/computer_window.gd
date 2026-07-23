@@ -5,7 +5,7 @@ signal window_closed(window: ComputerWindow)
 signal window_minimized_toggled(window: ComputerWindow, is_minimized: bool)
 
 @export var window_title: String = "New Window"
-@export var ResizeThreshold: float = 5.0
+var resize_threshold: float = 8.0
 
 var icon_pos: Vector2 = Vector2(-1, -1)
 var start: Vector2 = Vector2.ZERO
@@ -72,10 +72,10 @@ func _gui_input(event: InputEvent) -> void:
 			mouse_default_cursor_shape = Control.CURSOR_ARROW
 			return
 			
-		var on_left: bool = localMousePos.x < ResizeThreshold
-		var on_right: bool = abs(localMousePos.x - rect_size.x) < ResizeThreshold
-		var on_top: bool = localMousePos.y < ResizeThreshold
-		var on_bottom: bool = abs(localMousePos.y - rect_size.y) < ResizeThreshold
+		var on_left: bool = localMousePos.x < resize_threshold
+		var on_right: bool = abs(localMousePos.x - rect_size.x) < resize_threshold
+		var on_top: bool = localMousePos.y < resize_threshold
+		var on_bottom: bool = abs(localMousePos.y - rect_size.y) < resize_threshold
 		
 		if (on_left and on_top) or (on_right and on_bottom and not is_minimized):
 			mouse_default_cursor_shape = Control.CURSOR_FDIAGSIZE
@@ -105,10 +105,10 @@ func _input(event: InputEvent) -> void:
 				
 				var rect: Rect2 = get_global_rect()
 				
-				var on_left: bool = localMousePos.x < ResizeThreshold
-				var on_right: bool = abs(localMousePos.x - rect.size.x) < ResizeThreshold
-				var on_top: bool = localMousePos.y < ResizeThreshold and not is_minimized
-				var on_bottom: bool = abs(localMousePos.y - rect.size.y) < ResizeThreshold and not is_minimized
+				var on_left: bool = localMousePos.x < resize_threshold
+				var on_right: bool = abs(localMousePos.x - rect.size.x) < resize_threshold
+				var on_top: bool = localMousePos.y < resize_threshold and not is_minimized
+				var on_bottom: bool = abs(localMousePos.y - rect.size.y) < resize_threshold and not is_minimized
 				
 				if on_left or on_right or on_top or on_bottom:
 					# We are resizing! NOW we consume the input.
