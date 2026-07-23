@@ -1,9 +1,16 @@
 extends Node2D
 
+@onready var username_label : Label    = %UsernameLabel
+@onready var password_entry : LineEdit = %PasswordEntry
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	var os_name := OS.get_environment("USERNAME") if OS.get_name() == "Windows" \
+		else OS.get_environment("USER")
+	username_label.text = os_name if os_name != "" else "Player"
+
+	password_entry.text = ""
+	password_entry.secret = true
+	password_entry.secret_character = "*"
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -1,24 +1,66 @@
 [gd_scene format=3 uid="uid://bx5sudrtrlbdg"]
 
 [ext_resource type="Script" uid="uid://d3285ao3m4cdi" path="res://Source/Scripts/Menus/main_menu.gd" id="1_qauuv"]
+[ext_resource type="Script" uid="uid://c66ecgrk0sgdn" path="res://Source/Scripts/Menus/main_menu_background.gd" id="2_2au3c"]
+[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="3_2pwif"]
+
+[sub_resource type="Gradient" id="Gradient_qauuv"]
+colors = PackedColorArray(0, 0, 1, 1, 1, 0, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_je06m"]
+gradient = SubResource("Gradient_qauuv")
+fill_from = Vector2(0.057692308, 1)
 
 [node name="MenuScene" type="Node" unique_id=204958597]
 
 [node name="MainMenu" type="Node2D" parent="." unique_id=721065099]
 script = ExtResource("1_qauuv")
 
-[node name="Logo" type="Label" parent="MainMenu" unique_id=39315587]
-offset_left = 474.0
-offset_top = 165.0
-offset_right = 657.0
-offset_bottom = 188.0
-text = "VIDEO GAME THE GAME"
+[node name="CanvasLayer" type="CanvasLayer" parent="MainMenu" unique_id=1604801563]
+layer = -1
 
-[node name="Start" type="Button" parent="MainMenu" unique_id=1481811982]
-offset_left = 531.0
-offset_top = 315.0
-offset_right = 577.0
-offset_bottom = 346.0
+[node name="BackgroundGradient" type="TextureRect" parent="MainMenu/CanvasLayer" unique_id=1564520207]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_je06m")
+script = ExtResource("2_2au3c")
+color_pairs = Array[Array]([[Color(1, 0, 0.3019608, 1), Color(1, 0.9254902, 0.15294118, 1)], [Color(0.16078432, 0.6784314, 1, 1), Color(0, 0.90588236, 0.3372549, 1)], [Color(1, 0.46666667, 0.65882355, 1), Color(0.49411765, 0.14509805, 0.3254902, 1)], [Color(0.5137255, 0.4627451, 0.6117647, 1), Color(0.11372549, 0.16862746, 0.3254902, 1)], [Color(0, 0, 1, 1), Color(1, 0, 1, 1)]])
+
+[node name="CenterContainer" type="CenterContainer" parent="MainMenu" unique_id=269266265]
+offset_left = 810.0
+offset_top = 465.0
+offset_right = 1210.0
+offset_bottom = 765.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("3_2pwif")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/CenterContainer" unique_id=118384812]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Logo" type="Label" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=2076406291]
+layout_mode = 2
+text = "VIDEO GAME THE GAME"
+horizontal_alignment = 1
+
+[node name="UsernameLabel" type="Label" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=2019469027]
+unique_name_in_owner = true
+layout_mode = 2
+text = "XYZ"
+horizontal_alignment = 1
+
+[node name="PasswordEntry" type="LineEdit" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=1005542204]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+placeholder_text = "Enter Password Here"
+
+[node name="Start" type="Button" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=1481811982]
+self_modulate = Color(0, 1, 1, 1)
+layout_mode = 2
 text = "Start"
 
-[connection signal="pressed" from="MainMenu/Start" to="MainMenu" method="_on_start_pressed"]
+[connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Start" to="MainMenu" method="_on_start_pressed"]
