@@ -1,6 +1,7 @@
 extends MarginContainer
 class_name EmailWindow
 
+static var email_window_node: EmailWindow
 @onready var email_screen: Control = $Email
 @onready var email_inbox: Control = $email_inbox
 var _in_inbox: bool = false
@@ -15,7 +16,7 @@ var in_inbox: bool = false:
 		
 
 func _ready() -> void:
-	pass # Replace with function body.
+	email_window_node = self
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
