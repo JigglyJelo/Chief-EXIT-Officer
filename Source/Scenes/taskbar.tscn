@@ -15,6 +15,42 @@
 atlas = ExtResource("2_avdbb")
 region = Rect2(0, 192, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcqjf"]
+atlas = ExtResource("2_avdbb")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3asn"]
+atlas = ExtResource("2_avdbb")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bcqjf"]
+load_path = "res://.godot/imported/UI.png-5316f7f135b94c3e36c1f6f7fce42a9b.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwt1i"]
+atlas = SubResource("CompressedTexture2D_bcqjf")
+region = Rect2(0, 256, 64, 64)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_u3asn"]
+load_path = "res://.godot/imported/UI.png-5316f7f135b94c3e36c1f6f7fce42a9b.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_et5jp"]
+atlas = SubResource("CompressedTexture2D_u3asn")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lwt1i"]
+load_path = "res://.godot/imported/UI.png-5316f7f135b94c3e36c1f6f7fce42a9b.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ax13x"]
+atlas = SubResource("CompressedTexture2D_lwt1i")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_et5jp"]
+load_path = "res://.godot/imported/UI.png-5316f7f135b94c3e36c1f6f7fce42a9b.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgiy1"]
+atlas = SubResource("CompressedTexture2D_et5jp")
+region = Rect2(64, 192, 64, 64)
+
 [node name="Taskbar" type="Panel" unique_id=1680170918]
 anchors_preset = 12
 anchor_top = 1.0
@@ -27,6 +63,7 @@ theme = ExtResource("1_wr65w")
 theme_type_variation = &"TaskbarPanel"
 script = ExtResource("1_k676f")
 icon_atlas = ExtResource("2_avdbb")
+start_menu_anim_duration = 0.1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=182987298]
 layout_mode = 1
@@ -67,61 +104,79 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="EmailButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=479824256]
+texture_filter = 3
 layout_mode = 2
 theme = ExtResource("1_wr65w")
 theme_type_variation = &"TaskBarButton"
 text = "Email
 "
+icon = SubResource("AtlasTexture_bcqjf")
+icon_alignment = 2
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("5_wr65w")
 app_title = "Email"
 app_icon = Vector2i(1, 1)
 
 [node name="StockChartButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=712689162]
+texture_filter = 3
 layout_mode = 2
 theme = ExtResource("1_wr65w")
 theme_type_variation = &"TaskBarButton"
 text = "Stock Chart"
+icon = SubResource("AtlasTexture_u3asn")
+icon_alignment = 2
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("4_mm80r")
 app_title = "Stock Chart"
 app_icon = Vector2i(0, 2)
 
 [node name="CalculatorButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=535005617]
+texture_filter = 3
 layout_mode = 2
 theme = ExtResource("1_wr65w")
 theme_type_variation = &"TaskBarButton"
 text = "Calculator"
+icon = SubResource("AtlasTexture_lwt1i")
+icon_alignment = 2
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("6_abkdu")
 app_title = "Calculator"
 app_icon = Vector2i(0, 4)
 
 [node name="SettingsButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=651222785]
+texture_filter = 3
 layout_mode = 2
 theme = ExtResource("1_wr65w")
 theme_type_variation = &"TaskBarButton"
 text = "Settings"
+icon = SubResource("AtlasTexture_et5jp")
+icon_alignment = 2
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("5_7rax1")
 app_title = "Settings"
 app_icon = Vector2i(0, 1)
 
 [node name="FinanceButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=1814586643]
+texture_filter = 3
 layout_mode = 2
 theme = ExtResource("1_wr65w")
 theme_type_variation = &"TaskBarButton"
 text = "Finances"
+icon = SubResource("AtlasTexture_ax13x")
+icon_alignment = 2
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("9_feaok")
 app_title = "Finances"
 app_icon = Vector2i(1, 2)
 
 [node name="PerformanceButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=1952700321]
+texture_filter = 3
 layout_mode = 2
 theme = ExtResource("1_wr65w")
 theme_type_variation = &"TaskBarButton"
 text = "HR Dashboard"
+icon = SubResource("AtlasTexture_lgiy1")
+icon_alignment = 2
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("10_bcqjf")
 app_title = "HR Dashboard"
