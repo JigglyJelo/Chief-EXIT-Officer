@@ -6,12 +6,18 @@ static var TaskbarNode: Taskbar = null
 const ICON_SIZE: Vector2 = Vector2(64.0, 64.0)
 
 @export var icon_atlas: Texture2D
+@export var start_menu_anim_duration: float = 0.2
+var _slide_offset: float = 30.0
 
 @onready var button_container: HBoxContainer = %HBoxContainer
 @onready var start_button: Button = %StartButton
 @onready var start_menu: Panel = %StartMenu
 
 var open_windows: Dictionary = {}
+
+var _start_menu_tween: Tween
+var _is_start_menu_open: bool = false
+var _start_menu_base_pos: float = 0.0
 
 func _enter_tree() -> void:
 	if TaskbarNode == null:
@@ -23,14 +29,21 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	if start_menu:
+		start_menu.modulate.a = 0.0
 		start_menu.hide()
+		# Wait 1 frame so layout containers can position the menu first
+		call_deferred("_init_start_menu_pos")
 		
 	if start_button:
 		start_button.pressed.connect(_on_start_button_pressed)
 
+func _init_start_menu_pos() -> void:
+	if start_menu:
+		_start_menu_base_pos = start_menu.position.y
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		if start_menu and start_menu.visible:
+		if start_menu and _is_start_menu_open:
 			var mouse_event: InputEventMouseButton = event as InputEventMouseButton
 			var global_mouse: Vector2 = mouse_event.global_position
 			
@@ -38,13 +51,46 @@ func _input(event: InputEvent) -> void:
 			var clicked_in_button: bool = start_button.get_global_rect().has_point(global_mouse)
 			
 			if not clicked_in_menu and not clicked_in_button:
-				start_menu.hide()
+				close_start_menu()
 
 func _on_start_button_pressed() -> void:
-	if start_menu:
-		start_menu.visible = not start_menu.visible
-		if start_menu.visible:
-			start_menu.move_to_front()
+	toggle_start_menu()
+
+func toggle_start_menu() -> void:
+	set_start_menu_state(not _is_start_menu_open)
+
+func close_start_menu() -> void:
+	if _is_start_menu_open:
+		set_start_menu_state(false)
+
+func set_start_menu_state(open: bool) -> void:
+	if not start_menu:
+		return
+		
+	_is_start_menu_open = open
+	
+	if _start_menu_tween and _start_menu_tween.is_running():
+		_start_menu_tween.kill()
+		
+	_start_menu_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC)
+	
+	if _is_start_menu_open:
+		start_menu.show()
+		start_menu.move_to_front()
+		
+		# Snap to starting position of the animation if it was fully closed
+		if start_menu.modulate.a == 0.0:
+			start_menu.position.y = _start_menu_base_pos + _slide_offset
+			
+		_start_menu_tween.set_ease(Tween.EASE_OUT)
+		_start_menu_tween.tween_property(start_menu, "position:y", _start_menu_base_pos, start_menu_anim_duration)
+		_start_menu_tween.tween_property(start_menu, "modulate:a", 1.0, start_menu_anim_duration)
+	else:
+		_start_menu_tween.set_ease(Tween.EASE_IN)
+		_start_menu_tween.tween_property(start_menu, "position:y", _start_menu_base_pos + _slide_offset, start_menu_anim_duration)
+		_start_menu_tween.tween_property(start_menu, "modulate:a", 0.0, start_menu_anim_duration)
+		
+		_start_menu_tween.chain().tween_callback(start_menu.hide)
 
 func launch_or_focus_app(app_scene: PackedScene, app_title: String, app_icon: Vector2i = Vector2i(-1, -1)) -> void:
 	for window: ComputerWindow in open_windows:
@@ -52,7 +98,7 @@ func launch_or_focus_app(app_scene: PackedScene, app_title: String, app_icon: Ve
 			if window.is_minimized:
 				window.toggle_minimize()
 			window.move_to_front()
-			start_menu.hide()
+			close_start_menu()
 			return
 			
 	if app_scene != null:
@@ -68,7 +114,7 @@ func launch_or_focus_app(app_scene: PackedScene, app_title: String, app_icon: Ve
 		
 		new_window.set_global_position(center_position)
 		
-		start_menu.hide()
+		close_start_menu()
 
 func register_window(window: ComputerWindow, window_title: String = "New Window", icon_pos: Vector2 = Vector2(-1.0, -1.0)) -> void:
 	var btn: Button = Button.new()
