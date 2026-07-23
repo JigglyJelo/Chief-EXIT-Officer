@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b0c73pnr4146a" path="res://Source/Scenes/Windows/settings_window.tscn" id="5_7rax1"]
 [ext_resource type="PackedScene" uid="uid://c0xq0dvte82r1" path="res://Source/Scenes/Windows/draggable_email_inbox.tscn" id="5_wr65w"]
 [ext_resource type="PackedScene" uid="uid://db145jgce0osv" path="res://Source/Scenes/Windows/draggable_calculator.tscn" id="6_abkdu"]
+[ext_resource type="PackedScene" uid="uid://7uj002cgqudo" path="res://Source/Scenes/Windows/finance_window.tscn" id="9_feaok"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wr65w"]
 atlas = ExtResource("2_avdbb")
@@ -83,3 +84,10 @@ script = ExtResource("2_rlqra")
 app_scene = ExtResource("5_7rax1")
 app_title = "Settings"
 app_icon = Vector2i(0, 1)
+
+[node name="FinanceButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=1814586643]
+layout_mode = 2
+text = "Finances"
+script = ExtResource("2_rlqra")
+app_scene = ExtResource("9_feaok")
+app_title = "Finances"

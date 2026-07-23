@@ -27,6 +27,7 @@ const BUTTON_AREA_SIZE: float = 80
 @onready var content_area: Control = $VBoxContainer/ContentArea
 @onready var min_btn: Button = $VBoxContainer/TitleBar/MinimizeButton
 @onready var close_btn: Button = $VBoxContainer/TitleBar/CloseButton
+@onready var window_title_label: Label = $VBoxContainer/TitleBar/WindowTitleLabel
 
 func _ready() -> void:
 	if title_bar:
@@ -42,6 +43,7 @@ func _ready() -> void:
 	# Automatically register using the static Taskbar variable
 	if Taskbar.TaskbarNode != null:
 		Taskbar.TaskbarNode.register_window(self, window_title, icon_pos)
+	window_title_label.text = "   " + window_title
 
 func _on_close_pressed() -> void:
 	window_closed.emit(self)
