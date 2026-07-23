@@ -8,6 +8,8 @@ signal window_minimized_toggled(window: ComputerWindow, is_minimized: bool)
 var resize_threshold: float = 8.0
 
 @export var minimize_duration: float = 0.25
+@export var transition_duration: float = 0.15
+
 var _active_tween: Tween
 var _restored_position: Vector2 = Vector2.ZERO
 
@@ -24,6 +26,7 @@ var resizingLeft: bool = false
 var resizingTop: bool = false
 
 var is_minimized: bool = false
+var is_closing: bool = false
 var GrabThreshold: float = 32.0
 const BUTTON_AREA_SIZE: float = 80.0
 
@@ -48,7 +51,37 @@ func _ready() -> void:
 		Taskbar.TaskbarNode.register_window(self, window_title, icon_pos)
 	window_title_label.text = "   " + window_title
 
+	modulate.a = 0.0
+	scale = Vector2(0.9, 0.9)
+	call_deferred("_play_open_transition")
+
+func _play_open_transition() -> void:
+	pivot_offset = size / 2.0
+	
+	var tween: Tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "modulate:a", 1.0, transition_duration)
+	tween.tween_property(self, "scale", Vector2.ONE, transition_duration)
+
 func _on_close_pressed() -> void:
+	if is_closing:
+		return
+		
+	is_closing = true
+	close_btn.disabled = true
+	min_btn.disabled = true
+	
+	if _active_tween and _active_tween.is_running():
+		_active_tween.kill()
+		
+	pivot_offset = size / 2.0
+	
+	var tween: Tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tween.tween_property(self, "modulate:a", 0.0, transition_duration)
+	tween.tween_property(self, "scale", Vector2(0.8, 0.8), transition_duration)
+	
+	tween.chain().tween_callback(_finish_close)
+
+func _finish_close() -> void:
 	window_closed.emit(self)
 	queue_free()
 
@@ -56,6 +89,9 @@ func _on_minimize_pressed() -> void:
 	toggle_minimize()
 
 func toggle_minimize() -> void:
+	if is_closing:
+		return
+		
 	if _active_tween and _active_tween.is_running():
 		_active_tween.kill()
 
@@ -64,6 +100,7 @@ func toggle_minimize() -> void:
 	var viewport_size: Vector2 = get_viewport_rect().size
 	var bottom_left_pos: Vector2 = Vector2(0.0, viewport_size.y)
 	_active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC)
+	
 	if is_minimized:
 		_restored_position = position
 		
@@ -83,6 +120,9 @@ func toggle_minimize() -> void:
 	window_minimized_toggled.emit(self, is_minimized)
 
 func _gui_input(event: InputEvent) -> void:
+	if is_minimized or is_closing or (_active_tween and _active_tween.is_running()):
+		return
+		
 	if event is InputEventMouseMotion:
 		var mouse_event: InputEventMouseMotion = event as InputEventMouseMotion
 		if isMoving or isResizing:
@@ -114,6 +154,9 @@ func _gui_input(event: InputEvent) -> void:
 			mouse_default_cursor_shape = Control.CURSOR_ARROW
 
 func _input(event: InputEvent) -> void:
+	if is_minimized or is_closing or (_active_tween and _active_tween.is_running()):
+		return
+		
 	if event is InputEventMouse:
 		var mouse_event: InputEventMouse = event as InputEventMouse
 		if Input.is_action_just_pressed("LeftMouseDown"):
@@ -176,7 +219,6 @@ func _input(event: InputEvent) -> void:
 				new_pos.y = clampf(new_pos.y, 0.0, viewport_size.y - get_size().y)
 				
 				set_position(new_pos)
-			
 			if isResizing:
 				var newWidth: float = get_size().x
 				var newHeight: float = get_size().y
@@ -207,7 +249,6 @@ func _input(event: InputEvent) -> void:
 						
 				set_position(current_pos)
 				set_size(Vector2(newWidth, newHeight))
-				
 	if Input.is_action_just_released("LeftMouseDown"):
 		isMoving = false
 		isResizing = false
