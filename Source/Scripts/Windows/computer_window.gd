@@ -21,6 +21,7 @@ var resizingTop: bool = false
 
 var is_minimized: bool = false
 var GrabThreshold: float = 32.0
+const BUTTON_AREA_SIZE: float = 80
 
 @onready var title_bar: Control = $VBoxContainer/TitleBar
 @onready var content_area: Control = $VBoxContainer/ContentArea
@@ -67,7 +68,7 @@ func _gui_input(event: InputEvent) -> void:
 		var localMousePos: Vector2 = event.position
 		var rect_size: Vector2 = get_size()
 		
-		if localMousePos.x > rect_size.x - 50.0 and localMousePos.y < GrabThreshold:
+		if localMousePos.x > rect_size.x - BUTTON_AREA_SIZE and localMousePos.y < GrabThreshold:
 			mouse_default_cursor_shape = Control.CURSOR_ARROW
 			return
 			
@@ -96,8 +97,8 @@ func _input(event: InputEvent) -> void:
 				var localMousePos: Vector2 = event.position - get_global_position()
 				
 				# Ignore the close/minimize button area
-				if localMousePos.x > get_size().x - 50.0 and localMousePos.y < GrabThreshold:
-					return 
+				if localMousePos.x > get_size().x - BUTTON_AREA_SIZE and localMousePos.y < GrabThreshold:
+					return
 				
 				# ALWAYS bring the window to the front when clicked, no matter where
 				move_to_front()
