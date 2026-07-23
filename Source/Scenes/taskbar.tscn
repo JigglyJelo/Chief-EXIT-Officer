@@ -8,6 +8,16 @@
 [ext_resource type="PackedScene" uid="uid://b0c73pnr4146a" path="res://Source/Scenes/Windows/settings_window.tscn" id="5_7rax1"]
 [ext_resource type="PackedScene" uid="uid://c0xq0dvte82r1" path="res://Source/Scenes/Windows/draggable_email_inbox.tscn" id="5_wr65w"]
 [ext_resource type="PackedScene" uid="uid://db145jgce0osv" path="res://Source/Scenes/Windows/draggable_calculator.tscn" id="6_abkdu"]
+[ext_resource type="PackedScene" uid="uid://7uj002cgqudo" path="res://Source/Scenes/Windows/finance_window.tscn" id="9_feaok"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feaok"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_top = 4
+border_color = Color(1, 1, 1, 0.18039216)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wr65w"]
 atlas = ExtResource("2_avdbb")
@@ -36,10 +46,6 @@ offset_right = 72.0
 offset_bottom = -2.3499985
 grow_vertical = 0
 theme_override_constants/separation = 9
-
-[node name="Line2D" type="Line2D" parent="VBoxContainer" unique_id=1743018310]
-points = PackedVector2Array(0, -8, 1920, -8)
-default_color = Color(1, 1, 1, 0.18039216)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1476414873]
 unique_name_in_owner = true
@@ -108,3 +114,12 @@ script = ExtResource("2_rlqra")
 app_scene = ExtResource("5_7rax1")
 app_title = "Settings"
 app_icon = Vector2i(0, 1)
+
+[node name="FinanceButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=1814586643]
+layout_mode = 2
+theme = ExtResource("1_wr65w")
+theme_type_variation = &"TaskBarButton"
+text = "Finances"
+script = ExtResource("2_rlqra")
+app_scene = ExtResource("9_feaok")
+app_title = "Finances"

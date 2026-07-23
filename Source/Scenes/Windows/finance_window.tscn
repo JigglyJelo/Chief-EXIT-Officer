@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://7uj002cgqudo"]
+
+[ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_lg24w"]
+[ext_resource type="Script" uid="uid://d08pkqxruxf2l" path="res://Source/Scripts/Windows/finance_window.gd" id="2_qklhs"]
+
+[node name="DraggableWindow" unique_id=1119667702 instance=ExtResource("1_lg24w")]
+window_title = "Financials"
+
+[node name="Control" parent="VBoxContainer/ContentArea" parent_id_path=PackedInt32Array(1676292024) index="0" unique_id=515228305]
+script = ExtResource("2_qklhs")
+
+[node name="BalanceTextLabel" type="Label" parent="VBoxContainer/ContentArea/Control" index="0" unique_id=148131041]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -53.5
+offset_bottom = -14.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Current Balance"
+horizontal_alignment = 1
+
+[node name="CurrentBalanceLabel" type="Label" parent="VBoxContainer/ContentArea/Control" index="1" unique_id=1446642441]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -19.5
+offset_bottom = 19.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "$0"
+horizontal_alignment = 1

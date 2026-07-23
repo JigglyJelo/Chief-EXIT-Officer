@@ -3,8 +3,8 @@ extends Node
 class_name Game
 static var instance : Game
 
-@export var money : int = 0
-@export var reputation : int = 50
+static var money : int = 1000000000
+static var reputation : int = 50
 
 var event_creation_timer : Timer
 var event_creation_time : int = 5
