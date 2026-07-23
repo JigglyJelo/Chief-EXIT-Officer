@@ -60,7 +60,7 @@ func launch_or_focus_app(app_scene: PackedScene, app_title: String, app_icon: Ve
 		new_window.window_title = app_title
 		new_window.icon_pos = Vector2(app_icon)
 		
-		get_parent().add_child(new_window)
+		Game.windows_node.add_child(new_window)
 		
 		var screen_size: Vector2 = get_viewport_rect().size
 		var window_size: Vector2 = new_window.get_size()

@@ -10,13 +10,13 @@ class_name Email
 @onready var event_slider : EventWindowSlider = %EventSider
 
 var subject : String
-var sender_name : String
+var sender : String
 var email_content : String
 var deletion_time : int
 
 func _ready() -> void:
     subject_label.text         = subject
-    sender_label.text        = sender_name
+    sender_label.text        = sender
     email_content_label.text = email_content
     event_slider.deletion_time = deletion_time
     yes_button.pressed.connect(on_yes_button_pressed)
