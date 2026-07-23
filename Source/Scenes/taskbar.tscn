@@ -115,7 +115,7 @@ text = "Finances"
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("9_feaok")
 app_title = "Finances"
-app_icon = Vector2i(2, 2)
+app_icon = Vector2i(1, 2)
 
 [node name="PerformanceButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=1952700321]
 layout_mode = 2
