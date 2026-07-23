@@ -6,14 +6,21 @@
 
 [node name="email_inbox" type="Control" unique_id=1452071794]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_o6xrh")
 email_entry_scene = ExtResource("2_a2ov0")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=724394967]
-layout_mode = 0
-offset_right = 599.0
-offset_bottom = 661.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("2_bjecq")
 theme_type_variation = &"EmailPanelContainer"
 

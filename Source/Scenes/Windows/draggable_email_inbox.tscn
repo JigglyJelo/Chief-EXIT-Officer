@@ -8,4 +8,4 @@ offset_right = -1317.0
 offset_bottom = -379.0
 
 [node name="email_inbox" parent="VBoxContainer/ContentArea/Control" parent_id_path=PackedInt32Array(515228305) index="0" unique_id=1452071794 instance=ExtResource("2_pba48")]
-layout_mode = 0
+layout_mode = 1
