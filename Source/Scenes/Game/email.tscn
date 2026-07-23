@@ -2,7 +2,6 @@
 
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_4w7ll"]
 [ext_resource type="Script" uid="uid://bwqwfadnyyeq1" path="res://Source/Scripts/Game/email.gd" id="1_8w4jc"]
-[ext_resource type="PackedScene" uid="uid://x6cad1aklycm" path="res://Source/Scenes/Game/event_slider.tscn" id="3_bm7g1"]
 
 [node name="Email" type="PanelContainer" unique_id=1542857157]
 offset_right = 567.0
@@ -57,6 +56,3 @@ text = "YES"
 unique_name_in_owner = true
 layout_mode = 2
 text = "NO"
-
-[node name="EventSlider" parent="VBoxContainer" unique_id=64843832 instance=ExtResource("3_bm7g1")]
-layout_mode = 2

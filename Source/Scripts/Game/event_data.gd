@@ -11,5 +11,4 @@ class_name EmailEventData
 @export var reputation_reward : int = 0
 @export var money_decline_reward : int = 0
 @export var reputation_decline_reward : int = 0
-@export var urgency_time : int = 60
 @export var images : Array[Texture2D]
