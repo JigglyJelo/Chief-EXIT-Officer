@@ -12,6 +12,8 @@ var event_creation_time : int = 5
 signal email_list_updated
 signal stock_chart_updated
 
+
+
 @export var stock_chart_points : Array[int]:
     get:
         return stock_chart_points
