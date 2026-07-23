@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ds08ljvebkdkm"]
 
 [ext_resource type="Script" uid="uid://e8170stdnxx8" path="res://Source/Scripts/Game/stock_chart.gd" id="1_h477g"]
+[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="2_6pxio"]
 
 [node name="StockChart" type="Control" unique_id=1918996638]
 layout_mode = 3
@@ -21,6 +22,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("2_6pxio")
+theme_type_variation = &"TaskbarPanel"
 
 [node name="Line2D" type="Line2D" parent="." unique_id=80612791]
 unique_name_in_owner = true

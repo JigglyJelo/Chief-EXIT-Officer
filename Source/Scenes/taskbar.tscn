@@ -22,6 +22,7 @@ offset_top = -95.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("1_wr65w")
+theme_type_variation = &"TaskbarPanel"
 script = ExtResource("1_k676f")
 icon_atlas = ExtResource("2_avdbb")
 
@@ -56,6 +57,8 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_top = -470.0
 offset_right = 488.0
+theme = ExtResource("1_wr65w")
+theme_type_variation = &"TaskbarPanel"
 
 [node name="HFlowContainer" type="HFlowContainer" parent="StartMenu" unique_id=307522117]
 layout_mode = 1

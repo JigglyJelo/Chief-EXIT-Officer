@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b86xjwjfafi3n"]
 
 [ext_resource type="Script" uid="uid://cr41hop7r7cjy" path="res://Source/Scripts/Game/calculator.gd" id="1_udt01"]
+[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="2_e2utd"]
 
 [node name="Calculator" type="Control" unique_id=1504554964]
 layout_mode = 3
@@ -24,6 +25,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("2_e2utd")
+theme_type_variation = &"TaskbarPanel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1175544499]
 layout_mode = 2
