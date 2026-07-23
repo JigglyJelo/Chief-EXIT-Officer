@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://wl3d28r0s4bf"]
+
+[ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_gu8u0"]
+[ext_resource type="Script" uid="uid://bou1isfcyj1qf" path="res://Source/Scripts/Windows/performance_window.gd" id="2_3wwj4"]
+
+[node name="DraggableWindow" unique_id=1119667702 instance=ExtResource("1_gu8u0")]
+offset_right = -1531.0
+offset_bottom = -809.0
+window_title = "HR Dashboard"
+
+[node name="Control" parent="VBoxContainer/ContentArea" parent_id_path=PackedInt32Array(1676292024) index="0" unique_id=515228305]
+script = ExtResource("2_3wwj4")
+
+[node name="PerformanceTextLabel" type="Label" parent="VBoxContainer/ContentArea/Control" index="0" unique_id=1866626046]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -56.5
+offset_bottom = -17.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Employee Performance"
+horizontal_alignment = 1
+
+[node name="EmployeePerformanceLabel" type="Label" parent="VBoxContainer/ContentArea/Control" index="1" unique_id=1469448003]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -19.5
+offset_bottom = 19.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Number"
+horizontal_alignment = 1

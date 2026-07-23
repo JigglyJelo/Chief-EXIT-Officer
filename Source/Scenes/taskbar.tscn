@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c0xq0dvte82r1" path="res://Source/Scenes/Windows/draggable_email_inbox.tscn" id="5_wr65w"]
 [ext_resource type="PackedScene" uid="uid://db145jgce0osv" path="res://Source/Scenes/Windows/draggable_calculator.tscn" id="6_abkdu"]
 [ext_resource type="PackedScene" uid="uid://7uj002cgqudo" path="res://Source/Scenes/Windows/finance_window.tscn" id="9_feaok"]
+[ext_resource type="PackedScene" uid="uid://wl3d28r0s4bf" path="res://Source/Scenes/Windows/performance_window.tscn" id="10_bcqjf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wr65w"]
 atlas = ExtResource("2_avdbb")
@@ -114,4 +115,14 @@ text = "Finances"
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("9_feaok")
 app_title = "Finances"
+app_icon = Vector2i(2, 2)
+
+[node name="PerformanceButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=1952700321]
+layout_mode = 2
+theme = ExtResource("1_wr65w")
+theme_type_variation = &"TaskBarButton"
+text = "HR Dashboard"
+script = ExtResource("2_rlqra")
+app_scene = ExtResource("10_bcqjf")
+app_title = "HR Dashboard"
 app_icon = Vector2i(2, 2)
