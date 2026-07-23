@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dxe47qoessfu1"]
+
+[ext_resource type="Script" uid="uid://bcs5aqmrloaja" path="res://Source/Scripts/Game/email_inbox.gd" id="1_o6xrh"]
+[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="2_bjecq"]
+
+[node name="email_inbox" type="Control" unique_id=1452071794]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_o6xrh")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=724394967]
+layout_mode = 0
+offset_right = 599.0
+offset_bottom = 661.0
+theme = ExtResource("2_bjecq")
+theme_type_variation = &"EmailPanelContainer"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=535140496]
+unique_name_in_owner = true
+layout_mode = 2

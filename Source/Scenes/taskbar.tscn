@@ -4,9 +4,9 @@
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_wr65w"]
 [ext_resource type="Texture2D" uid="uid://m6vsg4s5iw6h" path="res://Assets/Misc/UI.png" id="2_avdbb"]
 [ext_resource type="Script" uid="uid://1ryl0o1celyo" path="res://Source/Scripts/app_launcher.gd" id="2_rlqra"]
-[ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="3_mm80r"]
 [ext_resource type="PackedScene" uid="uid://bpde1ufj02gvi" path="res://Source/Scenes/Windows/draggable_stock_chart.tscn" id="4_mm80r"]
 [ext_resource type="PackedScene" uid="uid://b0c73pnr4146a" path="res://Source/Scenes/Windows/settings_window.tscn" id="5_7rax1"]
+[ext_resource type="PackedScene" uid="uid://c0xq0dvte82r1" path="res://Source/Scenes/Windows/draggable_email_inbox.tscn" id="5_wr65w"]
 [ext_resource type="PackedScene" uid="uid://db145jgce0osv" path="res://Source/Scenes/Windows/draggable_calculator.tscn" id="6_abkdu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wr65w"]
@@ -56,8 +56,9 @@ layout_mode = 2
 text = "Email
 "
 script = ExtResource("2_rlqra")
-app_scene = ExtResource("3_mm80r")
+app_scene = ExtResource("5_wr65w")
 app_title = "Email"
+app_icon = Vector2i(1, 1)
 
 [node name="StockChartButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=712689162]
 layout_mode = 2

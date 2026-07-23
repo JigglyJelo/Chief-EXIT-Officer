@@ -63,6 +63,17 @@ texture_margin_top = 16.0
 texture_margin_right = 16.0
 texture_margin_bottom = 16.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5jgc"]
+atlas = ExtResource("1_tluy8")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bm7g1"]
+texture = SubResource("AtlasTexture_n5jgc")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_oedvm"]
 atlas = ExtResource("1_tluy8")
 region = Rect2(192, 35, 16, 16)
@@ -105,6 +116,8 @@ texture_margin_left = 16.0
 texture_margin_top = 4.0
 texture_margin_right = 16.0
 texture_margin_bottom = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lu47f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gr25g"]
 atlas = ExtResource("1_tluy8")
@@ -152,12 +165,17 @@ Button/styles/disabled = SubResource("StyleBoxTexture_tluy8")
 Button/styles/hover = SubResource("StyleBoxTexture_4gi4u")
 Button/styles/normal = SubResource("StyleBoxTexture_nt8ns")
 Button/styles/pressed = SubResource("StyleBoxTexture_407i0")
+EmailPanelContainer/base_type = &"PanelContainer"
+EmailPanelContainer/styles/panel = SubResource("StyleBoxTexture_bm7g1")
 HSlider/icons/grabber = SubResource("AtlasTexture_oedvm")
 HSlider/icons/grabber_disabled = SubResource("AtlasTexture_0otrw")
 HSlider/icons/grabber_highlight = SubResource("AtlasTexture_43or0")
 HSlider/styles/grabber_area = SubResource("StyleBoxTexture_ef2ov")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_nor2t")
 HSlider/styles/slider = SubResource("StyleBoxTexture_jcera")
+HSliderProgressBar/base_type = &"HSlider"
+HSliderProgressBar/icons/grabber = null
+HSliderProgressBar/icons/grabber_disabled = SubResource("AtlasTexture_lu47f")
 HSliderProgressBar/styles/grabber_area = SubResource("StyleBoxTexture_ms3co")
 HSliderProgressBar/styles/slider = SubResource("StyleBoxTexture_rpp5c")
 Label/fonts/font = ExtResource("2_nor2t")

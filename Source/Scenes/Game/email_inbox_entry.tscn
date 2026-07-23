@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d1gwoc1kb3gxr"]
+
+[ext_resource type="Script" uid="uid://da6o172k2th0b" path="res://Source/Scripts/Game/email_inbox_entry.gd" id="1_dd06f"]
+
+[node name="email_inbox_entry" type="PanelContainer" unique_id=872029888]
+script = ExtResource("1_dd06f")
+
+[node name="email_label" type="Label" parent="." unique_id=1117145463]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Email Name"

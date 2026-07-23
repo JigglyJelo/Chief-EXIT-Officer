@@ -12,9 +12,10 @@ deletion_time = 10
 [node name="HSlider" type="HSlider" parent="." unique_id=152800533]
 unique_name_in_owner = true
 layout_mode = 0
-offset_right = 358.0
+offset_right = 500.0
 offset_bottom = 20.0
 theme = ExtResource("1_xi2l7")
-value = 75.0
+theme_type_variation = &"HSliderProgressBar"
+value = 70.0
 editable = false
 scrollable = false

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c0xq0dvte82r1"]
+
+[ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_6clmh"]
+[ext_resource type="PackedScene" uid="uid://dxe47qoessfu1" path="res://Source/Scenes/Game/email_inbox.tscn" id="2_pba48"]
+
+[node name="DraggableEmail" unique_id=1119667702 instance=ExtResource("1_6clmh")]
+offset_right = -1326.0
+offset_bottom = -335.0
+
+[node name="email_inbox" parent="VBoxContainer/ContentArea/Control" parent_id_path=PackedInt32Array(515228305) index="0" unique_id=1452071794 instance=ExtResource("2_pba48")]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 82.0
+offset_right = -8.0
+offset_bottom = 82.0

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bedx06efvv7lh"]
+
+[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_4w7ll"]
+[ext_resource type="Script" uid="uid://bwqwfadnyyeq1" path="res://Source/Scripts/Game/email.gd" id="1_8w4jc"]
+[ext_resource type="PackedScene" uid="uid://x6cad1aklycm" path="res://Source/Scenes/Game/event_slider.tscn" id="3_bm7g1"]
+
+[node name="Email" type="PanelContainer" unique_id=1542857157]
+offset_right = 567.0
+offset_bottom = 347.0
+theme = ExtResource("1_4w7ll")
+theme_type_variation = &"EmailPanelContainer"
+script = ExtResource("1_8w4jc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=880556450]
+layout_mode = 2
+
+[node name="EmailLabel" type="Label" parent="VBoxContainer" unique_id=1490268400]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Email Title"
+
+[node name="SenderLabel" type="Label" parent="VBoxContainer" unique_id=1568215891]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Sender Name"
+
+[node name="EmailContentLabel" type="Label" parent="VBoxContainer" unique_id=432544806]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Email Content
+
+
+
+
+
+
+
+
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=679537317]
+layout_mode = 2
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="YesButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=269030004]
+unique_name_in_owner = true
+layout_mode = 2
+text = "YES"
+
+[node name="NoButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=388962239]
+unique_name_in_owner = true
+layout_mode = 2
+text = "NO"
+
+[node name="EventSlider" parent="VBoxContainer" unique_id=64843832 instance=ExtResource("3_bm7g1")]
+layout_mode = 2

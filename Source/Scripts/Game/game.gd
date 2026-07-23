@@ -5,11 +5,16 @@ static var instance : Game
 
 @export var money : int = 0
 @export var reputation : int = 50
-@export var event_list : Array[EventData]
+
 var event_creation_timer : Timer
 var event_creation_time : int = 5
 
 @export var stock_chart_points : Array[int]
+@export var email_list : Array[EmailEventData]
+
+
+
+@export var event_list : Array[EmailEventData] #this is all events list
 
 func _ready() -> void:
     instance = self
@@ -27,6 +32,6 @@ func create_event():
 
     var size : int = event_list.size() - 1
     var randint = randi_range(0,size)
-    var new_event : EventData = event_list.get(randint)
+    var new_event : EmailEventData = event_list.get(randint)
     ## Create window for event and add it to the scene
     return
