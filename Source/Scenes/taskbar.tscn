@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ba16v3yy7oy17"]
 
 [ext_resource type="Script" uid="uid://bdngqyvu43kk6" path="res://Source/Scripts/taskbar.gd" id="1_k676f"]
+[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_wr65w"]
 [ext_resource type="Texture2D" uid="uid://m6vsg4s5iw6h" path="res://Assets/Misc/UI.png" id="2_avdbb"]
 [ext_resource type="Script" uid="uid://1ryl0o1celyo" path="res://Source/Scripts/app_launcher.gd" id="2_rlqra"]
 [ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="3_mm80r"]
@@ -20,6 +21,7 @@ anchor_bottom = 1.0
 offset_top = -95.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("1_wr65w")
 script = ExtResource("1_k676f")
 icon_atlas = ExtResource("2_avdbb")
 
@@ -49,12 +51,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="StartMenu/HFlowContainer" unique_id=479824256]
+[node name="EmailButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=479824256]
 layout_mode = 2
-text = "App"
+text = "Email
+"
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("3_mm80r")
-app_title = "App"
+app_title = "Email"
 
 [node name="StockChartButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=712689162]
 layout_mode = 2

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://igidoddw2c57"]
 
+[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_isnyl"]
 [ext_resource type="Script" uid="uid://dw4w6ekehi6oj" path="res://Source/Scripts/Windows/computer_window.gd" id="1_kgwcx"]
 
 [node name="DraggableWindow" type="Panel" unique_id=1119667702]
+clip_children = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -10,6 +12,7 @@ offset_right = -1634.0
 offset_bottom = -864.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_isnyl")
 script = ExtResource("1_kgwcx")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1788838333]

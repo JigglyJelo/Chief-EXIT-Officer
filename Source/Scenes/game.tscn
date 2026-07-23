@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://d83x1qniosym"]
 
 [ext_resource type="Script" uid="uid://b6yx2fy16flvb" path="res://Source/Scripts/Game/game.gd" id="1_fpa02"]
-[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_nt8ns"]
 [ext_resource type="PackedScene" uid="uid://ba16v3yy7oy17" path="res://Source/Scenes/taskbar.tscn" id="3_f45ob"]
 [ext_resource type="PackedScene" uid="uid://bdb4n1ialhy13" path="res://Source/Scenes/Game/background.tscn" id="4_fpa02"]
 
@@ -10,21 +9,5 @@ script = ExtResource("1_fpa02")
 stock_chart_points = Array[int]([0, 20, 0, -20, -50, 100, -20, -20, 0, 0, 0])
 
 [node name="Taskbar" parent="." unique_id=1680170918 instance=ExtResource("3_f45ob")]
-
-[node name="Label" type="Label" parent="." unique_id=1608727549]
-offset_left = 459.0
-offset_top = 237.0
-offset_right = 567.0
-offset_bottom = 260.0
-text = "WOW A GAME"
-
-[node name="Button" type="Button" parent="Label" unique_id=1761499891]
-layout_mode = 0
-offset_left = -42.0
-offset_top = 59.0
-offset_right = 411.0
-offset_bottom = 211.0
-theme = ExtResource("1_nt8ns")
-text = "LETS GET THEM BOYSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
 
 [node name="Background" parent="." unique_id=786871488 instance=ExtResource("4_fpa02")]
