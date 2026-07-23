@@ -12,6 +12,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_h477g")
+bottom_margin = 22.0
+axis_color = Color(0, 1, 1, 0.34901962)
+tick_color = Color(1, 0, 1, 0.2)
+label_color_positive = null
+label_color_negative = null
+label_color_neutral = null
+label_font_size = 20
 
 [node name="Panel" type="Panel" parent="." unique_id=903761356]
 unique_name_in_owner = true
@@ -23,7 +30,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_6pxio")
-theme_type_variation = &"TaskbarPanel"
+theme_type_variation = &"WindowPanel"
 
 [node name="Line2D" type="Line2D" parent="." unique_id=80612791]
 unique_name_in_owner = true
