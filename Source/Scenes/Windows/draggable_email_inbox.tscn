@@ -2,10 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_6clmh"]
 [ext_resource type="PackedScene" uid="uid://dxe47qoessfu1" path="res://Source/Scenes/Game/email_inbox.tscn" id="2_pba48"]
+[ext_resource type="Script" uid="uid://cj27j2qa717eq" path="res://Source/Scenes/Windows/email_window.gd" id="2_rsn21"]
+[ext_resource type="PackedScene" uid="uid://bedx06efvv7lh" path="res://Source/Scenes/Game/email.tscn" id="3_20ktt"]
 
 [node name="DraggableEmail" unique_id=1119667702 instance=ExtResource("1_6clmh")]
 offset_right = -1317.0
 offset_bottom = -379.0
 
-[node name="email_inbox" parent="VBoxContainer/ContentArea/Control" parent_id_path=PackedInt32Array(515228305) index="0" unique_id=1452071794 instance=ExtResource("2_pba48")]
-layout_mode = 1
+[node name="ContentArea" parent="VBoxContainer" parent_id_path=PackedInt32Array(1788838333) index="1" unique_id=1676292024]
+script = ExtResource("2_rsn21")
+
+[node name="email_inbox" parent="VBoxContainer/ContentArea" index="0" unique_id=1452071794 instance=ExtResource("2_pba48")]
+layout_mode = 2
+
+[node name="Email" parent="VBoxContainer/ContentArea" index="1" unique_id=1542857157 instance=ExtResource("3_20ktt")]
+visible = false
+layout_mode = 2
+
+[node name="Control" parent="VBoxContainer/ContentArea" index="2" unique_id=515228305]
+visible = false

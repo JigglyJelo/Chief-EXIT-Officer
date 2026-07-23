@@ -6,7 +6,8 @@
 size_flags_horizontal = 3
 script = ExtResource("1_dd06f")
 
-[node name="email_label" type="Label" parent="." unique_id=1117145463]
-unique_name_in_owner = true
+[node name="EmailButton" type="Button" parent="." unique_id=489019445]
 layout_mode = 2
-text = "Email Name"
+text = "Subject | Sender@Website.com"
+
+[connection signal="pressed" from="EmailButton" to="." method="_on_email_button_pressed"]
