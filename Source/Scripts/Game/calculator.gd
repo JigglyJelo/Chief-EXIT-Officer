@@ -2,7 +2,7 @@
 extends Control
 class_name Calculator
 
-@onready var display: Label = $Panel/VBoxContainer/Display
+@onready var display: Label = $PanelContainer/VBoxContainer/Display
 
 var current_input: String = "0"
 var stored_value: float = 0.0

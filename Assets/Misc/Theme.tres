@@ -92,6 +92,9 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6pxio"]
+bg_color = Color(0.17254902, 0.24313726, 0.3137255, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6423"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -134,6 +137,18 @@ draw_center = false
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ms3co"]
 bg_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l281i"]
+bg_color = Color(0.83137256, 0.83137256, 0.83137256, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3529412, 0.3529412, 0.3529412, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [resource]
 default_font = ExtResource("2_nor2t")
 default_font_size = 32
@@ -155,9 +170,14 @@ HSlider/styles/grabber_area = SubResource("StyleBoxFlat_6ti1v")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_407i0")
 HSliderProgressBar/base_type = &"HSlider"
 Label/fonts/font = ExtResource("2_nor2t")
+Panel/styles/panel = SubResource("StyleBoxFlat_6pxio")
 TaskBarButton/base_type = &"Button"
 TaskBarButton/styles/hover = SubResource("StyleBoxFlat_s6423")
 TaskBarButton/styles/normal = SubResource("StyleBoxFlat_rrk1h")
 TaskBarButton/styles/pressed = SubResource("StyleBoxFlat_4h0vr")
 TaskbarPanel/base_type = &"Panel"
 TaskbarPanel/styles/panel = SubResource("StyleBoxFlat_ms3co")
+WindowPanel/base_type = &"Panel"
+WindowPanel/styles/panel = SubResource("StyleBoxFlat_l281i")
+WindowPanelContainer/base_type = &"PanelContainer"
+WindowPanelContainer/styles/panel = SubResource("StyleBoxFlat_l281i")
