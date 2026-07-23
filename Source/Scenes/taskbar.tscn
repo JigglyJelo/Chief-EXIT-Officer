@@ -10,15 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://db145jgce0osv" path="res://Source/Scenes/Windows/draggable_calculator.tscn" id="6_abkdu"]
 [ext_resource type="PackedScene" uid="uid://7uj002cgqudo" path="res://Source/Scenes/Windows/finance_window.tscn" id="9_feaok"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feaok"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-border_width_top = 4
-border_color = Color(1, 1, 1, 0.18039216)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_wr65w"]
 atlas = ExtResource("2_avdbb")
 region = Rect2(0, 192, 64, 64)

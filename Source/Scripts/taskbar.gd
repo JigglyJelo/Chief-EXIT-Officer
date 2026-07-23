@@ -22,7 +22,6 @@ func _exit_tree() -> void:
 		TaskbarNode = null
 
 func _ready() -> void:
-	# Ensure the start menu is hidden when the game starts
 	if start_menu:
 		start_menu.hide()
 		
@@ -30,15 +29,14 @@ func _ready() -> void:
 		start_button.pressed.connect(_on_start_button_pressed)
 
 func _input(event: InputEvent) -> void:
-	# Auto-close the start menu if the user clicks anywhere else on the screen
 	if event is InputEventMouseButton and event.pressed:
 		if start_menu and start_menu.visible:
-			var global_mouse: Vector2 = event.global_position
+			var mouse_event: InputEventMouseButton = event as InputEventMouseButton
+			var global_mouse: Vector2 = mouse_event.global_position
 			
 			var clicked_in_menu: bool = start_menu.get_global_rect().has_point(global_mouse)
 			var clicked_in_button: bool = start_button.get_global_rect().has_point(global_mouse)
 			
-			# If we didn't click inside the menu, and we didn't click the start button itself
 			if not clicked_in_menu and not clicked_in_button:
 				start_menu.hide()
 
@@ -72,7 +70,7 @@ func launch_or_focus_app(app_scene: PackedScene, app_title: String, app_icon: Ve
 		
 		start_menu.hide()
 
-func register_window(window: ComputerWindow, window_title: String = "New Window", icon_pos: Vector2 = Vector2(-1, -1)) -> void:
+func register_window(window: ComputerWindow, window_title: String = "New Window", icon_pos: Vector2 = Vector2(-1.0, -1.0)) -> void:
 	var btn: Button = Button.new()
 	btn.custom_minimum_size = Vector2(120.0, 30.0)
 
@@ -92,13 +90,13 @@ func register_window(window: ComputerWindow, window_title: String = "New Window"
 	window.window_minimized_toggled.connect(_on_window_minimized_toggled.bind(btn))
 	
 	btn.pressed.connect(_on_taskbar_button_pressed.bind(window))
+	btn.gui_input.connect(_on_taskbar_button_gui_input.bind(window))
 	
-	# Because StartButton is the first child, new buttons will naturally populate to its right
 	button_container.add_child(btn)
 	open_windows[window] = btn
 	
 func _style_taskbar_button(btn: Button) -> void:
-	var normal := StyleBoxFlat.new()
+	var normal: StyleBoxFlat = StyleBoxFlat.new()
 	normal.bg_color = Color(1.0, 1.0, 1.0, 0.06)
 	normal.set_corner_radius_all(3)
 	normal.content_margin_left = 6.0
@@ -106,10 +104,10 @@ func _style_taskbar_button(btn: Button) -> void:
 	normal.content_margin_top = 3.0
 	normal.content_margin_bottom = 3.0
 
-	var hover := normal.duplicate() as StyleBoxFlat
+	var hover: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
 	hover.bg_color = Color(1.0, 1.0, 1.0, 0.12)
 
-	var pressed := normal.duplicate() as StyleBoxFlat
+	var pressed: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
 	pressed.bg_color = Color(0.0, 0.0, 0.0, 0.15)
 	pressed.border_width_left = 1
 	pressed.border_width_right = 1
@@ -126,7 +124,7 @@ func _get_icon_texture(icon_pos: Vector2) -> Texture2D:
 	if icon_atlas == null or icon_pos.x < 0.0 or icon_pos.y < 0.0:
 		return null
 
-	var atlas_tex := AtlasTexture.new()
+	var atlas_tex: AtlasTexture = AtlasTexture.new()
 	atlas_tex.atlas = icon_atlas
 	atlas_tex.region = Rect2(icon_pos * ICON_SIZE, ICON_SIZE)
 	return atlas_tex
@@ -142,6 +140,12 @@ func _on_taskbar_button_pressed(window: ComputerWindow) -> void:
 			window.toggle_minimize()
 		else:
 			window.move_to_front()
+
+func _on_taskbar_button_gui_input(event: InputEvent, window: ComputerWindow) -> void:
+	if event is InputEventMouseButton:
+		var mouse_event: InputEventMouseButton = event as InputEventMouseButton
+		if mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_RIGHT:
+			window._on_close_pressed()
 
 func _on_window_closed(window: ComputerWindow) -> void:
 	if open_windows.has(window):
