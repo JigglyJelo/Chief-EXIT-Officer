@@ -1,12 +1,41 @@
 [gd_scene format=3 uid="uid://d83x1qniosym"]
 
 [ext_resource type="Script" uid="uid://b6yx2fy16flvb" path="res://Source/Scripts/Game/game.gd" id="1_fpa02"]
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/event_data.gd" id="2_fpa02"]
 [ext_resource type="PackedScene" uid="uid://ba16v3yy7oy17" path="res://Source/Scenes/taskbar.tscn" id="3_f45ob"]
 [ext_resource type="PackedScene" uid="uid://bdb4n1ialhy13" path="res://Source/Scenes/Game/background.tscn" id="4_fpa02"]
+
+[sub_resource type="Resource" id="Resource_2pts1"]
+script = ExtResource("2_fpa02")
+email_name = "s"
+sender_name = "s"
+email_content = "s"
+money_cost = 1
+reputation_cost = 1
+money_reward = 1
+reputation_reward = 1
+money_decline_reward = 1
+reputation_decline_reward = 1
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"
+
+[sub_resource type="Resource" id="Resource_u4iur"]
+script = ExtResource("2_fpa02")
+email_name = "f"
+sender_name = "f"
+email_content = "f"
+money_cost = 2
+reputation_cost = 2
+money_reward = 2
+reputation_reward = 2
+money_decline_reward = 2
+reputation_decline_reward = 2
+urgency_time = 2
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"
 
 [node name="GameScene" type="Node" unique_id=2093587990]
 script = ExtResource("1_fpa02")
 stock_chart_points = Array[int]([0, 20, 0, -20, -50, 100, -20, -20, 0, 0, 0])
+event_list = Array[ExtResource("2_fpa02")]([SubResource("Resource_2pts1"), SubResource("Resource_u4iur")])
 
 [node name="Taskbar" parent="." unique_id=1680170918 instance=ExtResource("3_f45ob")]
 

@@ -9,10 +9,22 @@ static var instance : Game
 var event_creation_timer : Timer
 var event_creation_time : int = 5
 
-@export var stock_chart_points : Array[int]
-@export var email_list : Array[EmailEventData]
+signal email_list_updated
+signal stock_chart_updated
 
+@export var stock_chart_points : Array[int]:
+    get:
+        return stock_chart_points
+    set(value):
+        stock_chart_points = value
+        stock_chart_updated.emit()
 
+@export var email_list : Array[EmailEventData]:
+    get:
+        return email_list
+    set(value):
+        email_list = value
+        email_list_updated.emit()
 
 @export var event_list : Array[EmailEventData] #this is all events list
 
@@ -28,10 +40,10 @@ func _ready() -> void:
 
 func create_event():
     print("Creating Event")
-    return
-
     var size : int = event_list.size() - 1
-    var randint = randi_range(0,size)
+    var randint = randi_range(0, size)
     var new_event : EmailEventData = event_list.get(randint)
-    ## Create window for event and add it to the scene
-    return
+    
+    var updated_list : Array[EmailEventData] = email_list.duplicate()
+    updated_list.append(new_event)
+    email_list = updated_list
