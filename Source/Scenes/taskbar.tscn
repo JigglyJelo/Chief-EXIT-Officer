@@ -125,4 +125,4 @@ text = "HR Dashboard"
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("10_bcqjf")
 app_title = "HR Dashboard"
-app_icon = Vector2i(2, 2)
+app_icon = Vector2i(1, 3)
