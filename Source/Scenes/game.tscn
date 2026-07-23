@@ -7,8 +7,8 @@
 
 [sub_resource type="Resource" id="Resource_2pts1"]
 script = ExtResource("2_fpa02")
-email_name = "s"
-sender_name = "s"
+subject = "hi"
+sender = "Joe Biden"
 email_content = "s"
 money_cost = 1
 reputation_cost = 1
@@ -20,8 +20,8 @@ metadata/_custom_type_script = "uid://d1w11dqkuic3h"
 
 [sub_resource type="Resource" id="Resource_u4iur"]
 script = ExtResource("2_fpa02")
-email_name = "f"
-sender_name = "f"
+subject = "bye"
+sender = "Joe Biden"
 email_content = "f"
 money_cost = 2
 reputation_cost = 2

@@ -1,7 +1,7 @@
 extends Control
 class_name Email
 
-@onready var email_label         : Label = %EmailLabel
+@onready var subject_label         : Label = %SubjectLabel
 @onready var sender_label        : Label = %SenderLabel
 @onready var email_content_label : Label = %EmailContentLabel
 
@@ -9,13 +9,13 @@ class_name Email
 @onready var no_button  : Button = %NoButton
 @onready var event_slider : EventWindowSlider = %EventSider
 
-var email_name : String
+var subject : String
 var sender_name : String
 var email_content : String
 var deletion_time : int
 
 func _ready() -> void:
-    email_label.text         = email_name
+    subject_label.text         = subject
     sender_label.text        = sender_name
     email_content_label.text = email_content
     event_slider.deletion_time = deletion_time

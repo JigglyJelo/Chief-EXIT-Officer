@@ -14,11 +14,11 @@ script = ExtResource("1_8w4jc")
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=880556450]
 layout_mode = 2
 
-[node name="EmailLabel" type="Label" parent="VBoxContainer" unique_id=1490268400]
+[node name="SubjectLabel" type="Label" parent="VBoxContainer" unique_id=1490268400]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Email Title"
+text = "Subject"
 
 [node name="SenderLabel" type="Label" parent="VBoxContainer" unique_id=1568215891]
 unique_name_in_owner = true

@@ -2,8 +2,8 @@ extends Resource
 class_name EmailEventData
 
 
-@export var email_name  : String = ""
-@export var sender_name : String = ""
+@export var subject  : String = ""
+@export var sender : String = ""
 @export var email_content : String = ""
 @export var money_cost    : int = 0
 @export var reputation_cost : int = 0

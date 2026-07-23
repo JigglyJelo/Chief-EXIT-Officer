@@ -1,7 +1,8 @@
 extends PanelContainer
 class_name  EmailInboxEntry
 
-var email_name : String
+var subject : String
+var sender: String
 
 func _ready() -> void:
-    %email_label.text = email_name
+    %email_label.text = subject + " | " + sender
