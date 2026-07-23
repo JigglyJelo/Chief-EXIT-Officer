@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://fos63f7nvk3u"]
 
 [ext_resource type="Script" uid="uid://dl3g1wwb571y8" path="res://Source/Scripts/global.gd" id="1_jcera"]
+[ext_resource type="Script" uid="uid://bqy7qoqr73o08" path="res://Source/Scripts/sfx_manager.gd" id="2_unkqf"]
+[ext_resource type="AudioStream" uid="uid://cwjoy1bs5pbqe" path="res://Assets/Audio/Sound/coinsplash.ogg" id="3_0hv76"]
 
 [node name="Global" type="Node" unique_id=1046803229]
 script = ExtResource("1_jcera")
+
+[node name="SFXManager" type="Node" parent="." unique_id=74054931]
+script = ExtResource("2_unkqf")
+
+[node name="Test" type="AudioStreamPlayer" parent="SFXManager" unique_id=2957514]
+stream = ExtResource("3_0hv76")
