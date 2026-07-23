@@ -2,77 +2,59 @@
 
 [ext_resource type="Texture2D" uid="uid://m6vsg4s5iw6h" path="res://Assets/Misc/UI.png" id="1_tluy8"]
 [ext_resource type="FontFile" uid="uid://blbe872sjkjvc" path="res://Assets/Font/Barlow-Black.ttf" id="2_nor2t"]
+[ext_resource type="StyleBox" uid="uid://c6ou2sk7g2u5m" path="res://Assets/Misc/window_style_box_flat.tres" id="3_wbo8u"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nor2t"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(384, 64, 64, 64)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbo8u"]
+bg_color = Color(0.4896224, 0.48962218, 0.48962218, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tluy8"]
-content_margin_left = 10.0
-content_margin_top = 5.0
-content_margin_right = 10.0
-content_margin_bottom = 5.0
-texture = SubResource("AtlasTexture_nor2t")
-texture_margin_left = 16.0
-texture_margin_top = 16.0
-texture_margin_right = 16.0
-texture_margin_bottom = 16.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gi4u"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+border_blend = true
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_407i0"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(256, 64, 64, 64)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gr25g"]
+bg_color = Color(0.9079415, 0.90794176, 0.90794164, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4gi4u"]
-content_margin_left = 10.0
-content_margin_top = 5.0
-content_margin_right = 10.0
-content_margin_bottom = 5.0
-texture = SubResource("AtlasTexture_407i0")
-texture_margin_left = 16.0
-texture_margin_top = 16.0
-texture_margin_right = 16.0
-texture_margin_bottom = 16.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_84uv8"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(192, 64, 64, 64)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nt8ns"]
-content_margin_left = 10.0
-content_margin_top = 5.0
-content_margin_right = 10.0
-content_margin_bottom = 5.0
-texture = SubResource("AtlasTexture_84uv8")
-texture_margin_left = 16.0
-texture_margin_top = 16.0
-texture_margin_right = 16.0
-texture_margin_bottom = 16.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wbo8u"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(320, 64, 64, 64)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_407i0"]
-content_margin_left = 10.0
-content_margin_top = 5.0
-content_margin_right = 10.0
-content_margin_bottom = 5.0
-texture = SubResource("AtlasTexture_wbo8u")
-texture_margin_left = 16.0
-texture_margin_top = 16.0
-texture_margin_right = 16.0
-texture_margin_bottom = 16.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n5jgc"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bm7g1"]
-texture = SubResource("AtlasTexture_n5jgc")
-texture_margin_left = 16.0
-texture_margin_top = 16.0
-texture_margin_right = 16.0
-texture_margin_bottom = 16.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rpp5c"]
+bg_color = Color(0.71630144, 0.7162942, 0.716296, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.06053035, 0.06053035, 0.060530342, 1)
+border_blend = true
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oedvm"]
 atlas = ExtResource("1_tluy8")
@@ -86,74 +68,29 @@ region = Rect2(224, 35, 16, 16)
 atlas = ExtResource("1_tluy8")
 region = Rect2(208, 35, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5lgay"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(193, 17, 32, 17)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ti1v"]
+bg_color = Color(0.7204674, 0.72046757, 0.7204672, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ef2ov"]
-texture = SubResource("AtlasTexture_5lgay")
-texture_margin_left = 16.0
-texture_margin_top = 4.0
-texture_margin_bottom = 4.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rpp5c"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(193, 17, 32, 17)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nor2t"]
-texture = SubResource("AtlasTexture_rpp5c")
-texture_margin_left = 16.0
-texture_margin_top = 4.0
-texture_margin_bottom = 4.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3wweq"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(192, 17, 64, 18)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jcera"]
-texture = SubResource("AtlasTexture_3wweq")
-texture_margin_left = 16.0
-texture_margin_top = 4.0
-texture_margin_right = 16.0
-texture_margin_bottom = 4.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lu47f"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gr25g"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(221, 0, 32, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ms3co"]
-texture = SubResource("AtlasTexture_gr25g")
-texture_margin_left = 16.0
-texture_margin_top = 4.0
-texture_margin_bottom = 4.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4gi4u"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(192, 17, 64, 18)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rpp5c"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-texture = SubResource("AtlasTexture_4gi4u")
-texture_margin_left = 16.0
-texture_margin_top = 4.0
-texture_margin_right = 16.0
-texture_margin_bottom = 4.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tluy8"]
-atlas = ExtResource("1_tluy8")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gr25g"]
-texture = SubResource("AtlasTexture_tluy8")
-texture_margin_left = 16.0
-texture_margin_top = 16.0
-texture_margin_right = 16.0
-texture_margin_bottom = 16.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_407i0"]
+bg_color = Color(0.8776157, 0.8776158, 0.8776157, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [resource]
 default_font = ExtResource("2_nor2t")
@@ -161,22 +98,17 @@ default_font_size = 32
 Button/colors/font_color = Color(0, 0, 0, 1)
 Button/colors/font_hover_color = Color(0, 0, 0, 1)
 Button/fonts/font = ExtResource("2_nor2t")
-Button/styles/disabled = SubResource("StyleBoxTexture_tluy8")
-Button/styles/hover = SubResource("StyleBoxTexture_4gi4u")
-Button/styles/normal = SubResource("StyleBoxTexture_nt8ns")
-Button/styles/pressed = SubResource("StyleBoxTexture_407i0")
+Button/styles/disabled = SubResource("StyleBoxFlat_wbo8u")
+Button/styles/hover = SubResource("StyleBoxFlat_4gi4u")
+Button/styles/normal = SubResource("StyleBoxFlat_gr25g")
+Button/styles/pressed = SubResource("StyleBoxFlat_rpp5c")
 EmailPanelContainer/base_type = &"PanelContainer"
-EmailPanelContainer/styles/panel = SubResource("StyleBoxTexture_bm7g1")
+EmailPanelContainer/styles/panel = ExtResource("3_wbo8u")
 HSlider/icons/grabber = SubResource("AtlasTexture_oedvm")
 HSlider/icons/grabber_disabled = SubResource("AtlasTexture_0otrw")
 HSlider/icons/grabber_highlight = SubResource("AtlasTexture_43or0")
-HSlider/styles/grabber_area = SubResource("StyleBoxTexture_ef2ov")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_nor2t")
-HSlider/styles/slider = SubResource("StyleBoxTexture_jcera")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_6ti1v")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_407i0")
 HSliderProgressBar/base_type = &"HSlider"
-HSliderProgressBar/icons/grabber = null
-HSliderProgressBar/icons/grabber_disabled = SubResource("AtlasTexture_lu47f")
-HSliderProgressBar/styles/grabber_area = SubResource("StyleBoxTexture_ms3co")
-HSliderProgressBar/styles/slider = SubResource("StyleBoxTexture_rpp5c")
 Label/fonts/font = ExtResource("2_nor2t")
-Panel/styles/panel = SubResource("StyleBoxTexture_gr25g")
+Panel/styles/panel = ExtResource("3_wbo8u")
