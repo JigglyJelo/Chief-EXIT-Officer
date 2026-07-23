@@ -37,6 +37,8 @@ script = ExtResource("1_fpa02")
 stock_chart_points = Array[int]([0, 20, 0, -20, -50, 100, -20, -20, 0, 0, 0])
 event_list = Array[ExtResource("2_fpa02")]([SubResource("Resource_2pts1"), SubResource("Resource_u4iur")])
 
+[node name="Windows" type="Node" parent="." unique_id=1678577048]
+
 [node name="Taskbar" parent="." unique_id=1680170918 instance=ExtResource("3_f45ob")]
 
 [node name="Background" parent="." unique_id=786871488 instance=ExtResource("4_fpa02")]

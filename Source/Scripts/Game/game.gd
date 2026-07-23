@@ -2,6 +2,7 @@
 extends Node
 class_name Game
 static var instance : Game
+static var windows_node: Node
 
 static var money : int = 1000000000
 static var reputation : int = 50
@@ -38,6 +39,7 @@ func _ready() -> void:
     event_creation_timer.timeout.connect(create_event)
     add_child(event_creation_timer)
     event_creation_timer.start()
+    windows_node = $Windows
 
 
 func create_event():
