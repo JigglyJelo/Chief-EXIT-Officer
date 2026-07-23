@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://igidoddw2c57"]
 
 [ext_resource type="Script" uid="uid://dw4w6ekehi6oj" path="res://Source/Scripts/Windows/computer_window.gd" id="1_kgwcx"]
-[ext_resource type="Texture2D" uid="uid://8kiav1ysmy3j" path="res://icon.svg" id="2_4qx6m"]
 
 [node name="DraggableWindow" type="Panel" unique_id=1119667702]
 anchors_preset = 15
@@ -59,18 +58,3 @@ mouse_filter = 2
 [node name="Control" type="Control" parent="VBoxContainer/ContentArea" unique_id=515228305]
 layout_mode = 2
 mouse_filter = 2
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/ContentArea/Control" unique_id=1749136470]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -66.0
-offset_top = -2.0
-offset_right = 62.0
-offset_bottom = 111.0
-grow_horizontal = 0
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_4qx6m")
-expand_mode = 1
-stretch_mode = 3

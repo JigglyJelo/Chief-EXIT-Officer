@@ -4,9 +4,12 @@
 
 [node name="StockChart" type="Control" unique_id=1918996638]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 677.0
-offset_bottom = 173.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_h477g")
 
 [node name="Panel" type="Panel" parent="." unique_id=903761356]
@@ -17,7 +20,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Line2D" type="Line2D" parent="." unique_id=80612791]
 unique_name_in_owner = true
-points = PackedVector2Array(25, 86.5)
