@@ -25,20 +25,34 @@ theme = ExtResource("1_wr65w")
 script = ExtResource("1_k676f")
 icon_atlas = ExtResource("2_avdbb")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1476414873]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=182987298]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 2
+anchor_top = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_top = -74.35
+offset_right = 72.0
+offset_bottom = -2.3499985
+grow_vertical = 0
+theme_override_constants/separation = 9
+
+[node name="Line2D" type="Line2D" parent="VBoxContainer" unique_id=1743018310]
+points = PackedVector2Array(0, -8, 1920, -8)
+default_color = Color(1, 1, 1, 0.18039216)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1476414873]
+unique_name_in_owner = true
+layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="StartButton" type="Button" parent="HBoxContainer" unique_id=487716165]
+[node name="StartButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=487716165]
+unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"TaskBarButton"
 icon = SubResource("AtlasTexture_wr65w")
 
 [node name="StartMenu" type="Panel" parent="." unique_id=749492194]
+unique_name_in_owner = true
 layout_mode = 0
 offset_top = -470.0
 offset_right = 488.0
@@ -53,6 +67,8 @@ grow_vertical = 2
 
 [node name="EmailButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=479824256]
 layout_mode = 2
+theme = ExtResource("1_wr65w")
+theme_type_variation = &"TaskBarButton"
 text = "Email
 "
 script = ExtResource("2_rlqra")
@@ -62,6 +78,8 @@ app_icon = Vector2i(1, 1)
 
 [node name="StockChartButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=712689162]
 layout_mode = 2
+theme = ExtResource("1_wr65w")
+theme_type_variation = &"TaskBarButton"
 text = "Stock Chart"
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("4_mm80r")
@@ -70,6 +88,8 @@ app_icon = Vector2i(0, 2)
 
 [node name="CalculatorButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=535005617]
 layout_mode = 2
+theme = ExtResource("1_wr65w")
+theme_type_variation = &"TaskBarButton"
 text = "Calculator"
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("6_abkdu")
@@ -78,6 +98,8 @@ app_icon = Vector2i(0, 4)
 
 [node name="SettingsButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=651222785]
 layout_mode = 2
+theme = ExtResource("1_wr65w")
+theme_type_variation = &"TaskBarButton"
 text = "Settings"
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("5_7rax1")

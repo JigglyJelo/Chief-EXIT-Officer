@@ -7,9 +7,9 @@ const ICON_SIZE: Vector2 = Vector2(64.0, 64.0)
 
 @export var icon_atlas: Texture2D
 
-@onready var button_container: HBoxContainer = $HBoxContainer
-@onready var start_button: Button = $HBoxContainer/StartButton
-@onready var start_menu: Panel = $StartMenu
+@onready var button_container: HBoxContainer = %HBoxContainer
+@onready var start_button: Button = %StartButton
+@onready var start_menu: Panel = %StartMenu
 
 var open_windows: Dictionary = {}
 
