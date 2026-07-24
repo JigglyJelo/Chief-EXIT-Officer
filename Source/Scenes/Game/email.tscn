@@ -53,13 +53,11 @@ alignment = 1
 [node name="YesButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=269030004]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
 text = "YES"
 
 [node name="NoButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=388962239]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
 text = "NO"
 
 [node name="BackButton" type="Button" parent="." unique_id=650265519]

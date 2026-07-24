@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://d1gwoc1kb3gxr"]
 
 [ext_resource type="Script" uid="uid://da6o172k2th0b" path="res://Source/Scripts/Game/email_inbox_entry.gd" id="1_dd06f"]
+[ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_sn6wo"]
 
-[node name="email_inbox_entry" type="PanelContainer" unique_id=872029888]
-size_flags_horizontal = 3
+[node name="EmailButton" type="Button" unique_id=489019445]
+offset_right = 251.0
+offset_bottom = 31.0
+theme = ExtResource("1_sn6wo")
+theme_type_variation = &"FlatButton"
+text = "Subject | Sender@Website.com"
+alignment = 0
 script = ExtResource("1_dd06f")
 
-[node name="EmailButton" type="Button" parent="." unique_id=489019445]
-layout_mode = 2
-text = "Subject | Sender@Website.com"
-
-[connection signal="pressed" from="EmailButton" to="." method="_on_email_button_pressed"]
+[connection signal="pressed" from="." to="." method="_on_email_button_pressed"]
