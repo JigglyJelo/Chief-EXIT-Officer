@@ -1,12 +1,12 @@
 extends Button
 class_name  EmailInboxEntry
 
-var subject : String
-var sender: String
+var data : EmailEventData
 
 func _ready() -> void:
-	text = subject + " | " + sender
+	text = data.subject + " | " + data.sender
 
 
 func _on_email_button_pressed() -> void:
+	EmailWindow.email_window_node.set_up_email(data)
 	EmailWindow.email_window_node.in_inbox = false

@@ -19,6 +19,5 @@ func create_all_email_tabs():
 		var new_entry: EmailInboxEntry = email_entry_scene.instantiate() as EmailInboxEntry
 		
 		if new_entry:
-			new_entry.subject = data.subject
-			new_entry.sender = data.sender
+			new_entry.data = data
 			vbox_container.add_child(new_entry)

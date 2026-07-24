@@ -2,8 +2,8 @@ extends MarginContainer
 class_name EmailWindow
 
 static var email_window_node: EmailWindow
-@onready var email_screen: Control = $Email
-@onready var email_inbox: Control = %email_inbox
+@onready var email_screen: Email = $Email
+@onready var email_inbox: EmailInbox = %email_inbox
 
 var _in_inbox: bool = false
 var in_inbox: bool = false:
@@ -14,7 +14,8 @@ var in_inbox: bool = false:
 		email_screen.visible = !_in_inbox
 		email_inbox.visible = _in_inbox
 			
-		
+func set_up_email(data : EmailEventData):
+	email_screen.data = data
 
 func _ready() -> void:
 	email_window_node = self
