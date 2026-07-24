@@ -20,8 +20,7 @@ var _is_start_menu_open: bool = false
 var _start_menu_base_pos: float = 0.0
 
 func _enter_tree() -> void:
-	if TaskbarNode == null:
-		TaskbarNode = self
+	TaskbarNode = self
 
 func _exit_tree() -> void:
 	if TaskbarNode == self:
