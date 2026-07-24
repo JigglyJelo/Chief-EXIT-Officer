@@ -1,7 +1,7 @@
 extends Panel
 class_name Taskbar
 
-static var TaskbarNode: Taskbar = null
+static var taskbar_node: Taskbar = null
 
 const ICON_SIZE: Vector2 = Vector2(64.0, 64.0)
 
@@ -19,15 +19,8 @@ var _start_menu_tween: Tween
 var _is_start_menu_open: bool = false
 var _start_menu_base_pos: float = 0.0
 
-func _enter_tree() -> void:
-	if TaskbarNode == null:
-		TaskbarNode = self
-
-func _exit_tree() -> void:
-	if TaskbarNode == self:
-		TaskbarNode = null
-
 func _ready() -> void:
+	taskbar_node = self
 	if start_menu:
 		start_menu.modulate.a = 0.0
 		start_menu.hide()
@@ -97,7 +90,10 @@ func launch_or_focus_app(app_scene: PackedScene, app_title: String, app_icon: Ve
 		if window.window_title == app_title:
 			if window.is_minimized:
 				window.toggle_minimize()
-			window.move_to_front()
+			if window.has_method("move_to_front"):
+				window.move_to_front()
+			Game.windows_node.move_child(window, -1)
+			
 			close_start_menu()
 			return
 			
@@ -105,7 +101,6 @@ func launch_or_focus_app(app_scene: PackedScene, app_title: String, app_icon: Ve
 		var new_window: ComputerWindow = app_scene.instantiate() as ComputerWindow
 		new_window.window_title = app_title
 		new_window.icon_pos = Vector2(app_icon)
-		
 		Game.windows_node.add_child(new_window)
 		
 		var screen_size: Vector2 = get_viewport_rect().size

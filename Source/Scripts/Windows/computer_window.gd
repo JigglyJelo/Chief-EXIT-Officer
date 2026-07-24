@@ -40,15 +40,15 @@ func _ready() -> void:
 	if title_bar:
 		grab_threshold = title_bar.custom_minimum_size.y
 	
-	custom_minimum_size = Vector2(max(custom_minimum_size.x,100.0), max(custom_minimum_size.y,grab_threshold))
+	custom_minimum_size = Vector2(max(custom_minimum_size.x, 100.0), max(custom_minimum_size.y, grab_threshold))
 	
 	if min_btn:
 		min_btn.pressed.connect(_on_minimize_pressed)
 	if close_btn:
 		close_btn.pressed.connect(_on_close_pressed)
 
-	if Taskbar.TaskbarNode != null:
-		Taskbar.TaskbarNode.register_window(self, window_title, icon_pos)
+	if Taskbar.taskbar_node != null:
+		Taskbar.taskbar_node.register_window(self, window_title, icon_pos)
 	window_title_label.text = "   " + window_title
 
 	modulate.a = 0.0
@@ -153,6 +153,18 @@ func _gui_input(event: InputEvent) -> void:
 		else:
 			mouse_default_cursor_shape = Control.CURSOR_ARROW
 
+func _is_topmost_under_mouse(mouse_pos: Vector2) -> bool:
+	var parent: Node = get_parent()
+	if not parent:
+		return false
+		
+	for i in range(parent.get_child_count() - 1, -1, -1):
+		var child: Node = parent.get_child(i)
+		if child is ComputerWindow and child.get_global_rect().has_point(mouse_pos):
+			return child == self
+			
+	return false
+
 func _input(event: InputEvent) -> void:
 	if is_minimized or is_closing or (_active_tween and _active_tween.is_running()):
 		return
@@ -161,6 +173,10 @@ func _input(event: InputEvent) -> void:
 		var mouse_event: InputEventMouse = event as InputEventMouse
 		if Input.is_action_just_pressed("LeftMouseDown"):
 			if get_global_rect().has_point(mouse_event.position):
+				
+				if not _is_topmost_under_mouse(mouse_event.position):
+					return
+					
 				var localMousePos: Vector2 = mouse_event.position - get_global_position()
 				
 				if localMousePos.x > get_size().x - BUTTON_AREA_SIZE and localMousePos.y < grab_threshold:

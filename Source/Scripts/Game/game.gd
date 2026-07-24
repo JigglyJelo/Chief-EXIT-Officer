@@ -4,12 +4,16 @@ class_name Game
 static var instance : Game
 static var windows_node: Node
 
-static var money : int = 1000000000
-static var reputation : int = 50
-static var stock_price: float = 10.0
+const STARTING_MONEY: int = 1000000000
+const STARTING_REPUTATION: int = 50
+const STARTING_STOCK_PRICE: float = 10.0
 
-static var time : int = 0
-static var end_time : int = 480
+static var money: int
+static var reputation: int
+static var stock_price: float
+
+static var time: int = 0
+const END_TIME: int = 480
 
 signal email_list_updated
 signal stock_chart_updated
@@ -36,6 +40,10 @@ signal time_updated
 var clock_timer : Timer
 
 func _ready() -> void:
+	money = STARTING_MONEY
+	reputation = STARTING_REPUTATION
+	stock_price = STARTING_STOCK_PRICE
+	time = 0
 	instance = self
 	windows_node = $Windows
 	if email_list.is_empty():
@@ -73,7 +81,7 @@ func handle_email_completed() -> void:
 		spawn_events(amount_to_spawn)
 
 func _on_clock_tick() -> void:
-	if time < end_time:
+	if time < END_TIME:
 		time += 1
 		time_updated.emit()
 	else:
