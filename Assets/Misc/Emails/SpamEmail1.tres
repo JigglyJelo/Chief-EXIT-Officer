@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://b5qjcbso6vol"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_3xlpa"]
+[ext_resource type="Texture2D" uid="uid://cgifa6531317k" path="res://Assets/Images/TwentyBill.png" id="1_qjf1o"]
+
+[resource]
+script = ExtResource("1_3xlpa")
+subject = "[IMPORTANT] CHECK THIS QUICK"
+sender = "EL!T3_H4X0R_420"
+email_content = "Hello Sir!  We are here to inform that your company {INSERT COMPANY NAME HERE}'s car insurance has FADED.  We are here to inform you that you need to renew this otherwise CRIMINAL charges will be placed on you and your company! {img}"
+accept_stock_percentage = -1.0
+accept_money_gain = -100
+accept_reputation_gain = -5
+decline_reputation_gain = 5
+images = Array[Texture2D]([ExtResource("1_qjf1o")])
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -3,7 +3,7 @@ class_name Email
 
 @onready var subject_label       : Label = %SubjectLabel
 @onready var sender_label        : Label = %SenderLabel
-@onready var email_content_label : Label = %EmailContentLabel
+@onready var email_content_label : RichTextLabel = %EmailContentLabel
 
 @onready var yes_button : Button = %YesButton
 @onready var no_button  : Button = %NoButton
@@ -24,7 +24,21 @@ func _ready() -> void:
 func set_up_mail() -> void:
 	subject_label.text       = data.subject
 	sender_label.text        = data.sender
-	email_content_label.text = data.email_content
+	_render_content()
+
+func _render_content() -> void:
+	email_content_label.clear()
+
+	var segments : PackedStringArray = data.email_content.split("{img}")
+	var image_index := 0
+
+	for i in range(segments.size()):
+		email_content_label.add_text(segments[i])
+
+		if i < segments.size() - 1:  # a marker sat between this segment and the next
+			if image_index < data.images.size():
+				email_content_label.add_image(data.images[image_index], 300, 0)
+			image_index += 1
 
 func _remove_email_from_game(accepted: bool) -> void:
 	if Game.instance != null and data != null:
