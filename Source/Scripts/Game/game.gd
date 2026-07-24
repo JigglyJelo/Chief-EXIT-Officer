@@ -8,8 +8,12 @@ static var money : int = 1000000000
 static var reputation : int = 50
 static var stock_price: float = 10.0
 
+static var time : int = 0
+static var end_time : int = 480
+
 signal email_list_updated
 signal stock_chart_updated
+signal time_updated
 
 @export var reply_spawn_chance: float = 0.5
 
@@ -29,11 +33,18 @@ signal stock_chart_updated
 
 @export var event_list : Array[EmailEventData] #this is all events list
 
+var clock_timer : Timer
+
 func _ready() -> void:
 	instance = self
 	windows_node = $Windows
 	if email_list.is_empty():
 		spawn_events(1)
+	clock_timer = Timer.new()
+	clock_timer.wait_time = 0.625 
+	clock_timer.timeout.connect(_on_clock_tick)
+	add_child(clock_timer)
+	clock_timer.start()
 
 func spawn_events(amount: int) -> void:
 	if event_list.is_empty():
@@ -60,3 +71,25 @@ func handle_email_completed() -> void:
 		
 	if amount_to_spawn > 0:
 		spawn_events(amount_to_spawn)
+
+func _on_clock_tick() -> void:
+	if time < end_time:
+		time += 1
+		time_updated.emit()
+	else:
+		clock_timer.stop()
+		_on_shift_ended()
+static func get_formatted_time() -> String:
+	var total_minutes: int = 540 + time
+	
+	var hours: int = (total_minutes / 60) % 12
+	if hours == 0:
+		hours = 12
+		
+	var minutes: int = total_minutes % 60
+	var am_pm: String = "AM" if (total_minutes % 1440) < 720 else "PM"
+	
+	return "%d:%02d %s" % [hours, minutes, am_pm]
+
+func _on_shift_ended() -> void:
+	print("5:00 PM - Shift is over!")

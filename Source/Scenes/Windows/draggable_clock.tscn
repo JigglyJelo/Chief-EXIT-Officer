@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d0idc1xdvi4dn"]
+
+[ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_lpn3r"]
+[ext_resource type="Script" uid="uid://cgqo45i4ccqeu" path="res://Source/Scripts/Windows/clock_window.gd" id="2_f6m6c"]
+
+[node name="DraggableClock" unique_id=1119667702 instance=ExtResource("1_lpn3r")]
+
+[node name="Control" parent="VBoxContainer/ContentArea" parent_id_path=PackedInt32Array(1676292024) index="0" unique_id=515228305]
+script = ExtResource("2_f6m6c")
+
+[node name="ClockLabel" type="Label" parent="VBoxContainer/ContentArea/Control" index="0" unique_id=1922327601]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -26.0
+offset_right = -1.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "XX:XX XM"
+horizontal_alignment = 1
