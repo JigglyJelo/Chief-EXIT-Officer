@@ -1,7 +1,8 @@
 extends Node2D
 
-@onready var username_label : Label    = %UsernameLabel
-@onready var password_entry : LineEdit = %PasswordEntry
+@onready var username_label : Label      = %UsernameLabel
+@onready var error_message_label : Label = %ErrorMessageLabel
+@onready var password_entry : LineEdit   = %PasswordEntry
 
 func _ready() -> void:
 	var os_name := OS.get_environment("USERNAME") if OS.get_name() == "Windows" \
@@ -19,4 +20,8 @@ func _process(delta: float) -> void:
 
 
 func _on_start_pressed() -> void:
-	Global.switch_scene(Global.SceneType.GAME)
+	var randint : int = randi_range(0,1)
+	if (randint == 0):
+		error_message_label.visible = true
+	else:
+		Global.switch_scene(Global.SceneType.GAME)
