@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1gwoc1kb3gxr"]
 
-[ext_resource type="Script" uid="uid://da6o172k2th0b" path="res://Source/Scripts/Game/email_inbox_entry.gd" id="1_dd06f"]
+[ext_resource type="Script" uid="uid://da6o172k2th0b" path="res://Source/Scripts/Game/Email/email_inbox_entry.gd" id="1_dd06f"]
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_sn6wo"]
 
 [node name="EmailButton" type="Button" unique_id=489019445]

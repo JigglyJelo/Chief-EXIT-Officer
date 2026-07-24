@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://cegjsclm0uu7h"]
 
-[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/event_data.gd" id="1_duyym"]
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_duyym"]
 
 [resource]
 script = ExtResource("1_duyym")

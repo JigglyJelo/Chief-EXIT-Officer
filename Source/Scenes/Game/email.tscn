@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bedx06efvv7lh"]
 
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="1_4w7ll"]
-[ext_resource type="Script" uid="uid://bwqwfadnyyeq1" path="res://Source/Scripts/Game/email.gd" id="1_8w4jc"]
+[ext_resource type="Script" uid="uid://bwqwfadnyyeq1" path="res://Source/Scripts/Game/Email/email.gd" id="1_8w4jc"]
 
 [node name="Email" type="PanelContainer" unique_id=1542857157]
 offset_right = 567.0

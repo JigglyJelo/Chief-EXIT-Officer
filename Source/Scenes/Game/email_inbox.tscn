@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxe47qoessfu1"]
 
-[ext_resource type="Script" uid="uid://bcs5aqmrloaja" path="res://Source/Scripts/Game/email_inbox.gd" id="1_o6xrh"]
+[ext_resource type="Script" uid="uid://bcs5aqmrloaja" path="res://Source/Scripts/Game/Email/email_inbox.gd" id="1_o6xrh"]
 [ext_resource type="PackedScene" uid="uid://d1gwoc1kb3gxr" path="res://Source/Scenes/Game/email_inbox_entry.tscn" id="2_a2ov0"]
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="2_bjecq"]
 
