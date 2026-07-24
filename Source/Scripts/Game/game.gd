@@ -71,6 +71,7 @@ func _process(delta: float) -> void:
 	if Input.is_key_pressed(KEY_T):
 		time = 470
 	if time >= END_TIME and process_mode != PROCESS_MODE_PAUSABLE:
+		SFXManager.play_sfx("Bell")
 		get_tree().paused = true
 		process_mode = Node.PROCESS_MODE_PAUSABLE
 		var fade_out_polygon: Polygon2D = $FadeOut

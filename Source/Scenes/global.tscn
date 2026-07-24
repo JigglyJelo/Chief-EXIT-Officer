@@ -6,11 +6,13 @@
 [ext_resource type="AudioStream" uid="uid://du6r63vjalpux" path="res://Assets/Audio/Sound/click_3.ogg" id="4_0otrw"]
 [ext_resource type="AudioStream" uid="uid://bos4h2gx8pb35" path="res://Assets/Audio/Sound/click_4.ogg" id="5_43or0"]
 [ext_resource type="AudioStream" uid="uid://y2w0lrctcw48" path="res://Assets/Audio/Sound/alert.wav" id="6_ef2ov"]
+[ext_resource type="AudioStream" uid="uid://bgce2vf0lj12w" path="res://Assets/Audio/Sound/Short Alarm bell in school hall.ogg" id="7_43or0"]
 
 [node name="Global" type="Node" unique_id=1046803229]
 script = ExtResource("1_jcera")
 
 [node name="SFXManager" type="Node" parent="." unique_id=74054931]
+process_mode = 3
 script = ExtResource("2_unkqf")
 
 [node name="Test" type="AudioStreamPlayer" parent="SFXManager" unique_id=2957514]
@@ -24,3 +26,6 @@ stream = ExtResource("5_43or0")
 
 [node name="Notification" type="AudioStreamPlayer" parent="SFXManager" unique_id=760341611]
 stream = ExtResource("6_ef2ov")
+
+[node name="Bell" type="AudioStreamPlayer" parent="SFXManager" unique_id=967953360]
+stream = ExtResource("7_43or0")

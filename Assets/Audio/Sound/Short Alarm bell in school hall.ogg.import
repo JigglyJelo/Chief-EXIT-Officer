@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bgce2vf0lj12w"
+path="res://.godot/imported/Short Alarm bell in school hall.ogg-34ee8b2541863d52419698164881861a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Sound/Short Alarm bell in school hall.ogg"
+dest_files=["res://.godot/imported/Short Alarm bell in school hall.ogg-34ee8b2541863d52419698164881861a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
