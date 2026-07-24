@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://u2pgfgkawr8x"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_411w7"]
+
+[resource]
+script = ExtResource("1_411w7")
+subject = "Bob"
+email_content = "FUCK YOU"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"
