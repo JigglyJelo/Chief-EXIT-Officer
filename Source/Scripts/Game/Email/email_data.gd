@@ -12,3 +12,9 @@ class_name EmailEventData
 @export var decline_money_gain: int = 0
 @export var decline_reputation_gain : int = 0
 @export var images : Array[Texture2D]
+
+@export var next_email_on_accept: EmailEventData = null
+@export var next_email_on_decline: EmailEventData = null
+
+func get_next_email(accepted: bool) -> EmailEventData:
+	return next_email_on_accept if accepted else next_email_on_decline

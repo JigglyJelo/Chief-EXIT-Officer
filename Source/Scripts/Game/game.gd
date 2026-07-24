@@ -35,7 +35,7 @@ signal time_updated
 		email_list = value
 		email_list_updated.emit()
 
-@export var event_list : Array[EmailEventData] #this is all events list
+@export var event_list : Array[EmailEventData] #This is a pool of emails that the player can receive
 
 var clock_timer : Timer
 
@@ -57,26 +57,38 @@ func _ready() -> void:
 func spawn_events(amount: int) -> void:
 	if event_list.is_empty():
 		return
-		
-	var updated_list : Array[EmailEventData] = email_list.duplicate()
-	
-	for i in range(amount):
-		print("Creating Event")
-		var size : int = event_list.size() - 1
-		var randint = randi_range(0, size)
-		var new_event : EmailEventData = event_list.get(randint)
-		updated_list.append(new_event)
-		
-	email_list = updated_list
 
-func handle_email_completed() -> void:
+	var pool : Array[EmailEventData] = event_list.duplicate()
+	var updated_inbox : Array[EmailEventData] = email_list.duplicate()
+
+	for i in range(amount):
+		if pool.is_empty():
+			break
+		var index : int = randi_range(0, pool.size() - 1)
+		var new_event : EmailEventData = pool[index]
+		pool.remove_at(index)
+		updated_inbox.append(new_event)
+
+	event_list = pool
+	email_list = updated_inbox
+
+func handle_email_completed(email: EmailEventData, accepted: bool) -> void:
+	var updated_inbox : Array[EmailEventData] = email_list.duplicate()
+	updated_inbox.erase(email)
+	email_list = updated_inbox
+
+	var next_email := email.get_next_email(accepted)
+	if next_email:
+		var updated_pool : Array[EmailEventData] = event_list.duplicate()
+		updated_pool.append(next_email)
+		event_list = updated_pool
+
 	var amount_to_spawn: int = 0
-	
 	if email_list.is_empty():
 		amount_to_spawn = 1
 	elif randf() <= reply_spawn_chance:
 		amount_to_spawn = randi_range(1, 3)
-		
+
 	if amount_to_spawn > 0:
 		spawn_events(amount_to_spawn)
 
