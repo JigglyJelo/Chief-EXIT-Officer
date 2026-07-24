@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://cegjsclm0uu7h"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/event_data.gd" id="1_duyym"]
+
+[resource]
+script = ExtResource("1_duyym")
+subject = "Welcome to the Company!"
+sender = "boss@company.com"
+email_content = "Welcome to the best company ever. Make line go up."
+accept_reputation_gain = 5
+decline_reputation_gain = -25
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -34,14 +34,16 @@ func _remove_email_from_game() -> void:
 		Game.instance.handle_email_completed()
 
 func on_yes_button_pressed() -> void:
-	Game.money += data.money_cost + data.money_reward
-	Game.reputation += data.reputation_cost + data.reputation_reward
+	Game.money += data.accept_money_gain
+	Game.reputation += data.accept_reputation_gain
+	Game.stock_price *= (1+data.accept_stock_percentage)
 	_remove_email_from_game()
 	EmailWindow.email_window_node.in_inbox = true
 
 func on_no_button_pressed() -> void:
-	Game.money += data.money_decline_reward
-	Game.reputation += data.reputation_decline_reward
+	Game.money += data.decline_money_gain
+	Game.reputation += data.decline_reputation_gain
+	Game.stock_price *= (1+data.decline_stock_percentage)
 	_remove_email_from_game()
 	EmailWindow.email_window_node.in_inbox = true
 

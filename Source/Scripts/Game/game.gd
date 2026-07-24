@@ -6,6 +6,7 @@ static var windows_node: Node
 
 static var money : int = 1000000000
 static var reputation : int = 50
+static var stock_price: float = 10.0
 
 signal email_list_updated
 signal stock_chart_updated
