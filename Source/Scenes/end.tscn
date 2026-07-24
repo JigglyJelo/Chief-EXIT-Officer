@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dke7p03f6h4fo"]
+
+[ext_resource type="Script" uid="uid://rt38cqcmltor" path="res://Source/Scripts/end.gd" id="1_f677r"]
+
+[node name="End" type="Node" unique_id=1459278689]
+script = ExtResource("1_f677r")
+
+[node name="Background" type="Polygon2D" parent="." unique_id=91412769]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
+
+[node name="Label" type="Label" parent="." unique_id=455844153]
+offset_left = 893.0
+offset_top = 649.0
+offset_right = 975.0
+offset_bottom = 672.0
+text = "game over"
+
+[node name="MenuButton" type="Button" parent="." unique_id=1752643193]
+offset_left = 866.0
+offset_top = 790.0
+offset_right = 1037.0
+offset_bottom = 821.0
+text = "return to main menu"
+
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

@@ -67,6 +67,23 @@ func _ready() -> void:
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	add_child(spawn_timer)
 
+func _process(delta: float) -> void:
+	if Input.is_key_pressed(KEY_T):
+		time = 470
+	if time >= END_TIME and process_mode != PROCESS_MODE_PAUSABLE:
+		get_tree().paused = true
+		process_mode = Node.PROCESS_MODE_PAUSABLE
+		var fade_out_polygon: Polygon2D = $FadeOut
+		var tween: Tween = create_tween()
+		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tween.set_trans(Tween.TRANS_SINE)
+		tween.set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(fade_out_polygon, "color", Color.BLACK, 2.0)
+		tween.tween_callback(_game_over)
+
+func _game_over() -> void:
+	Global.switch_scene(Global.SceneType.END)
+
 func spawn_events(amount: int) -> void:
 	if amount <= 0:
 		return

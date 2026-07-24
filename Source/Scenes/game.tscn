@@ -21,3 +21,7 @@ event_list = Array[ExtResource("2_fpa02")]([ExtResource("4_nyhw0"), ExtResource(
 [node name="Taskbar" parent="." unique_id=1680170918 instance=ExtResource("3_f45ob")]
 
 [node name="Background" parent="." unique_id=786871488 instance=ExtResource("4_fpa02")]
+
+[node name="FadeOut" type="Polygon2D" parent="." unique_id=724201334]
+color = Color(0, 0, 0, 0)
+polygon = PackedVector2Array(1920, 0, 1920, 1080, 0, 1080, 0, 0)
