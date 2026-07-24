@@ -2,15 +2,19 @@
 
 [ext_resource type="Script" uid="uid://b6yx2fy16flvb" path="res://Source/Scripts/Game/game.gd" id="1_fpa02"]
 [ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="2_fpa02"]
-[ext_resource type="Resource" uid="uid://cegjsclm0uu7h" path="res://Assets/Misc/Emails/WelcomeEmail.tres" id="3_3vbow"]
 [ext_resource type="PackedScene" uid="uid://ba16v3yy7oy17" path="res://Source/Scenes/taskbar.tscn" id="3_f45ob"]
+[ext_resource type="Resource" uid="uid://c3cnpbdyulf2a" path="res://Assets/Misc/Emails/DigDoug.tres" id="4_chc2a"]
 [ext_resource type="PackedScene" uid="uid://bdb4n1ialhy13" path="res://Source/Scenes/Game/background.tscn" id="4_fpa02"]
 [ext_resource type="Resource" uid="uid://b5qjcbso6vol" path="res://Assets/Misc/Emails/SpamEmail1.tres" id="4_nyhw0"]
+[ext_resource type="Resource" uid="uid://j71w2ogcswmp" path="res://Assets/Misc/Emails/CryptoMoon.tres" id="5_6wald"]
+[ext_resource type="Resource" uid="uid://cdjlp2cldg06f" path="res://Assets/Misc/Emails/CryptoScam.tres" id="6_odm6b"]
+[ext_resource type="Resource" uid="uid://dggtbocshrxts" path="res://Assets/Misc/Emails/BobConstruction.tres" id="7_drxvt"]
+[ext_resource type="Resource" uid="uid://cvv2s3oh4v2sv" path="res://Assets/Misc/Emails/GameDevelopment.tres" id="8_bjp6h"]
 
 [node name="GameScene" type="Node" unique_id=2093587990]
 script = ExtResource("1_fpa02")
 stock_chart_points = Array[int]([0, 20, 0, -20, -50, 100, -20, -20, 0, 0, 0])
-event_list = Array[ExtResource("2_fpa02")]([ExtResource("3_3vbow"), ExtResource("4_nyhw0")])
+event_list = Array[ExtResource("2_fpa02")]([ExtResource("4_nyhw0"), ExtResource("4_chc2a"), ExtResource("5_6wald"), ExtResource("6_odm6b"), ExtResource("7_drxvt"), ExtResource("8_bjp6h")])
 
 [node name="Windows" type="Node" parent="." unique_id=1678577048]
 

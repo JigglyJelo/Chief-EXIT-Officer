@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://cvv2s3oh4v2sv"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_neq6t"]
+
+[resource]
+script = ExtResource("1_neq6t")
+subject = "Requesting Funding for my game!"
+sender = "langlong05@lmail.com"
+email_content = "hi guy, i need lots of money for my game i am working on langaquest verison 0.5  I need lots of money and time to make it.  i need around 500 dollars for production and it will pay off in 2 years and i will be offering a 10% profit cut to you if you would approve of my offer for htosemail "
+accept_stock_percentage = -10.0
+accept_money_gain = -500
+accept_reputation_gain = -2
+decline_stock_percentage = 3.0
+decline_money_gain = 50
+decline_reputation_gain = 3
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

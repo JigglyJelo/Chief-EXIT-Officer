@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://c3cnpbdyulf2a"]
+
+[ext_resource type="Texture2D" uid="uid://dcos0ryodvse4" path="res://Assets/Images/DigDougImage.png" id="1_53rxq"]
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_jsw5v"]
+
+[resource]
+script = ExtResource("1_jsw5v")
+subject = "Requesting Money for DigDoug!"
+sender = "Pond Gang"
+email_content = "{img} Hello, I am SonuTheNecro and I am requesting 100 dollars for licenses to release my new game onto marketplaces around the world!  We are certain our game will be successful and we are excited to take the next steps with you!."
+accept_stock_percentage = 3.0
+accept_money_gain = -100
+accept_reputation_gain = 10
+decline_reputation_gain = -5
+images = Array[Texture2D]([ExtResource("1_53rxq")])
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

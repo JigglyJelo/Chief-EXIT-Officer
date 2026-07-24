@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://j71w2ogcswmp"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_aw3ov"]
+
+[resource]
+script = ExtResource("1_aw3ov")
+subject = "[INVEST NOW] THIS WILL CHANGE YOUR LIFE"
+sender = "CryptoMOON@TechStartupYouNeverHeardOfbefore.com"
+email_content = "INVEST YOUR MONEY INTO THIS NEW CRYPTO PROJECT.  WE ARE GURANTEED TO 10x OUR PROFITS WITH YOUR HELP!  WILL YOU JOIN US?"
+accept_stock_percentage = 5.0
+accept_money_gain = 1000
+accept_reputation_gain = 10
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

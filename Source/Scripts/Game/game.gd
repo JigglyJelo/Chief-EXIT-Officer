@@ -47,7 +47,11 @@ func _ready() -> void:
 	instance = self
 	windows_node = $Windows
 	if email_list.is_empty():
-		spawn_events(1)
+		var new_list : Array[EmailEventData]
+		var welcome_email : EmailEventData = load("uid://cegjsclm0uu7h")
+		new_list.append(welcome_email)
+		email_list = new_list
+		#spawn_events(1)
 	clock_timer = Timer.new()
 	clock_timer.wait_time = 0.625 
 	clock_timer.timeout.connect(_on_clock_tick)

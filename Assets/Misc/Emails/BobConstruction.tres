@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://dggtbocshrxts"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_72c30"]
+
+[resource]
+script = ExtResource("1_72c30")
+subject = "Looking for Construction Partners"
+sender = "Bobert Green"
+email_content = "Hello sir!,  I am Bobert Green and I run a construction company running business nationally.  I am requesting a loan in order "
+accept_stock_percentage = 3.0
+accept_money_gain = -500
+accept_reputation_gain = 10
+decline_stock_percentage = -1.0
+decline_reputation_gain = -2
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"
