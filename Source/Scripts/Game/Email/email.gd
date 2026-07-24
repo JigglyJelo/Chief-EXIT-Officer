@@ -45,6 +45,7 @@ func _remove_email_from_game(accepted: bool) -> void:
 		Game.instance.handle_email_completed(data, accepted)
 
 func on_yes_button_pressed() -> void:
+	SFXManager.play_sfx("Accept")
 	Game.money += data.accept_money_gain
 	Game.reputation += data.accept_reputation_gain
 	Game.stock_price *= (1 + data.accept_stock_percentage)
@@ -52,6 +53,7 @@ func on_yes_button_pressed() -> void:
 	EmailWindow.email_window_node.in_inbox = true
 
 func on_no_button_pressed() -> void:
+	SFXManager.play_sfx("Decline")
 	Game.money += data.decline_money_gain
 	Game.reputation += data.decline_reputation_gain
 	Game.stock_price *= (1 + data.decline_stock_percentage)
