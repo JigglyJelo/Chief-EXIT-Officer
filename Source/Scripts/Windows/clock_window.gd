@@ -10,4 +10,4 @@ func _exit_tree() -> void:
     Game.instance.time_updated.disconnect(set_up_clock)
 
 func set_up_clock():
-    clock_label.text = Game.get_formatted_time()
+    clock_label.text = Taskbar.get_12_hour_time()

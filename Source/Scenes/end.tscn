@@ -10,10 +10,17 @@ color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
 
 [node name="Label" type="Label" parent="." unique_id=455844153]
-offset_left = 893.0
-offset_top = 649.0
-offset_right = 975.0
-offset_bottom = 672.0
+offset_left = 887.0
+offset_top = 49.0
+offset_right = 969.0
+offset_bottom = 72.0
+text = "game over"
+
+[node name="EndingLabel" type="Label" parent="." unique_id=184681260]
+offset_left = 565.0
+offset_top = 258.0
+offset_right = 1376.0
+offset_bottom = 741.0
 text = "game over"
 
 [node name="MenuButton" type="Button" parent="." unique_id=1752643193]

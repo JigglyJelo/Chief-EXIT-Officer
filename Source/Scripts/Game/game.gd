@@ -7,7 +7,9 @@ static var windows_node: Node
 const STARTING_MONEY: int = 1000000000
 const STARTING_REPUTATION: int = 50
 const STARTING_STOCK_PRICE: float = 10.0
+const STARTING_COSTS_PER_SECOND: int = 100
 
+static var costs_per_second: int
 static var money: int
 static var reputation: int
 static var stock_price: float
@@ -38,11 +40,13 @@ signal time_updated
 
 @export var event_list : Array[EmailEventData] #This is a pool of emails that the player can receive
 
+var money_second_timer: float
 var clock_timer : Timer
 var spawn_timer : Timer
 var _pending_spawns : int = 0
 
 func _ready() -> void:
+	costs_per_second = STARTING_COSTS_PER_SECOND
 	money = STARTING_MONEY
 	reputation = STARTING_REPUTATION
 	stock_price = STARTING_STOCK_PRICE
@@ -67,22 +71,34 @@ func _ready() -> void:
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	add_child(spawn_timer)
 
+func _physics_process(delta: float) -> void:
+	money_second_timer += delta
+	if money_second_timer >= 1:
+		money_second_timer = 0
+		money -= costs_per_second
+
 func _process(delta: float) -> void:
 	if Input.is_key_pressed(KEY_T):
-		time = 470
-	if time >= END_TIME and process_mode != PROCESS_MODE_PAUSABLE:
-		SFXManager.play_sfx("Bell")
-		get_tree().paused = true
-		process_mode = Node.PROCESS_MODE_PAUSABLE
-		var fade_out_polygon: Polygon2D = $FadeOut
-		var tween: Tween = create_tween()
-		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-		tween.set_trans(Tween.TRANS_SINE)
-		tween.set_ease(Tween.EASE_IN_OUT)
-		tween.tween_property(fade_out_polygon, "color", Color.BLACK, 2.0)
-		tween.tween_callback(_game_over)
+		money = 0
+	if Input.is_key_pressed(KEY_Y):
+		reputation = 0
+	if process_mode != PROCESS_MODE_PAUSABLE:
+		if time >= END_TIME or reputation <= 0 or money <= 0 or stock_price <= 0:
+			_game_over()
 
 func _game_over() -> void:
+	SFXManager.play_sfx("Bell")
+	get_tree().paused = true
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	var fade_out_polygon: Polygon2D = $FadeOut
+	var tween: Tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(fade_out_polygon, "color", Color.BLACK, 2.0)
+	tween.tween_callback(_load_end_scene)
+		
+func _load_end_scene() -> void:
 	Global.switch_scene(Global.SceneType.END)
 
 func spawn_events(amount: int) -> void:

@@ -12,6 +12,7 @@ var _slide_offset: float = 30.0
 @onready var button_container: HBoxContainer = %HBoxContainer
 @onready var start_button: Button = %StartButton
 @onready var start_menu: Panel = %StartMenu
+@onready var clock_label: Label = $ClockLabel
 
 var open_windows: Dictionary = {}
 
@@ -29,6 +30,30 @@ func _ready() -> void:
 		
 	if start_button:
 		start_button.pressed.connect(_on_start_button_pressed)
+
+func _physics_process(delta: float) -> void:
+	if clock_label.text != get_12_hour_time():
+		clock_label.text = get_12_hour_time()
+
+static func get_12_hour_time() -> String:
+	var time_dict = Time.get_time_dict_from_system()
+	var hour = time_dict["hour"]
+	var minute = time_dict["minute"]
+	var am_pm = "AM"
+    # Check if it's PM
+	if hour >= 12:
+		am_pm = "PM"
+        
+    # Convert hour to 12-hour format
+	if hour > 12:
+		hour -= 12
+	elif hour == 0:
+		hour = 12 # Midnight is 12 AM
+        
+    # Format the string (e.g. "6:32 PM")
+    # %d formats the hour without leading zeros (6 instead of 06)
+    # %02d forces the minute to always have two digits (05 instead of 5)
+	return "%d:%02d %s" % [hour, minute, am_pm]
 
 func _init_start_menu_pos() -> void:
 	if start_menu:
