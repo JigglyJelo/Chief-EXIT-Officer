@@ -58,6 +58,15 @@ custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 placeholder_text = "Enter Password Here"
 
+[node name="ErrorMessageLabel" type="Label" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=1112422964]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97095317, 0, 0.17917532, 1)
+theme_override_font_sizes/font_size = 16
+text = "Wrong Password! Try Again"
+horizontal_alignment = 1
+
 [node name="Start" type="Button" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=1481811982]
 self_modulate = Color(0, 1, 1, 1)
 layout_mode = 2
