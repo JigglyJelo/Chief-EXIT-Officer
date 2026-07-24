@@ -20,6 +20,7 @@ signal stock_chart_updated
 signal time_updated
 
 @export var reply_spawn_chance: float = 0.5
+@export var spawn_delay: float = 2.0
 
 @export var stock_chart_points : Array[int]:
 	get:
@@ -38,6 +39,8 @@ signal time_updated
 @export var event_list : Array[EmailEventData] #This is a pool of emails that the player can receive
 
 var clock_timer : Timer
+var spawn_timer : Timer
+var _pending_spawns : int = 0
 
 func _ready() -> void:
 	money = STARTING_MONEY
@@ -58,24 +61,40 @@ func _ready() -> void:
 	add_child(clock_timer)
 	clock_timer.start()
 
+	spawn_timer = Timer.new()
+	spawn_timer.wait_time = spawn_delay
+	spawn_timer.one_shot = true
+	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
+	add_child(spawn_timer)
+
 func spawn_events(amount: int) -> void:
+	if amount <= 0:
+		return
+	_pending_spawns += amount
+	if spawn_timer.is_stopped():
+		spawn_timer.start()
+
+func _on_spawn_timer_timeout() -> void:
+	_spawn_single_event()
+	_pending_spawns -= 1
+	if _pending_spawns > 0:
+		spawn_timer.start()
+
+func _spawn_single_event() -> void:
 	if event_list.is_empty():
 		return
+
 	var pool : Array[EmailEventData] = event_list.duplicate()
 	var updated_inbox : Array[EmailEventData] = email_list.duplicate()
 
-	for i in range(amount):
-		if pool.is_empty():
-			break
-		var index : int = randi_range(0, pool.size() - 1)
-		var new_event : EmailEventData = pool[index]
-		pool.remove_at(index)
-		updated_inbox.append(new_event)
+	var index : int = randi_range(0, pool.size() - 1)
+	var new_event : EmailEventData = pool[index]
+	pool.remove_at(index)
+	updated_inbox.append(new_event)
 
 	event_list = pool
 	email_list = updated_inbox
-	if amount > 0:
-		SFXManager.play_sfx("Notification")
+	SFXManager.play_sfx("Notification")
 
 func handle_email_completed(email: EmailEventData, accepted: bool) -> void:
 	var updated_inbox : Array[EmailEventData] = email_list.duplicate()
@@ -117,6 +136,13 @@ static func get_formatted_time() -> String:
 	var am_pm: String = "AM" if (total_minutes % 1440) < 720 else "PM"
 	
 	return "%d:%02d %s" % [hours, minutes, am_pm]
+
+static func update_stock_price(new_price: float) -> void:
+	stock_price = new_price
+	if instance:
+		var updated_points : Array[int] = instance.stock_chart_points.duplicate()
+		updated_points.append(int(round(new_price)))
+		instance.stock_chart_points = updated_points
 
 func _on_shift_ended() -> void:
 	print("5:00 PM - Shift is over!")

@@ -13,7 +13,7 @@
 
 [node name="GameScene" type="Node" unique_id=2093587990]
 script = ExtResource("1_fpa02")
-stock_chart_points = Array[int]([0, 20, 0, -20, -50, 100, -20, -20, 0, 0, 0])
+stock_chart_points = Array[int]([0])
 event_list = Array[ExtResource("2_fpa02")]([ExtResource("4_nyhw0"), ExtResource("4_chc2a"), ExtResource("5_6wald"), ExtResource("6_odm6b"), ExtResource("7_drxvt"), ExtResource("8_bjp6h")])
 
 [node name="Windows" type="Node" parent="." unique_id=1678577048]
