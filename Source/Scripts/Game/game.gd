@@ -61,7 +61,6 @@ func _ready() -> void:
 func spawn_events(amount: int) -> void:
 	if event_list.is_empty():
 		return
-
 	var pool : Array[EmailEventData] = event_list.duplicate()
 	var updated_inbox : Array[EmailEventData] = email_list.duplicate()
 
@@ -75,6 +74,8 @@ func spawn_events(amount: int) -> void:
 
 	event_list = pool
 	email_list = updated_inbox
+	if amount > 0:
+		SFXManager.play_sfx("Notification")
 
 func handle_email_completed(email: EmailEventData, accepted: bool) -> void:
 	var updated_inbox : Array[EmailEventData] = email_list.duplicate()

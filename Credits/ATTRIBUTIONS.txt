@@ -1,1 +1,3 @@
-https://opengameart.org/content/coin-splash
+Coin Splash by LordTomorrow https://opengameart.org/content/coin-splash CC0
+UI Sound Effects (Button Clicks, User Feedback, Notifications) by Robin Lamb https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications CC0
+Alert/Notification Sound by frosty ham https://opengameart.org/content/alertnotification-sound CC0
