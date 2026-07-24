@@ -79,6 +79,7 @@ func _on_clock_tick() -> void:
 	else:
 		clock_timer.stop()
 		_on_shift_ended()
+
 static func get_formatted_time() -> String:
 	var total_minutes: int = 540 + time
 	
@@ -87,6 +88,7 @@ static func get_formatted_time() -> String:
 		hours = 12
 		
 	var minutes: int = total_minutes % 60
+	minutes = minutes - (minutes % 5)
 	var am_pm: String = "AM" if (total_minutes % 1440) < 720 else "PM"
 	
 	return "%d:%02d %s" % [hours, minutes, am_pm]
