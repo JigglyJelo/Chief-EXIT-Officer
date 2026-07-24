@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://bou1isfcyj1qf" path="res://Source/Scripts/Windows/performance_window.gd" id="2_3wwj4"]
 
 [node name="DraggableWindow" unique_id=1119667702 instance=ExtResource("1_gu8u0")]
-offset_right = -1531.0
-offset_bottom = -809.0
+custom_minimum_size = Vector2(355, 180)
+offset_right = -1548.0
+offset_bottom = -781.0
 window_title = "HR Dashboard"
 
 [node name="Control" parent="VBoxContainer/ContentArea" parent_id_path=PackedInt32Array(1676292024) index="0" unique_id=515228305]

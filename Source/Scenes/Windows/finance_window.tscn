@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://d08pkqxruxf2l" path="res://Source/Scripts/Windows/finance_window.gd" id="2_qklhs"]
 
 [node name="DraggableWindow" unique_id=1119667702 instance=ExtResource("1_lg24w")]
+custom_minimum_size = Vector2(280, 135)
+offset_right = -1598.0
+offset_bottom = -799.0
 window_title = "Financials"
 
 [node name="Control" parent="VBoxContainer/ContentArea" parent_id_path=PackedInt32Array(1676292024) index="0" unique_id=515228305]

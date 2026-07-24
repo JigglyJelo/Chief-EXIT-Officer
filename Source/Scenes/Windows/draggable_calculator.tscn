@@ -4,8 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://b86xjwjfafi3n" path="res://Source/Scenes/Game/calculator.tscn" id="2_0caic"]
 
 [node name="DraggableCalculator" unique_id=1119667702 instance=ExtResource("1_jamfn")]
-offset_right = -1486.0
-offset_bottom = -658.0
+custom_minimum_size = Vector2(220, 290)
+offset_right = -1644.0
+offset_bottom = -771.0
 
 [node name="Calculator" parent="VBoxContainer/ContentArea" parent_id_path=PackedInt32Array(1676292024) index="0" unique_id=1504554964 instance=ExtResource("2_0caic")]
 layout_mode = 2

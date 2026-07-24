@@ -27,7 +27,7 @@ var resizingTop: bool = false
 
 var is_minimized: bool = false
 var is_closing: bool = false
-var GrabThreshold: float = 32.0
+var grab_threshold: float = 32.0
 const BUTTON_AREA_SIZE: float = 80.0
 
 @onready var title_bar: Control = $VBoxContainer/TitleBar
@@ -38,9 +38,9 @@ const BUTTON_AREA_SIZE: float = 80.0
 
 func _ready() -> void:
 	if title_bar:
-		GrabThreshold = title_bar.custom_minimum_size.y
-		
-	custom_minimum_size = Vector2(100.0, GrabThreshold)
+		grab_threshold = title_bar.custom_minimum_size.y
+	
+	custom_minimum_size = Vector2(max(custom_minimum_size.x,100.0), max(custom_minimum_size.y,grab_threshold))
 	
 	if min_btn:
 		min_btn.pressed.connect(_on_minimize_pressed)
@@ -131,7 +131,7 @@ func _gui_input(event: InputEvent) -> void:
 		var localMousePos: Vector2 = mouse_event.position
 		var rect_size: Vector2 = get_size()
 		
-		if localMousePos.x > rect_size.x - BUTTON_AREA_SIZE and localMousePos.y < GrabThreshold:
+		if localMousePos.x > rect_size.x - BUTTON_AREA_SIZE and localMousePos.y < grab_threshold:
 			mouse_default_cursor_shape = Control.CURSOR_ARROW
 			return
 			
@@ -148,7 +148,7 @@ func _gui_input(event: InputEvent) -> void:
 			mouse_default_cursor_shape = Control.CURSOR_HSIZE
 		elif on_top or (on_bottom and not is_minimized):
 			mouse_default_cursor_shape = Control.CURSOR_VSIZE
-		elif localMousePos.y < GrabThreshold:
+		elif localMousePos.y < grab_threshold:
 			mouse_default_cursor_shape = Control.CURSOR_MOVE
 		else:
 			mouse_default_cursor_shape = Control.CURSOR_ARROW
@@ -163,7 +163,7 @@ func _input(event: InputEvent) -> void:
 			if get_global_rect().has_point(mouse_event.position):
 				var localMousePos: Vector2 = mouse_event.position - get_global_position()
 				
-				if localMousePos.x > get_size().x - BUTTON_AREA_SIZE and localMousePos.y < GrabThreshold:
+				if localMousePos.x > get_size().x - BUTTON_AREA_SIZE and localMousePos.y < grab_threshold:
 					return
 				
 				move_to_front()
@@ -203,7 +203,7 @@ func _input(event: InputEvent) -> void:
 						isResizing = true
 						resizingTop = true
 				
-				elif localMousePos.y < GrabThreshold:
+				elif localMousePos.y < grab_threshold:
 					get_viewport().set_input_as_handled()
 					
 					start = mouse_event.position
@@ -227,7 +227,7 @@ func _input(event: InputEvent) -> void:
 				
 				var min_size: Vector2 = get_combined_minimum_size()
 				min_size.x = maxf(min_size.x, 100.0)
-				min_size.y = maxf(min_size.y, GrabThreshold)
+				min_size.y = maxf(min_size.y, grab_threshold)
 				
 				if resizeX:
 					if resizingLeft:

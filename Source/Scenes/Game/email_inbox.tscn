@@ -11,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_o6xrh")
 email_entry_scene = ExtResource("2_a2ov0")
 
@@ -21,12 +22,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("2_bjecq")
 theme_type_variation = &"EmailPanelContainer"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer" unique_id=1599901922]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/ScrollContainer" unique_id=535140496]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2

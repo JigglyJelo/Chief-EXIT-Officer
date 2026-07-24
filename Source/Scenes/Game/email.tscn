@@ -6,12 +6,14 @@
 [node name="Email" type="PanelContainer" unique_id=1542857157]
 offset_right = 567.0
 offset_bottom = 347.0
+mouse_filter = 2
 theme = ExtResource("1_4w7ll")
 theme_type_variation = &"EmailPanelContainer"
 script = ExtResource("1_8w4jc")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=880556450]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="SubjectLabel" type="Label" parent="VBoxContainer" unique_id=1490268400]
 unique_name_in_owner = true
@@ -44,15 +46,28 @@ text = "Email Content
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=679537317]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 80
 alignment = 1
 
 [node name="YesButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=269030004]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
 text = "YES"
 
 [node name="NoButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=388962239]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
 text = "NO"
+
+[node name="BackButton" type="Button" parent="." unique_id=650265519]
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 1
+text = "Back"
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

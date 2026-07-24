@@ -2,40 +2,25 @@
 
 [ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_6clmh"]
 [ext_resource type="PackedScene" uid="uid://dxe47qoessfu1" path="res://Source/Scenes/Game/email_inbox.tscn" id="2_pba48"]
-[ext_resource type="Script" uid="uid://cj27j2qa717eq" path="res://Source/Scenes/Windows/email_window.gd" id="2_rsn21"]
+[ext_resource type="Script" uid="uid://cj27j2qa717eq" path="res://Source/Scripts/Windows/email_window.gd" id="2_rsn21"]
 [ext_resource type="PackedScene" uid="uid://bedx06efvv7lh" path="res://Source/Scenes/Game/email.tscn" id="3_20ktt"]
 
 [node name="DraggableEmail" unique_id=1119667702 instance=ExtResource("1_6clmh")]
-offset_right = -1317.0
-offset_bottom = -387.0
+custom_minimum_size = Vector2(640, 670)
+offset_right = -1280.0
+offset_bottom = -410.0
 
 [node name="ContentArea" parent="VBoxContainer" parent_id_path=PackedInt32Array(1788838333) index="1" unique_id=1676292024]
 script = ExtResource("2_rsn21")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/ContentArea" index="0" unique_id=881656221]
+[node name="Email" parent="VBoxContainer/ContentArea" index="0" unique_id=1542857157 instance=ExtResource("3_20ktt")]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ContentArea/ScrollContainer" index="0" unique_id=884043852]
-custom_minimum_size = Vector2(600, 0)
-layout_mode = 2
-alignment = 1
-
-[node name="BackButton" type="Button" parent="VBoxContainer/ContentArea/ScrollContainer/VBoxContainer" index="0" unique_id=1230904073]
-unique_name_in_owner = true
-custom_maximum_size = Vector2(100, -1)
-layout_mode = 2
-size_flags_horizontal = 8
-text = "Back"
-
-[node name="email_inbox" parent="VBoxContainer/ContentArea/ScrollContainer/VBoxContainer" index="1" unique_id=1452071794 instance=ExtResource("2_pba48")]
+[node name="email_inbox" parent="VBoxContainer/ContentArea" index="1" unique_id=1452071794 instance=ExtResource("2_pba48")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 600)
 layout_mode = 2
+size_flags_vertical = 3
 
-[node name="Email" parent="VBoxContainer/ContentArea/ScrollContainer/VBoxContainer" index="2" unique_id=1542857157 instance=ExtResource("3_20ktt")]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-
-[node name="Control" parent="VBoxContainer/ContentArea" index="1" unique_id=515228305]
+[node name="Control" parent="VBoxContainer/ContentArea" index="2" unique_id=515228305]
 visible = false

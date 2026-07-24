@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://bdbfxprk1hj4d" path="res://Source/Scripts/Windows/settings_window.gd" id="2_uxenw"]
 
 [node name="DraggableWindow" unique_id=1119667702 instance=ExtResource("1_4j8so")]
-offset_right = -1088.0
-offset_bottom = -354.0
+custom_minimum_size = Vector2(420, 400)
+offset_right = -1152.0
+offset_bottom = -360.0
 
 [node name="ContentArea" parent="VBoxContainer" parent_id_path=PackedInt32Array(1788838333) index="1" unique_id=1676292024]
 script = ExtResource("2_uxenw")
