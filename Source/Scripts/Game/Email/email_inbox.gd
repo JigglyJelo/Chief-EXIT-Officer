@@ -80,7 +80,7 @@ func _spawn_single_event() -> void:
 	# Penalize player if inbox is full
 	if email_list.size() >= INBOX_SIZE:
 		Game.reputation -= MISSED_EMAIL_REP_LOSS
-		SFXManager.play_sfx("Decline")
+		NotificationManager.notify("Missed Email: -Approval","Decline")
 		return
 
 	# Pull a random email from the pool
@@ -92,7 +92,7 @@ func _spawn_single_event() -> void:
 	email_list.append(new_event)
 	
 	refresh_inbox_ui()
-	NotificationManager.notify("NEW: Email from " + new_event.sender)
+	NotificationManager.notify("NEW: Email from " + new_event.sender, "Notification")
 
 	# Handle steady spawning trigger
 	_total_emails_spawned += 1
