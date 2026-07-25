@@ -49,6 +49,7 @@ func on_yes_button_pressed() -> void:
 	Game.money += data.accept_money_gain
 	Game.reputation += data.accept_reputation_gain
 	Game.update_stock_price(Game.stock_price * (1 + data.accept_stock_percentage))
+	Game.costs_per_second += data.costs_per_second
 	_remove_email_from_game(true)
 	EmailWindow.email_window_node.in_inbox = true
 
