@@ -46,6 +46,8 @@ func _remove_email_from_game(accepted: bool) -> void:
 
 func on_yes_button_pressed() -> void:
 	SFXManager.play_sfx("Accept")
+	if data.accept_message != "":
+		NotificationManager.notify(data.accept_message)
 	Game.money += data.accept_money_gain
 	if data.accept_money_gain != 0:
 		NotificationManager.notify(("+" if data.accept_money_gain > 0 else "-") +  "$" + FinanceWindow.format_with_commas(abs(data.accept_money_gain)))
@@ -64,6 +66,8 @@ func on_yes_button_pressed() -> void:
 
 func on_no_button_pressed() -> void:
 	SFXManager.play_sfx("Decline")
+	if data.decline_message != "":
+		NotificationManager.notify(data.decline_message)
 	Game.money += data.decline_money_gain
 	if data.decline_money_gain != 0:
 		NotificationManager.notify(("+" if data.decline_money_gain > 0 else "-") + "$" + FinanceWindow.format_with_commas(abs(data.decline_money_gain)))
