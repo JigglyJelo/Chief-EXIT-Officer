@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://b8g30b8tdhys0"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_acq1"]
+
+[resource]
+script = ExtResource("1_acq1")
+subject = "Cut Funding from Remote Workers"
+sender = "Brian D. (Accounting)"
+email_content = "Hello BOSS!  From an internal review from HR, we have determined that many remote workers do not justify the costs they currently have.  We are considering a pay cut to these employees?  We are waiting for your approval!"
+accept_stock_percentage = 0.1
+accept_money_gain = 30000
+accept_reputation_gain = -5
+decline_stock_percentage = 0
+decline_money_gain = -30000
+decline_reputation_gain = 5
+costs_per_second = 1
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

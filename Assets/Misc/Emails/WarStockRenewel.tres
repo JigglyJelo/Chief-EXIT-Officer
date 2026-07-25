@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://bi35r1fttbdvg"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_acq1"]
+
+[resource]
+script = ExtResource("1_acq1")
+subject = "War Stock Renewel"
+sender = "Brian D. from Accounting"
+email_content = "Hello BOSS! I am reporting that upon looking through our records, our war bonds and stock in war defense has apparently been sold.  I am requesting approval to repurchase these."
+accept_stock_percentage = 0.25
+accept_money_gain = -100000
+accept_reputation_gain = 20
+decline_money_gain = 0
+decline_reputation_gain = -3
+costs_per_second = 1
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

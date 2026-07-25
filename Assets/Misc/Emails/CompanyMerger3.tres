@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://kevofi67r3wd"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_acq1"]
+
+[resource]
+script = ExtResource("1_acq1")
+subject = "Company Merger Approved: SpaceZ"
+sender = "Rob Patel"
+email_content = "Hello sir, I am pleased to announce our proposed company merger with SpaceY has been approved! This company specializes heavily into aerospace travel and general technological advancements.  They even did an IPO which is performing very well today!  This will cost us a lot of time and money but it is sure to increase our stock!  The last step is your approval and we hope to receive that soon!"
+accept_stock_percentage = -0.5
+accept_money_gain = -50000
+accept_reputation_gain = -3
+decline_money_gain = 0
+decline_reputation_gain = 10
+costs_per_second = 10
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

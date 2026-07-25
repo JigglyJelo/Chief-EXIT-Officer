@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://b1a2c3d4e5f6g"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_debt1"]
+
+[resource]
+script = ExtResource("1_debt1")
+subject = "Line of Credit Pre-Approved"
+sender = "Marcus Fell"
+email_content = "Good afternoon, our underwriting team has pre-approved your company for an emergency line of credit. Funds can be wired same-day. Note that interest accrues immediately regardless of usage, so ongoing overhead will rise slightly once the line is active. Shall we proceed?"
+accept_money_gain = 8000
+accept_reputation_gain = -1
+costs_per_second = 3
+repeatable = true
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

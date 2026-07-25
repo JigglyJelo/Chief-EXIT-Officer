@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://c2wxytlulocly"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_acq1"]
+
+[resource]
+script = ExtResource("1_acq1")
+subject = "Company Merger Approved: Generational Defense"
+sender = "Rob Patel"
+email_content = "Hello sir, I am pleased to announce our proposed company merger with Generational Defense has been approved! This company specializes heavily into the war and defense sector and with growing political tensions, we believe this investment will make us a lot of money!  This will cost us a lot of time and money but it is sure to increase our stock!  The last step is your approval and we hope to receive that soon!"
+accept_stock_percentage = 1
+accept_money_gain = -50000
+accept_reputation_gain = 20
+decline_money_gain = 0
+decline_reputation_gain = 0
+costs_per_second = 10
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

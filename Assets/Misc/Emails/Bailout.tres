@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://diavg0c5hiy5r"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_acq1"]
+
+[resource]
+script = ExtResource("1_acq1")
+subject = "Requesting Bailout"
+sender = "Brian D. from Accounting"
+email_content = "Hello BOSS! I am from accounting and I learned that a company we have merged with: Lintendo Co has gone under!  They are requesting a bailout of 100,000. I am not sure if this is a good idea but we should do the best for the companies under our umbrella."
+accept_stock_percentage = 0.1
+accept_money_gain = -100000
+accept_reputation_gain = 5
+decline_money_gain = 0
+decline_reputation_gain = -2
+costs_per_second = 1
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

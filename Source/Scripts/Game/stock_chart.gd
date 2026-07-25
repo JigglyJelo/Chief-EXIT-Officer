@@ -4,6 +4,7 @@ class_name StockChart
 
 @onready var panel : Panel   = %Panel
 @onready var line2d : Line2D = %Line2D
+@onready var value_label : Label = get_node_or_null("%ValueLabel")
 
 
 @export var left_margin : float = 40.0
@@ -11,7 +12,8 @@ class_name StockChart
 @export var top_margin : float = 10.0
 @export var bottom_margin : float = 26.0
 
-@export var y_tick_step : float = 50.0 
+@export var y_tick_target_count : int = 5
+@export var y_padding_ratio : float = 0.08
 @export var x_tick_step : int = 5
 
 @export var axis_color : Color = Color(0, 0, 0, 0.35)
@@ -20,6 +22,7 @@ class_name StockChart
 @export var label_color_negative : Color = Color("#C0392B")
 @export var label_color_neutral : Color = Color("#616161")
 @export var label_font_size : int = 12
+@export var value_format : String = "$%.2f"
 
 var points: Array:
 	get:
@@ -65,6 +68,63 @@ func _plot_rect() -> Rect2:
 		panel.size.y - top_margin - bottom_margin
 	)
 
+# --- Auto-scaling helpers -------------------------------------------------
+
+# Returns the padded [min, max] value range currently on the chart.
+# The floor is always the lowest value reached (never floored at 0),
+# so the chart rescales as the low-water mark moves.
+func _value_bounds() -> Vector2:
+	if points.is_empty():
+		return Vector2(0.0, 1.0)
+
+	var min_val : float = points[0]
+	var max_val : float = points[0]
+	for p in points:
+		min_val = minf(min_val, p)
+		max_val = maxf(max_val, p)
+
+	# keep zero visible on the chart when the data doesn't already cross it
+	min_val = minf(min_val, 0.0)
+	max_val = maxf(max_val, 0.0)
+
+	var raw_range := max_val - min_val
+	if raw_range <= 0.0:
+		raw_range = 1.0
+		max_val = min_val + raw_range
+
+	var pad := raw_range * y_padding_ratio
+	return Vector2(min_val - pad, max_val + pad)
+
+# Rounds a raw step size to a "nice" 1/2/5 * 10^n value so tick labels
+# land on clean numbers regardless of the current range.
+func _nice_step(range_val: float, target_ticks: int) -> float:
+	if range_val <= 0.0 or target_ticks <= 0:
+		return 1.0
+	var raw_step : float = range_val / float(target_ticks)
+	var magnitude : float = pow(10.0, floor(log(raw_step) / log(10.0)))
+	var residual : float = raw_step / magnitude
+	var nice_residual : float
+	if residual < 1.5:
+		nice_residual = 1.0
+	elif residual < 3.0:
+		nice_residual = 2.0
+	elif residual < 7.0:
+		nice_residual = 5.0
+	else:
+		nice_residual = 10.0
+	return nice_residual * magnitude
+
+# Maps a data value to a y-coordinate within the plot rect, given the
+# current value bounds (min_val at the bottom, max_val at the top).
+func _value_to_y(value: float, bounds: Vector2, plot: Rect2) -> float:
+	var range_val : float = bounds.y - bounds.x
+	if range_val <= 0.0:
+		range_val = 1.0
+	var t : float = (bounds.y - value) / range_val
+	return plot.position.y + t * plot.size.y
+
+# --------------------------------------------------------------------------
+
 func update_chart():
 	if panel == null or line2d == null:
 		return
@@ -73,6 +133,7 @@ func update_chart():
 	var children = line2d.get_children()
 
 	panel.queue_redraw()
+	_update_value_label()
 
 	if points.is_empty():
 		for child in children:
@@ -80,8 +141,8 @@ func update_chart():
 		return
 
 	var plot := _plot_rect()
+	var bounds := _value_bounds()
 	var width : float = plot.size.x
-	var center_y : float = plot.position.y + plot.size.y / 2.0
 	var x_start : float = plot.position.x
 	var count : int = points.size()
 
@@ -90,7 +151,7 @@ func update_chart():
 		line2d.add_child(new_segment)
 		children.append(new_segment)
 
-	var prev_pos : Vector2 = Vector2(x_start, center_y - points[0])
+	var prev_pos : Vector2 = Vector2(x_start, _value_to_y(points[0], bounds, plot))
 
 	for i in range(children.size()):
 		if i >= count:
@@ -102,7 +163,7 @@ func update_chart():
 
 		var t : float = 0.0 if count <= 1 else float(i) / float(count - 1)
 		var x : float = x_start + width * t
-		var y : float = center_y - points[i]
+		var y : float = _value_to_y(points[i], bounds, plot)
 		var current_pos := Vector2(x, y)
 
 		if i == 0:
@@ -123,6 +184,21 @@ func update_chart():
 
 		prev_pos = current_pos
 
+func _update_value_label() -> void:
+	if value_label == null or Game.instance == null:
+		return
+
+	value_label.text = value_format % Game.instance.stock_price
+
+	var color := label_color_neutral
+	if points.size() >= 2:
+		var delta : float = points[points.size() - 1] - points[points.size() - 2]
+		if delta > 0.0:
+			color = label_color_positive
+		elif delta < 0.0:
+			color = label_color_negative
+	value_label.add_theme_color_override("font_color", color)
+
 func _draw_axes() -> void:
 	if panel == null:
 		return
@@ -133,24 +209,27 @@ func _draw_axes() -> void:
 
 	var font := get_theme_default_font()
 	var font_size := label_font_size
-	var center_y : float = plot.position.y + plot.size.y / 2.0
+	var bounds := _value_bounds()
+	var range_val : float = bounds.y - bounds.x
 
-	# Zero baseline (net-change reference line)
-	panel.draw_line(Vector2(plot.position.x, center_y), Vector2(plot.position.x + plot.size.x, center_y), axis_color, 1.0)
+	# Zero baseline (net-change reference line), only drawn if 0 is in range
+	if bounds.x <= 0.0 and bounds.y >= 0.0:
+		var zero_y := _value_to_y(0.0, bounds, plot)
+		panel.draw_line(Vector2(plot.position.x, zero_y), Vector2(plot.position.x + plot.size.x, zero_y), axis_color, 1.0)
+
 	# Left axis line
 	panel.draw_line(plot.position, Vector2(plot.position.x, plot.position.y + plot.size.y), axis_color, 1.0)
 
-	# --- Y-axis ticks: net change from zero, evenly spaced by y_tick_step ---
-	if y_tick_step > 0.0:
-		var steps_up := int(floor((center_y - plot.position.y) / y_tick_step))
-		var steps_down := int(floor((plot.position.y + plot.size.y - center_y) / y_tick_step))
-
-		for s in range(-steps_down, steps_up + 1):
-			var value := s * y_tick_step
-			var y := center_y - value
+	# --- Y-axis ticks: auto-scaled to the current min/max, on nice steps ---
+	var step := _nice_step(range_val, y_tick_target_count)
+	if step > 0.0:
+		var first_tick : float = ceil(bounds.x / step) * step
+		var value := first_tick
+		while value <= bounds.y:
+			var y := _value_to_y(value, bounds, plot)
 			panel.draw_line(Vector2(plot.position.x - 5.0, y), Vector2(plot.position.x, y), tick_color, 1.0)
 
-			var label := "0" if s == 0 else ("+%d" % int(value) if value > 0 else "%d" % int(value))
+			var label := "0" if is_equal_approx(value, 0.0) else ("+%d" % int(value) if value > 0.0 else "%d" % int(value))
 			var color := label_color_neutral
 			if value > 0.0:
 				color = label_color_positive
@@ -159,6 +238,8 @@ func _draw_axes() -> void:
 			var text_size := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
 			var label_pos := Vector2(plot.position.x - 8.0 - text_size.x, y + text_size.y * 0.25)
 			panel.draw_string(font, label_pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+
+			value += step
 
 	# --- X-axis ticks: point index, every x_tick_step points ---
 	var count : int = points.size()
@@ -179,7 +260,6 @@ func _draw_axes() -> void:
 
 			i += x_tick_step
 
-		# always label the last point too, if it wasn't already hit by the stride
 		if (count - 1) % x_tick_step != 0:
 			var t_last : float = 0.0 if count <= 1 else float(count - 1) / float(count - 1)
 			var x_last : float = x_start + plot.size.x * t_last

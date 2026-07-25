@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://sj260sd6w1y2"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_acq1"]
+
+[resource]
+script = ExtResource("1_acq1")
+subject = "NEED HELP FIGHTING A DRAGON"
+sender = "Local Air Defense"
+email_content = "WE NEED HELP FIGHTING A DRAGON WE NEED HELLA CASH FOR THIS PLEASE QUICK"
+accept_stock_percentage = 0.25
+accept_money_gain = -5000
+accept_reputation_gain = 20
+decline_money_gain = 0
+decline_reputation_gain = -3
+costs_per_second = 0
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"
