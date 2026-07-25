@@ -42,7 +42,7 @@ func _render_content() -> void:
 
 func _remove_email_from_game(accepted: bool) -> void:
 	if Game.instance != null and data != null:
-		Game.instance.handle_email_completed(data, accepted)
+		EmailInbox.handle_email_completed(data, accepted)
 
 func on_yes_button_pressed() -> void:
 	SFXManager.play_sfx("Accept")

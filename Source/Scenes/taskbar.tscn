@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://db145jgce0osv" path="res://Source/Scenes/Windows/draggable_calculator.tscn" id="6_abkdu"]
 [ext_resource type="PackedScene" uid="uid://7uj002cgqudo" path="res://Source/Scenes/Windows/finance_window.tscn" id="9_feaok"]
 [ext_resource type="PackedScene" uid="uid://wl3d28r0s4bf" path="res://Source/Scenes/Windows/performance_window.tscn" id="10_bcqjf"]
-[ext_resource type="PackedScene" uid="uid://d0idc1xdvi4dn" path="res://Source/Scenes/Windows/draggable_clock.tscn" id="11_u3asn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wr65w"]
 atlas = ExtResource("2_avdbb")
@@ -52,10 +51,6 @@ load_path = "res://.godot/imported/UI.png-5316f7f135b94c3e36c1f6f7fce42a9b.ctex"
 [sub_resource type="AtlasTexture" id="AtlasTexture_lgiy1"]
 atlas = SubResource("CompressedTexture2D_et5jp")
 region = Rect2(64, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jqm85"]
-atlas = SubResource("CompressedTexture2D_et5jp")
-region = Rect2(64, 256, 64, 64)
 
 [node name="Taskbar" type="Panel" unique_id=1680170918]
 anchors_preset = 12
@@ -210,19 +205,6 @@ icon_alignment = 2
 script = ExtResource("2_rlqra")
 app_scene = ExtResource("10_bcqjf")
 app_title = "HR Dashboard"
-app_icon = Vector2i(1, 3)
-
-[node name="ClockButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=732820495]
-texture_filter = 3
-layout_mode = 2
-theme = ExtResource("1_wr65w")
-theme_type_variation = &"TaskBarButton"
-text = "Clock"
-icon = SubResource("AtlasTexture_jqm85")
-icon_alignment = 2
-script = ExtResource("2_rlqra")
-app_scene = ExtResource("11_u3asn")
-app_title = "Clock"
 app_icon = Vector2i(1, 3)
 
 [node name="ClockLabel" type="Label" parent="." unique_id=1266846179]

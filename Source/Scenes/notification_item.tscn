@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dygri6n83jbqn"]
+
+[ext_resource type="Script" uid="uid://fryp3ffbiese" path="res://Source/Scripts/notification_item.gd" id="1_pyek0"]
+
+[sub_resource type="Theme" id="Theme_wbo8u"]
+
+[sub_resource type="Theme" id="Theme_407i0"]
+
+[node name="NotificationItem" type="PanelContainer" unique_id=1725319064]
+offset_right = 250.0
+offset_bottom = 113.0
+theme = SubResource("Theme_wbo8u")
+script = ExtResource("1_pyek0")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=736711644]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=65395137]
+layout_mode = 2
+size_flags_vertical = 1
+theme = SubResource("Theme_407i0")
+theme_override_font_sizes/font_size = 32
+text = "Notify"
+text_overrun_behavior = 3

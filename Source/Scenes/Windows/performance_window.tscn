@@ -22,7 +22,8 @@ offset_top = -56.5
 offset_bottom = -17.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "Employee Performance"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "C.E.O. Approval Rating"
 horizontal_alignment = 1
 
 [node name="EmployeePerformanceLabel" type="Label" parent="VBoxContainer/ContentArea/Control" index="1" unique_id=1469448003]
@@ -35,5 +36,7 @@ offset_top = -19.5
 offset_bottom = 19.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "Number"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "100%"
 horizontal_alignment = 1

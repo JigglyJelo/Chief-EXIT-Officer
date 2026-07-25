@@ -11,4 +11,5 @@ accept_stock_percentage = -0.2
 accept_money_gain = -200
 accept_reputation_gain = -10
 decline_reputation_gain = 10
+repeatable = true
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"
