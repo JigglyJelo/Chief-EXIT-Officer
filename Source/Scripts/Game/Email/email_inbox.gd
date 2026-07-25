@@ -92,7 +92,7 @@ func _spawn_single_event() -> void:
 	email_list.append(new_event)
 	
 	refresh_inbox_ui()
-	SFXManager.play_sfx("Notification")
+	NotificationManager.notify("NEW: Email from " + new_event.sender)
 
 	# Handle steady spawning trigger
 	_total_emails_spawned += 1
