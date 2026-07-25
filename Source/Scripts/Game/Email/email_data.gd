@@ -17,6 +17,8 @@ class_name EmailEventData
 @export var next_email_on_accept: EmailEventData = null
 @export var next_email_on_decline: EmailEventData = null
 @export var repeatable: bool = false
+@export var appears_at_reply_count: int = 0
+@export var disapears_at_reply_count: int = INT64_MAX
 
 func get_next_email(accepted: bool) -> EmailEventData:
 	return next_email_on_accept if accepted else next_email_on_decline

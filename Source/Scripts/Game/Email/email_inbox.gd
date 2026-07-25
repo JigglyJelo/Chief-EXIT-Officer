@@ -3,6 +3,7 @@ class_name EmailInbox
 
 static var instance: EmailInbox
 
+static var emails_replied_to: int = 0
 @onready var vbox_container : VBoxContainer = %VBoxContainer
 @export var email_entry_scene : PackedScene
 
@@ -80,27 +81,39 @@ func _spawn_single_event() -> void:
 	# Penalize player if inbox is full
 	if email_list.size() >= INBOX_SIZE:
 		Game.reputation -= MISSED_EMAIL_REP_LOSS
-		NotificationManager.notify("Missed Email: -Approval","Decline")
+		NotificationManager.notify("Missed Email: -Approval", "Decline")
 		return
 
-	# Pull a random email from the pool
-	var index : int = randi_range(0, event_list.size() - 1)
-	var new_event : EmailEventData = event_list[index]
+	var valid_indices: Array[int] = []
+	
+	for i in range(event_list.size()):
+		var email = event_list[i]
+		if emails_replied_to >= email.appears_at_reply_count and emails_replied_to < email.disapears_at_reply_count:
+			valid_indices.append(i)
+			
+	if valid_indices.is_empty():
+		push_warning("Spawn blocked: No emails match reply count ", emails_replied_to)
+		return
+
+	var random_valid_index: int = valid_indices.pick_random()
+	var new_event : EmailEventData = event_list[random_valid_index]
 	
 	if not new_event.repeatable:
-		event_list.remove_at(index)
+		event_list.remove_at(random_valid_index)
+		
 	email_list.append(new_event)
 	
 	refresh_inbox_ui()
 	NotificationManager.notify("NEW: Email from " + new_event.sender, "Notification")
 
-	# Handle steady spawning trigger
 	_total_emails_spawned += 1
 	if _total_emails_spawned == steady_spawn_threshold and steady_spawn_timer.is_stopped():
 		steady_spawn_timer.start()
 
 # External UI scripts (like buttons) call this when a player acts on an email
 static func handle_email_completed(email: EmailEventData, accepted: bool) -> void:
+	emails_replied_to += 1
+	
 	instance.email_list.erase(email)
 
 	var next_email := email.get_next_email(accepted)
