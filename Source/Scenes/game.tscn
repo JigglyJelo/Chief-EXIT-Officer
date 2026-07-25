@@ -10,11 +10,16 @@
 [ext_resource type="Resource" uid="uid://cdjlp2cldg06f" path="res://Assets/Misc/Emails/CryptoScam.tres" id="6_odm6b"]
 [ext_resource type="Resource" uid="uid://dggtbocshrxts" path="res://Assets/Misc/Emails/BobConstruction.tres" id="7_drxvt"]
 [ext_resource type="Resource" uid="uid://cvv2s3oh4v2sv" path="res://Assets/Misc/Emails/GameDevelopment.tres" id="8_bjp6h"]
+[ext_resource type="Resource" uid="uid://ddwc5src3ugpo" path="res://Assets/Misc/Emails/GovWarning.tres" id="9_liad8"]
+[ext_resource type="Resource" uid="uid://cmnddwdnstvnt" path="res://Assets/Misc/Emails/ApproveExecutiveRaise.tres" id="10_4ou71"]
+[ext_resource type="Resource" uid="uid://bugxv8me3r0se" path="res://Assets/Misc/Emails/ApproveEmployeeRaise.tres" id="11_u8a41"]
+[ext_resource type="Resource" uid="uid://d3klgn3f5jrsn" path="res://Assets/Misc/Emails/RewardNigerianPrince.tres" id="12_p8tik"]
+[ext_resource type="Resource" uid="uid://bg0ha68heu4c5" path="res://Assets/Misc/Emails/LossNigerianPrince.tres" id="13_tssiv"]
 
 [node name="GameScene" type="Node" unique_id=2093587990]
 script = ExtResource("1_fpa02")
 stock_chart_points = Array[int]([0])
-event_list = Array[ExtResource("2_fpa02")]([ExtResource("4_nyhw0"), ExtResource("4_chc2a"), ExtResource("5_6wald"), ExtResource("6_odm6b"), ExtResource("7_drxvt"), ExtResource("8_bjp6h")])
+event_list = Array[ExtResource("2_fpa02")]([ExtResource("4_nyhw0"), ExtResource("4_chc2a"), ExtResource("5_6wald"), ExtResource("6_odm6b"), ExtResource("7_drxvt"), ExtResource("8_bjp6h"), ExtResource("9_liad8"), ExtResource("10_4ou71"), ExtResource("11_u8a41"), ExtResource("12_p8tik"), ExtResource("13_tssiv")])
 
 [node name="Windows" type="Node" parent="." unique_id=1678577048]
 

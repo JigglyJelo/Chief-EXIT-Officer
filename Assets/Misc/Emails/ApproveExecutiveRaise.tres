@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://cmnddwdnstvnt"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_jj6yq"]
+
+[resource]
+script = ExtResource("1_jj6yq")
+subject = "I need a swimming pool!"
+sender = "Nya <3"
+email_content = "Hello sir, for the upcoming pool party we plan on hosting; my pool has broken and I do not have funds between my child's horse back riding lessons and my $800 per week meals.  I am looking for a raise in order to pay for the pool repairs so the pool party can continue!  Please approve this request soon! Love Nya <3 "
+accept_stock_percentage = 1.2
+accept_money_gain = -1000
+accept_reputation_gain = 10
+decline_stock_percentage = -0.5
+decline_reputation_gain = -2
+costs_per_second = 1
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

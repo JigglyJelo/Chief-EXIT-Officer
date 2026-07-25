@@ -24,6 +24,11 @@ signal time_updated
 @export var reply_spawn_chance: float = 0.5
 @export var spawn_delay: float = 2.0
 
+@export var email_cap: int = 8
+@export var steady_spawn_threshold: int = 5
+@export var steady_spawn_interval: float = 10.0
+@export var overcap_reputation_loss: int = 3
+
 @export var stock_chart_points : Array[int]:
 	get:
 		return stock_chart_points
@@ -43,7 +48,9 @@ signal time_updated
 var money_second_timer: float
 var clock_timer : Timer
 var spawn_timer : Timer
+var steady_spawn_timer : Timer
 var _pending_spawns : int = 0
+var _total_emails_spawned : int = 0
 
 func _ready() -> void:
 	costs_per_second = STARTING_COSTS_PER_SECOND
@@ -71,6 +78,12 @@ func _ready() -> void:
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	add_child(spawn_timer)
 
+	steady_spawn_timer = Timer.new()
+	steady_spawn_timer.wait_time = steady_spawn_interval
+	steady_spawn_timer.one_shot = false
+	steady_spawn_timer.timeout.connect(_on_steady_spawn_timeout)
+	add_child(steady_spawn_timer)
+
 func _physics_process(delta: float) -> void:
 	money_second_timer += delta
 	if money_second_timer >= 1:
@@ -78,6 +91,7 @@ func _physics_process(delta: float) -> void:
 		money -= costs_per_second
 
 func _process(delta: float) -> void:
+	print("Money: %s, Reputation: %s, stock_price: %s" % [money, reputation, stock_price])
 	if Input.is_key_pressed(KEY_T):
 		money = 0
 	if Input.is_key_pressed(KEY_Y):
@@ -114,8 +128,16 @@ func _on_spawn_timer_timeout() -> void:
 	if _pending_spawns > 0:
 		spawn_timer.start()
 
+func _on_steady_spawn_timeout() -> void:
+	spawn_events(1)
+
 func _spawn_single_event() -> void:
 	if event_list.is_empty():
+		return
+
+	if email_list.size() >= email_cap:
+		reputation -= overcap_reputation_loss
+		SFXManager.play_sfx("Notification")
 		return
 
 	var pool : Array[EmailEventData] = event_list.duplicate()
@@ -129,6 +151,10 @@ func _spawn_single_event() -> void:
 	event_list = pool
 	email_list = updated_inbox
 	SFXManager.play_sfx("Notification")
+
+	_total_emails_spawned += 1
+	if _total_emails_spawned == steady_spawn_threshold and steady_spawn_timer.is_stopped():
+		steady_spawn_timer.start()
 
 func handle_email_completed(email: EmailEventData, accepted: bool) -> void:
 	var updated_inbox : Array[EmailEventData] = email_list.duplicate()

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://ddwc5src3ugpo"]
+
+[ext_resource type="Texture2D" uid="uid://uopog5j0hhvh" path="res://Assets/Images/FBI.png" id="1_gux0c"]
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_wwckj"]
+
+[resource]
+script = ExtResource("1_wwckj")
+subject = "DETECTED ILLEGAL ACTIVITIES AROUND OR ABOUT PREMISES"
+sender = "MichaelSteve@fbi.org"
+email_content = "Hello sir or madam!  I am Michael Steve, lead investigator of the management branch of the Federal Bureau of Investigations.  We have many reports of illegal/illicit goods being transported to/from the premises.  This is EXTREMELY illegal and we demand a forfeiture of these goods as well as a $10000 fine.  If we need to do an investigation, the costs will be bigger.  Make your choice correctly! {img}"
+accept_stock_percentage = -0.05
+accept_money_gain = -10000
+accept_reputation_gain = -3
+decline_stock_percentage = 1.0
+decline_reputation_gain = -1
+images = Array[Texture2D]([ExtResource("1_gux0c")])
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://bg0ha68heu4c5"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+[ext_resource type="Texture2D" uid="uid://cm8dhodr32yqf" path="res://Assets/Images/Gold.png" id="1_nfs2r"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Local Nigerian Prince"
+sender = "DaRealNigeranPrince@fmail.com"
+email_content = "Hello! I am your local Nigerian Prince!  I am requesting a wire transfer of $20000 in order to fund my next oil venture!  I will be sure to double your profits in the vast amount of gold I got haha!  I even put a picture of one in my mail! {img}"
+accept_stock_percentage = -0.5
+accept_money_gain = -5000
+accept_reputation_gain = -5
+decline_reputation_gain = -1
+images = Array[Texture2D]([ExtResource("1_nfs2r")])
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"
