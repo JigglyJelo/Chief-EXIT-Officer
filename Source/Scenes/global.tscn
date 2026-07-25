@@ -26,6 +26,7 @@ stream = ExtResource("5_43or0")
 
 [node name="Notification" type="AudioStreamPlayer" parent="SFXManager" unique_id=760341611]
 stream = ExtResource("6_ef2ov")
+max_polyphony = 5
 
 [node name="Bell" type="AudioStreamPlayer" parent="SFXManager" unique_id=967953360]
 stream = ExtResource("7_43or0")

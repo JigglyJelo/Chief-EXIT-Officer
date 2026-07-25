@@ -1,4 +1,5 @@
 extends Control
+class_name FinanceWindow
 
 @onready var balance_label: Label = $CurrentBalanceLabel
 @onready var costs_label: Label = $CurrentCostsLabel
@@ -15,7 +16,7 @@ func _process(_delta: float) -> void:
     if costs_label.text != formatted_costs:
         costs_label.text = formatted_costs
 
-func format_with_commas(number: int) -> String:
+static func format_with_commas(number: int) -> String:
     var s := str(number)
     var min_index := 2 if number < 0 else 1
     var i := s.length() - 3

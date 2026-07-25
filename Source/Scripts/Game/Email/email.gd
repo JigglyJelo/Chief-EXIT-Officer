@@ -42,12 +42,23 @@ func _render_content() -> void:
 
 func _remove_email_from_game(accepted: bool) -> void:
 	if Game.instance != null and data != null:
-		EmailInbox.handle_email_completed(data, accepted)
+		EmailManager.handle_email_completed(data, accepted)
 
 func on_yes_button_pressed() -> void:
 	SFXManager.play_sfx("Accept")
+	if data.accept_message != "":
+		NotificationManager.notify(data.accept_message)
 	Game.money += data.accept_money_gain
+	if data.accept_money_gain != 0:
+		NotificationManager.notify(("+" if data.accept_money_gain > 0 else "-") +  "$" + FinanceWindow.format_with_commas(abs(data.accept_money_gain)))
 	Game.reputation += data.accept_reputation_gain
+	if data.accept_reputation_gain != 0:
+		NotificationManager.notify(("+" if data.accept_reputation_gain > 0 else "-") + str(abs(data.accept_reputation_gain)) + "% Approval")
+	if data.accept_stock_percentage != 0:
+		if data.accept_stock_percentage > 0:
+			NotificationManager.notify("Stock Price Increased!")
+		else:
+			NotificationManager.notify("Stock Price Decreased.")
 	Game.update_stock_price(Game.stock_price * (1 + data.accept_stock_percentage))
 	Game.costs_per_second += data.costs_per_second
 	_remove_email_from_game(true)
@@ -55,9 +66,20 @@ func on_yes_button_pressed() -> void:
 
 func on_no_button_pressed() -> void:
 	SFXManager.play_sfx("Decline")
+	if data.decline_message != "":
+		NotificationManager.notify(data.decline_message)
 	Game.money += data.decline_money_gain
+	if data.decline_money_gain != 0:
+		NotificationManager.notify(("+" if data.decline_money_gain > 0 else "-") + "$" + FinanceWindow.format_with_commas(abs(data.decline_money_gain)))
 	Game.reputation += data.decline_reputation_gain
+	if data.decline_reputation_gain != 0:
+		NotificationManager.notify(("+" if data.decline_reputation_gain > 0 else "-") + str(abs(data.decline_reputation_gain)) + "% Approval")
 	Game.update_stock_price(Game.stock_price * (1 + data.decline_stock_percentage))
+	if data.decline_stock_percentage != 0:
+		if data.decline_stock_percentage > 0:
+			NotificationManager.notify("Stock Price Increased!")
+		else:
+			NotificationManager.notify("Stock Price Decreased.")
 	_remove_email_from_game(false)
 	EmailWindow.email_window_node.in_inbox = true
 

@@ -3,9 +3,6 @@
 [ext_resource type="Script" uid="uid://bcs5aqmrloaja" path="res://Source/Scripts/Game/Email/email_inbox.gd" id="1_o6xrh"]
 [ext_resource type="PackedScene" uid="uid://d1gwoc1kb3gxr" path="res://Source/Scenes/Game/email_inbox_entry.tscn" id="2_a2ov0"]
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="2_bjecq"]
-[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="3_7vu7q"]
-[ext_resource type="Resource" uid="uid://c3cnpbdyulf2a" path="res://Assets/Misc/Emails/DigDoug.tres" id="4_35470"]
-[ext_resource type="Resource" uid="uid://j71w2ogcswmp" path="res://Assets/Misc/Emails/CryptoMoon.tres" id="5_l04jk"]
 
 [node name="email_inbox" type="Control" unique_id=1452071794]
 layout_mode = 3
@@ -17,7 +14,6 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_o6xrh")
 email_entry_scene = ExtResource("2_a2ov0")
-event_list = Array[ExtResource("3_7vu7q")]([ExtResource("4_35470"), ExtResource("5_l04jk")])
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=724394967]
 layout_mode = 1

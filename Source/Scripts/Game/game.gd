@@ -45,6 +45,7 @@ func _ready() -> void:
 	reputation = STARTING_REPUTATION
 	stock_price = STARTING_STOCK_PRICE
 	time = 0
+	EmailManager.emails_replied_to = 0
 	
 	clock_timer = Timer.new()
 	clock_timer.wait_time = 0.625 
