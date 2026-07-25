@@ -87,7 +87,8 @@ func _spawn_single_event() -> void:
 	var index : int = randi_range(0, event_list.size() - 1)
 	var new_event : EmailEventData = event_list[index]
 	
-	event_list.remove_at(index)
+	if not new_event.repeatable:
+		event_list.remove_at(index)
 	email_list.append(new_event)
 	
 	refresh_inbox_ui()

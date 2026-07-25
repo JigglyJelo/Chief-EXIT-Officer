@@ -16,6 +16,7 @@ class_name EmailEventData
 @export var costs_per_second : int
 @export var next_email_on_accept: EmailEventData = null
 @export var next_email_on_decline: EmailEventData = null
+@export var repeatable: bool = false
 
 func get_next_email(accepted: bool) -> EmailEventData:
 	return next_email_on_accept if accepted else next_email_on_decline
