@@ -16,8 +16,8 @@ enum SceneType{
 func _ready() -> void:
 	global_node = self
 	switch_scene(SceneType.MENU)
-	get_window().size = Vector2i(1280, 720)
-	get_window().move_to_center()
+	#get_window().size = Vector2i(1280, 720)
+	#get_window().move_to_center()
 
 static func switch_scene(new_scene_type: SceneType) -> void:
 	global_node.get_tree().paused = false
