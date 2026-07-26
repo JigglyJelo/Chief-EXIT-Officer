@@ -15,6 +15,7 @@ decline_stock_percentage = -0.1
 decline_reputation_gain = -10
 images = Array[Texture2D]([ExtResource("1_nfs2r")])
 costs_per_second = -10000
+repeatable = true
 appears_at_reply_count = 10
 accept_message = "Good Choice."
 decline_message = "Big Mistake."
