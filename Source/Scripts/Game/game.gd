@@ -60,6 +60,7 @@ func _physics_process(delta: float) -> void:
 		money -= costs_per_second
 
 func _process(_delta: float) -> void:
+	print("Money: %s, Reputation: %s, stock_price: %s" % [money, reputation, stock_price])
 	# Debug hotkeys
 	if Input.is_key_pressed(KEY_T):
 		money = 0
