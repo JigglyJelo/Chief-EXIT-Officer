@@ -17,18 +17,30 @@ axis_color = Color(0, 1, 1, 0.34901962)
 tick_color = Color(1, 0, 1, 0.2)
 label_font_size = 20
 
-[node name="Panel" type="Panel" parent="." unique_id=903761356]
-unique_name_in_owner = true
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1250082831]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ValueLabel" type="Label" parent="VBoxContainer" unique_id=970283718]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "778899"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=903761356]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
 mouse_filter = 2
 theme = ExtResource("2_6pxio")
 theme_type_variation = &"WindowPanel"
 
+<<<<<<< HEAD
 [node name="ValueLabel" type="Label" parent="." unique_id=970283718]
 unique_name_in_owner = true
 layout_mode = 1
@@ -44,5 +56,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "778899"
 horizontal_alignment = 1
 
+=======
+>>>>>>> 513d61317f40a2b6b0ccd3d6230f0bce61a70bcf
 [node name="Line2D" type="Line2D" parent="." unique_id=80612791]
 unique_name_in_owner = true

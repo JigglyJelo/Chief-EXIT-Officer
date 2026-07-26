@@ -29,11 +29,13 @@ polygon = PackedVector2Array(1920, 0, 1920, 1080, 0, 1080, 0, 0)
 offset_left = 1430.0
 offset_right = 1920.0
 offset_bottom = 985.0
+mouse_filter = 2
 script = ExtResource("4_3vbow")
 notification_scene = ExtResource("5_nyhw0")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1342702777]
 layout_mode = 2
+mouse_filter = 2
 alignment = 2
 
 [node name="EmailManager" type="Node" parent="." unique_id=186021739]
