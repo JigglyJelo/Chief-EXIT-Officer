@@ -13,7 +13,7 @@ const EMAIL_PATH: String = "res://Assets/Misc/Emails/"
 
 # Timer Speed Settings
 @export var initial_spawn_interval: float = 10    # The slowest speed (starts here)
-@export var min_spawn_interval: float = 2.0       # The fastest speed (caps here)
+@export var min_spawn_interval: float = 1.5       # The fastest speed (caps here)
 @export var timer_steepness: float = 0.125        # How suddenly the speed ramps up (higher = sharper ramp)
 @export var timer_midpoint: int = 15              # At what reply count the speed is exactly halfway between initial and min
 
