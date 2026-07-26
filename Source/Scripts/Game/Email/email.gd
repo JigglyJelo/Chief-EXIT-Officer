@@ -55,10 +55,10 @@ func on_yes_button_pressed() -> void:
 	if data.accept_reputation_gain != 0:
 		NotificationManager.notify(("+" if data.accept_reputation_gain > 0 else "-") + str(abs(data.accept_reputation_gain)) + "% Approval")
 	if data.accept_stock_percentage != 0:
-		if data.accept_stock_percentage > 0:
-			NotificationManager.notify("Stock Price Increased!")
+		if data.accept_stock_percentage >= 0:
+			NotificationManager.notify("Stock Price: +" + str(data.accept_stock_percentage*100) + "%")
 		else:
-			NotificationManager.notify("Stock Price Decreased.")
+			NotificationManager.notify("Stock Price: " + str(data.accept_stock_percentage*100) + "%")
 	Game.update_stock_price(Game.stock_price * (1 + data.accept_stock_percentage))
 	Game.costs_per_second += data.costs_per_second
 	_remove_email_from_game(true)
@@ -76,10 +76,10 @@ func on_no_button_pressed() -> void:
 		NotificationManager.notify(("+" if data.decline_reputation_gain > 0 else "-") + str(abs(data.decline_reputation_gain)) + "% Approval")
 	Game.update_stock_price(Game.stock_price * (1 + data.decline_stock_percentage))
 	if data.decline_stock_percentage != 0:
-		if data.decline_stock_percentage > 0:
-			NotificationManager.notify("Stock Price Increased!")
+		if data.decline_stock_percentage >= 0:
+			NotificationManager.notify("Stock Price: +" + str(data.decline_stock_percentage*100) + "%")
 		else:
-			NotificationManager.notify("Stock Price Decreased.")
+			NotificationManager.notify("Stock Price: " + str(data.accept_stock_percentage*100) + "%")
 	_remove_email_from_game(false)
 	EmailWindow.email_window_node.in_inbox = true
 

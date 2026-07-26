@@ -6,10 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bdb4n1ialhy13" path="res://Source/Scenes/Game/background.tscn" id="4_fpa02"]
 [ext_resource type="PackedScene" uid="uid://dygri6n83jbqn" path="res://Source/Scenes/notification_item.tscn" id="5_nyhw0"]
 [ext_resource type="Script" uid="uid://pfwo40powpqs" path="res://Source/Scripts/email_manager.gd" id="6_nyhw0"]
-[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="7_chc2a"]
-[ext_resource type="Resource" uid="uid://j71w2ogcswmp" path="res://Assets/Misc/Emails/CryptoMoon.tres" id="8_6wald"]
-[ext_resource type="Resource" uid="uid://bg0ha68heu4c5" path="res://Assets/Misc/Emails/LossNigerianPrince.tres" id="9_odm6b"]
-[ext_resource type="Resource" uid="uid://cvv2s3oh4v2sv" path="res://Assets/Misc/Emails/GameDevelopment.tres" id="10_drxvt"]
 
 [node name="GameScene" type="Node" unique_id=2093587990]
 script = ExtResource("1_fpa02")
@@ -40,4 +36,3 @@ alignment = 2
 
 [node name="EmailManager" type="Node" parent="." unique_id=186021739]
 script = ExtResource("6_nyhw0")
-event_list = Array[ExtResource("7_chc2a")]([ExtResource("8_6wald"), ExtResource("9_odm6b"), ExtResource("10_drxvt")])

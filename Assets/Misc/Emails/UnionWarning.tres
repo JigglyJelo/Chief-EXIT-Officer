@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://d1bvcbnnpule7"]
 
-[ext_resource type="Resource" uid="uid://b83c870q3fujk" path="res://Assets/Misc/Emails/UnionAccept.tres" id="1_2a65s"]
+[ext_resource type="Resource" uid="uid://b83c870q3fujk" path="res://Assets/Misc/Emails/Follow Ups/UnionAccept.tres" id="1_2a65s"]
 [ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
-[ext_resource type="Resource" uid="uid://ddxqgsh56yoqo" path="res://Assets/Misc/Emails/UnionDecline.tres" id="2_qc028"]
+[ext_resource type="Resource" uid="uid://ddxqgsh56yoqo" path="res://Assets/Misc/Emails/Follow Ups/UnionDecline.tres" id="2_qc028"]
 
 [resource]
 script = ExtResource("1_87d8t")

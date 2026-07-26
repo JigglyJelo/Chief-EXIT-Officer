@@ -5,9 +5,9 @@
 
 [resource]
 script = ExtResource("1_wwckj")
-subject = "Gratitude for Compliance"
-sender = "MichaelSteve@fbi.org"
-email_content = "Hello sir or madam! Thank you for your compliance! Turns out we overcharged and thus have returned some extra cash!{img}"
+subject = "End of formal Investigations"
+sender = "Federal Bureau of Investigations"
+email_content = "Thank you for your compliance with our previous investigation. Turns out we overcharged and thus have refunded some money.{img}"
 accept_stock_percentage = 0.05
 accept_money_gain = 500000
 accept_reputation_gain = 3

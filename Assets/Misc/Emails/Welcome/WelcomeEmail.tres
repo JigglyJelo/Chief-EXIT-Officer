@@ -6,7 +6,7 @@
 script = ExtResource("1_duyym")
 subject = "Congratulations!"
 sender = "The Board of Directors"
-email_content = "Congratulations of your recent appointment to C.E.O.! As you know our main priorities the three S's Safety, Service, & Shareholders will be our utmost concern. Just make sure to reply and Accept or Decline any Emails you get A.S.A.P! Congratulations again and have a good day!"
+email_content = "Congratulations of your recent appointment to C.E.O.! As you know our main priorities the three S's Safety, Service, & Shareholders will be our utmost concern. Just make sure to reply yes or no to any Emails you get A.S.A.P! Congratulations again and have a good day!"
 accept_reputation_gain = 5
 decline_reputation_gain = -25
 appears_at_reply_count = 2147483647

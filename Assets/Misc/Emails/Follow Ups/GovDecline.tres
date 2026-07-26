@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_wwckj")
 subject = "WE WARNED YOU!"
-sender = "MichaelSteve@fbi.org"
-email_content = "Hello sir or madam!  I WARNED YOU.  We have performed a full investigation and have found more wrongdoings and have issued another $20,000 fine. {img}"
+sender = "Federal Bureau of Investigations"
+email_content = "We have performed a full investigation and have found more wrongdoings and have issued another $20,000 fine. {img}"
 accept_stock_percentage = -0.05
 accept_money_gain = -2000000
 accept_reputation_gain = -5

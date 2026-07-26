@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://cvv2s3oh4v2sv"]
 
+[ext_resource type="Resource" uid="uid://c3cnpbdyulf2a" path="res://Assets/Misc/Emails/Follow Ups/DigDoug.tres" id="1_amny4"]
 [ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_neq6t"]
 
 [resource]
@@ -14,6 +15,6 @@ decline_stock_percentage = 3.0
 decline_money_gain = 50
 decline_reputation_gain = 3
 costs_per_second = 100000
-repeatable = true
+next_email_on_accept = ExtResource("1_amny4")
 appears_at_reply_count = 5
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

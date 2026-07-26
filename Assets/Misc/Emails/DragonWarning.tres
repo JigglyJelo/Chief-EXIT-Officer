@@ -7,7 +7,6 @@ script = ExtResource("1_acq1")
 subject = "NEED HELP FIGHTING A DRAGON"
 sender = "Local Air Defense"
 email_content = "WE NEED HELP FIGHTING A DRAGON WE NEED HELLA CASH FOR THIS PLEASE QUICK"
-accept_stock_percentage = 0.25
 accept_money_gain = -50000
 accept_reputation_gain = 20
 decline_reputation_gain = -3

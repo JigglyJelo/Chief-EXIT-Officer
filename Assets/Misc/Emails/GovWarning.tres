@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://uopog5j0hhvh" path="res://Assets/Images/FBI.png" id="1_gux0c"]
 [ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_wwckj"]
-[ext_resource type="Resource" uid="uid://d08lea3xerc2j" path="res://Assets/Misc/Emails/GovAccept.tres" id="2_0x6p3"]
-[ext_resource type="Resource" uid="uid://cg4pfjni8rasm" path="res://Assets/Misc/Emails/GovDecline.tres" id="3_2kr57"]
+[ext_resource type="Resource" uid="uid://d08lea3xerc2j" path="res://Assets/Misc/Emails/Follow Ups/GovAccept.tres" id="2_0x6p3"]
+[ext_resource type="Resource" uid="uid://cg4pfjni8rasm" path="res://Assets/Misc/Emails/Follow Ups/GovDecline.tres" id="3_2kr57"]
 
 [resource]
 script = ExtResource("1_wwckj")

@@ -4,13 +4,20 @@ class_name Game
 static var instance : Game
 static var windows_node: Node
 
-const STARTING_MONEY: int = 50000000
+const STARTING_MONEY: int = 10000000
 const STARTING_REPUTATION: int = 50
 const STARTING_STOCK_PRICE: float = 10.0
 const STARTING_COSTS_PER_SECOND: int = 8000
 const END_TIME: int = 480
 
-static var costs_per_second: int
+static var costs_per_second: int:
+	get:
+		return costs_per_second
+	set(value):
+		if value < STARTING_COSTS_PER_SECOND:
+			costs_per_second = STARTING_COSTS_PER_SECOND
+		else:
+			costs_per_second = value
 static var money: int
 static var stock_price: float
 static var time: int = 0

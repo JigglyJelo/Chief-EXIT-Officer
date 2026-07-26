@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_jj6yq")
-subject = "I need a swimming pool!"
-sender = "Naya <3"
+subject = "Executive Pay Increase"
+sender = "Board of Directors"
 email_content = "Good day C.E.O. because of the Companies recent growth the board of directors are willing to approve a raise for the executives!"
 accept_stock_percentage = 0.05
 accept_money_gain = -1000
@@ -13,4 +13,5 @@ accept_reputation_gain = -10
 decline_stock_percentage = -0.05
 decline_reputation_gain = 10
 costs_per_second = 10000
+repeatable = true
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

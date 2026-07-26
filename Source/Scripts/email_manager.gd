@@ -6,26 +6,44 @@ static var instance: EmailManager
 static var emails_replied_to: int = 0
 
 @export_category("Email Settings")
-@export var event_list : Array[EmailEventData] # Pool of potential emails
-@export var reply_spawn_chance: float = 0.5
+const EMAIL_PATH: String = "res://Assets/Misc/Emails/" 
 @export var spawn_delay: float = 2.0
+
+@export_group("Dynamic Difficulty (Logistic Curve)")
+
+# Timer Speed Settings
+@export var initial_spawn_interval: float = 15.0     # The slowest speed (starts here)
+@export var min_spawn_interval: float = 4.0          # The fastest speed (caps here)
+@export var timer_steepness: float = 0.15            # How suddenly the speed ramps up (higher = sharper ramp)
+@export var timer_midpoint: int = 30                 # At what reply count the speed is exactly halfway between initial and min
+
+# Burst Chance Settings
+@export var initial_reply_chance: float = 0.2        # The lowest chance (starts here)
+@export var max_reply_chance: float = 0.8            # The highest chance (caps here)
+@export var chance_steepness: float = 0.15           # How suddenly the chance ramps up
+@export var chance_midpoint: int = 30                # At what reply count the chance is exactly halfway
 
 const INBOX_SIZE: int = 8
 const MISSED_EMAIL_REP_LOSS: int = 3
 @export var steady_spawn_threshold: int = 5
-@export var steady_spawn_interval: float = 10.0
 
-var email_list : Array[EmailEventData] # Active emails in the inbox
+var event_list : Array[EmailEventData] = [] 
+var email_list : Array[EmailEventData] = [] 
 
 var spawn_timer : Timer
 var steady_spawn_timer : Timer
 var _pending_spawns : int = 0
 var _total_emails_spawned : int = 0
 
-signal inbox_updated # Tells the UI to redraw when things change
+var current_reply_chance: float
+
+signal inbox_updated 
 
 func _ready() -> void:
 	instance = self
+	_load_emails_from_folder(EMAIL_PATH)
+	
+	current_reply_chance = initial_reply_chance
 	
 	spawn_timer = Timer.new()
 	spawn_timer.wait_time = spawn_delay
@@ -34,7 +52,7 @@ func _ready() -> void:
 	add_child(spawn_timer)
 
 	steady_spawn_timer = Timer.new()
-	steady_spawn_timer.wait_time = steady_spawn_interval
+	steady_spawn_timer.wait_time = initial_spawn_interval 
 	steady_spawn_timer.one_shot = false
 	steady_spawn_timer.timeout.connect(_on_steady_spawn_timeout)
 	add_child(steady_spawn_timer)
@@ -45,6 +63,29 @@ func _ready() -> void:
 			email_list.append(welcome_email)
 			
 	inbox_updated.emit()
+
+func _load_emails_from_folder(folder_path: String) -> void:
+	var dir = DirAccess.open(folder_path)
+	
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		
+		while file_name != "":
+			if not dir.current_is_dir() and not file_name.begins_with("."):
+				var clean_name = file_name.trim_suffix(".remap")
+				
+				if not clean_name.ends_with(".import"):
+					var full_path = folder_path.path_join(clean_name)
+					var resource = load(full_path) as EmailEventData 
+					
+					if resource:
+						event_list.append(resource)
+						
+			file_name = dir.get_next()
+		print("EmailManager: Loaded ", event_list.size(), " emails from ", folder_path)
+	else:
+		push_error("EmailManager: Could not open directory at: " + folder_path)
 
 static func spawn_events(amount: int) -> void:
 	if amount <= 0:
@@ -97,8 +138,24 @@ func _spawn_single_event() -> void:
 	if _total_emails_spawned == steady_spawn_threshold and steady_spawn_timer.is_stopped():
 		steady_spawn_timer.start()
 
+func _update_rates() -> void:
+	# Standard Logistic Function: f(x) = L / (1 + e^(-k(x-x0)))
+	# L = maximum value, k = steepness, x0 = midpoint, x = current replies
+	
+	var timer_range = initial_spawn_interval - min_spawn_interval
+	var timer_progress = timer_range / (1.0 + exp(-timer_steepness * (emails_replied_to - timer_midpoint)))
+	# Subtract progress because we want the interval to go DOWN (get faster)
+	steady_spawn_timer.wait_time = initial_spawn_interval - timer_progress
+	
+	var chance_range = max_reply_chance - initial_reply_chance
+	var chance_progress = chance_range / (1.0 + exp(-chance_steepness * (emails_replied_to - chance_midpoint)))
+	# Add progress because we want the chance to go UP (get likelier)
+	current_reply_chance = initial_reply_chance + chance_progress
+
 static func handle_email_completed(email: EmailEventData, accepted: bool) -> void:
 	emails_replied_to += 1
+	
+	instance._update_rates()
 	
 	instance.email_list.erase(email)
 
@@ -107,9 +164,15 @@ static func handle_email_completed(email: EmailEventData, accepted: bool) -> voi
 		instance.event_list.append(next_email)
 
 	var amount_to_spawn: int = 0
+	
+	# --- NEW: Empty Inbox Logic ---
 	if instance.email_list.is_empty():
 		amount_to_spawn = 1
-	elif randf() <= instance.reply_spawn_chance:
+		# If the background timer is running, reset it so we don't get 
+		# a burst spawn AND a background spawn immediately after.
+		if not instance.steady_spawn_timer.is_stopped():
+			instance.steady_spawn_timer.start() 
+	elif randf() <= instance.current_reply_chance: 
 		amount_to_spawn = randi_range(1, 3)
 
 	instance.inbox_updated.emit()
