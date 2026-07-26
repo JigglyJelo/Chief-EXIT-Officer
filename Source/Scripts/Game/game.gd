@@ -68,10 +68,11 @@ func _physics_process(delta: float) -> void:
 
 func _process(_delta: float) -> void:
 	# Debug hotkeys
-	if Input.is_key_pressed(KEY_T):
-		money = 0
-	if Input.is_key_pressed(KEY_Y):
-		reputation = 0
+	if OS.has_feature("editor"):
+		if Input.is_key_pressed(KEY_T):
+			money = 0
+		if Input.is_key_pressed(KEY_Y):
+			reputation = 0
 		
 	# Game Over condition check
 	if process_mode != Node.PROCESS_MODE_PAUSABLE:
