@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://bcow5tsgtq181"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_570l2"]
+[ext_resource type="Resource" uid="uid://dit2nafwrmpl5" path="res://Assets/Misc/Emails/Follow Ups/thanksformoney.tres" id="1_thhit"]
+
+[resource]
+script = ExtResource("1_570l2")
+subject = "can i have ten dollar"
+sender = "a guy"
+email_content = "please just ten dollar bill"
+accept_money_gain = -10
+next_email_on_accept = ExtResource("1_thhit")
+accept_message = "thanks"
+decline_message = "ok"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

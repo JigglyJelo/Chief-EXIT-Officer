@@ -10,4 +10,5 @@ email_content = "Hello C.E.O. as we previously estimated the costs to repair the
 accept_money_gain = -100000
 accept_reputation_gain = 2
 decline_reputation_gain = -7
+repeatable = true
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

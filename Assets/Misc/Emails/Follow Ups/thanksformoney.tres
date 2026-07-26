@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://dit2nafwrmpl5"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_ph8xw"]
+
+[resource]
+script = ExtResource("1_ph8xw")
+subject = "thanks for the $11"
+sender = "a guy"
+email_content = "can i buy one of your stock now with the dollars"
+accept_stock_percentage = 5.0
+accept_money_gain = 11
+accept_reputation_gain = 5
+accept_message = "thanks"
+decline_message = "ok"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"
