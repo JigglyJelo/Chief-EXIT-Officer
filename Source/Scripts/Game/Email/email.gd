@@ -79,7 +79,7 @@ func on_no_button_pressed() -> void:
 		if data.decline_stock_percentage >= 0:
 			NotificationManager.notify("Stock Price: +" + str(data.decline_stock_percentage*100) + "%")
 		else:
-			NotificationManager.notify("Stock Price: " + str(data.accept_stock_percentage*100) + "%")
+			NotificationManager.notify("Stock Price: " + str(data.decline_stock_percentage*100) + "%")
 	_remove_email_from_game(false)
 	EmailWindow.email_window_node.in_inbox = true
 
