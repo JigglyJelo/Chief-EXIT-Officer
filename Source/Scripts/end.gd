@@ -12,7 +12,7 @@ var end_condition: EndingCondition
 @onready var ending_rect : TextureRect = %EndingRect
 
 func _ready() -> void:
-	if Game.money <= 0:
+	if Game.money <= 0 or Game.stock_price <= 0:
 		end_condition = EndingCondition.BANKRUPT
 	else:
 		end_condition = EndingCondition.FIRED
