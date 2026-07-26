@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d08pkqxruxf2l" path="res://Source/Scripts/Windows/finance_window.gd" id="2_qklhs"]
 
 [node name="DraggableWindow" unique_id=1119667702 instance=ExtResource("1_lg24w")]
+process_mode = 3
 custom_minimum_size = Vector2(280, 135)
 offset_right = -1598.0
 offset_bottom = -799.0

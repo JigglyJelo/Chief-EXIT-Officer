@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bou1isfcyj1qf" path="res://Source/Scripts/Windows/performance_window.gd" id="2_3wwj4"]
 
 [node name="DraggableWindow" unique_id=1119667702 instance=ExtResource("1_gu8u0")]
+process_mode = 3
 custom_minimum_size = Vector2(355, 180)
 offset_right = -1548.0
 offset_bottom = -781.0
