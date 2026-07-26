@@ -13,7 +13,7 @@
 
 [node name="GameScene" type="Node" unique_id=2093587990]
 script = ExtResource("1_fpa02")
-stock_chart_points = Array[int]([0])
+stock_chart_points = Array[int]([10])
 
 [node name="Windows" type="Node" parent="." unique_id=1678577048]
 

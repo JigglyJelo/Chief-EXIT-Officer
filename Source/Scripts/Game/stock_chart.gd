@@ -5,7 +5,7 @@ class_name StockChart
 @onready var panel : Panel   = %Panel
 @onready var line2d : Line2D = %Line2D
 @onready var value_label : Label = get_node_or_null("%ValueLabel")
-
+@export var baseline_value : float = 10.0
 
 @export var left_margin : float = 40.0
 @export var right_margin : float = 20.0
@@ -75,17 +75,13 @@ func _plot_rect() -> Rect2:
 # so the chart rescales as the low-water mark moves.
 func _value_bounds() -> Vector2:
 	if points.is_empty():
-		return Vector2(0.0, 1.0)
+		return Vector2(baseline_value - 1.0, baseline_value + 1.0)
 
 	var min_val : float = points[0]
 	var max_val : float = points[0]
 	for p in points:
 		min_val = minf(min_val, p)
 		max_val = maxf(max_val, p)
-
-	# keep zero visible on the chart when the data doesn't already cross it
-	min_val = minf(min_val, 0.0)
-	max_val = maxf(max_val, 0.0)
 
 	var raw_range := max_val - min_val
 	if raw_range <= 0.0:
@@ -212,10 +208,10 @@ func _draw_axes() -> void:
 	var bounds := _value_bounds()
 	var range_val : float = bounds.y - bounds.x
 
-	# Zero baseline (net-change reference line), only drawn if 0 is in range
-	if bounds.x <= 0.0 and bounds.y >= 0.0:
-		var zero_y := _value_to_y(0.0, bounds, plot)
-		panel.draw_line(Vector2(plot.position.x, zero_y), Vector2(plot.position.x + plot.size.x, zero_y), axis_color, 1.0)
+	# Starting-price reference line, only drawn if it's in range
+	if bounds.x <= baseline_value and bounds.y >= baseline_value:
+		var baseline_y := _value_to_y(baseline_value, bounds, plot)
+		panel.draw_line(Vector2(plot.position.x, baseline_y), Vector2(plot.position.x + plot.size.x, baseline_y), axis_color, 1.0)
 
 	# Left axis line
 	panel.draw_line(plot.position, Vector2(plot.position.x, plot.position.y + plot.size.y), axis_color, 1.0)
@@ -224,16 +220,16 @@ func _draw_axes() -> void:
 	var step := _nice_step(range_val, y_tick_target_count)
 	if step > 0.0:
 		var first_tick : float = ceil(bounds.x / step) * step
-		var value := first_tick
+		var value : float = first_tick
 		while value <= bounds.y:
 			var y := _value_to_y(value, bounds, plot)
 			panel.draw_line(Vector2(plot.position.x - 5.0, y), Vector2(plot.position.x, y), tick_color, 1.0)
 
-			var label := "0" if is_equal_approx(value, 0.0) else ("+%d" % int(value) if value > 0.0 else "%d" % int(value))
+			var label := "%d" % int(round(value))
 			var color := label_color_neutral
-			if value > 0.0:
+			if value > baseline_value:
 				color = label_color_positive
-			elif value < 0.0:
+			elif value < baseline_value:
 				color = label_color_negative
 			var text_size := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
 			var label_pos := Vector2(plot.position.x - 8.0 - text_size.x, y + text_size.y * 0.25)
