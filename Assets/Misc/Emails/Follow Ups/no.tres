@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://b816nit8srify"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_nv4b2"]
+
+[resource]
+script = ExtResource("1_nv4b2")
+subject = "No"
+sender = "Mr. No (Formerly Mr. Yes)"
+email_content = "No."
+accept_reputation_gain = -5
+decline_reputation_gain = 8
+repeatable = true
+accept_message = "Yes."
+decline_message = "No."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

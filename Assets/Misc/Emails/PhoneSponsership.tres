@@ -7,10 +7,10 @@
 script = ExtResource("1_87d8t")
 subject = "REQUESTING SPONSERSHIP FOR NEW PHONE"
 sender = "bLates@bahyoo.org"
-email_content = "Greetings!  I am Bill Lates and I am developing my new cellular device!  The new phone: The Edial!  I am sure it will be the next big tech giant and I am requesting several million dollars for industrial and marketing help!"
-accept_stock_percentage = 0.3
-accept_money_gain = -5000000
-accept_reputation_gain = 35
+email_content = "Greetings!  I am Bill Lates and I am developing my new cellular device!  The new phone: The Edial!  I am sure it will be the next big tech giant and I am requesting one million dollars for industrial and marketing help!"
+accept_stock_percentage = 0.5
+accept_money_gain = -1000000
+accept_reputation_gain = 5
 decline_stock_percentage = 0.02
 decline_money_gain = 0
 decline_reputation_gain = 2
