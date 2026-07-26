@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://c66ecgrk0sgdn" path="res://Source/Scripts/Menus/main_menu_background.gd" id="2_2au3c"]
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="3_2pwif"]
 [ext_resource type="Texture2D" uid="uid://1dshh5ry2833" path="res://Assets/Images/Logo.png" id="4_n4ced"]
+[ext_resource type="Texture2D" uid="uid://m6vsg4s5iw6h" path="res://Assets/Misc/UI.png" id="5_pt2lf"]
+[ext_resource type="Script" uid="uid://beyk2tiemu7yw" path="res://Source/Scripts/menu_taskbar.gd" id="6_weo5w"]
 
 [sub_resource type="Gradient" id="Gradient_qauuv"]
 colors = PackedColorArray(0, 0, 1, 1, 1, 0, 1, 1)
@@ -11,6 +13,10 @@ colors = PackedColorArray(0, 0, 1, 1, 1, 0, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_je06m"]
 gradient = SubResource("Gradient_qauuv")
 fill_from = Vector2(0.057692308, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6dh8"]
+atlas = ExtResource("5_pt2lf")
+region = Rect2(0, 64, 64, 64)
 
 [node name="MenuScene" type="Node" unique_id=204958597]
 
@@ -49,7 +55,7 @@ texture = ExtResource("4_n4ced")
 [node name="UsernameLabel" type="Label" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=2019469027]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Ringo"
+text = "C.E.O."
 horizontal_alignment = 1
 
 [node name="PasswordEntry" type="LineEdit" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=1005542204]
@@ -72,6 +78,50 @@ unique_name_in_owner = true
 self_modulate = Color(0, 1, 1, 1)
 layout_mode = 2
 disabled = true
-text = "Start"
+text = "Log In"
+
+[node name="Taskbar" type="Panel" parent="." unique_id=1680170918]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -95.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("3_2pwif")
+script = ExtResource("6_weo5w")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Taskbar" unique_id=1476414873]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 5
+alignment = 2
+
+[node name="SettingsButton" type="Button" parent="Taskbar/HBoxContainer" unique_id=487716165]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TaskBarButton"
+icon = SubResource("AtlasTexture_j6dh8")
+
+[node name="ClockLabel" type="Label" parent="Taskbar" unique_id=1266846179]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -19.5
+offset_right = 156.0
+offset_bottom = 19.5
+grow_vertical = 2
+text = "12:00 PM"
+horizontal_alignment = 2
+
+[node name="Windows" type="Node" parent="." unique_id=730533090]
 
 [connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Start" to="MainMenu" method="_on_start_pressed"]
+[connection signal="pressed" from="Taskbar/HBoxContainer/SettingsButton" to="Taskbar" method="_on_settings_button_pressed"]
