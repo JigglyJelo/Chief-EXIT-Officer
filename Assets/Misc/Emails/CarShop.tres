@@ -9,7 +9,6 @@ sender = "Dr. Tires"
 email_content = "I am Dr. Tires. The master of all tires and I need half of a million dollars for my luxury car shop!"
 accept_stock_percentage = 0.15
 accept_money_gain = -500000
-accept_reputation_gain = 2
 accept_message = "oh goody"
 decline_message = "damn!"
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

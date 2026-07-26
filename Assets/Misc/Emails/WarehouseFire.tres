@@ -8,7 +8,6 @@ subject = "URGENT: Warehouse Fire"
 sender = "Regional Operations"
 email_content = "Warehouse 4 is on fire. We can pay for emergency suppression now, or let it burn and deal with the insurance claim later. Either way it's expensive."
 accept_money_gain = -150000
-accept_reputation_gain = -1
 decline_money_gain = -300000
 decline_reputation_gain = -8
 decline_stock_percentage = -0.1

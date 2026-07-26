@@ -11,7 +11,6 @@ email_content = "Hey There baby!  Are you in need of a stress-free environment a
 accept_money_gain = -35000
 accept_reputation_gain = -5
 decline_money_gain = 0
-decline_reputation_gain = 0
 images = Array[Texture2D]([ExtResource("1_nfs2r")])
 repeatable = true
 appears_at_reply_count = 5

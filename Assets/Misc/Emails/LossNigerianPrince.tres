@@ -11,7 +11,6 @@ email_content = "Hello! I am your local Nigerian Prince!  I am requesting a wire
 accept_stock_percentage = -0.05
 accept_money_gain = -50000
 accept_reputation_gain = -5
-decline_reputation_gain = -1
 images = Array[Texture2D]([ExtResource("1_nfs2r")])
 costs_per_second = -5000
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

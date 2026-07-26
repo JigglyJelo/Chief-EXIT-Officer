@@ -9,7 +9,6 @@ sender = "CryptoMOON@TechStartupYouNeverHeardOfbefore.com"
 email_content = "INVEST YOUR MONEY INTO THIS NEW CRYPTO PROJECT.  WE ARE GURANTEED TO 10x OUR PROFITS WITH YOUR HELP!  WILL YOU JOIN US?"
 accept_stock_percentage = 0.2
 accept_money_gain = 1000
-accept_reputation_gain = 10
 costs_per_second = -10000
 repeatable = true
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -9,6 +9,6 @@ sender = "Brian D. (Accounting)"
 email_content = "Hello BOSS!  From an internal review from HR, we have determined that many remote workers do not justify the costs they currently have.  We are considering a return to office mandate for these employees."
 accept_stock_percentage = 0.1
 accept_reputation_gain = -5
-decline_reputation_gain = -5
+decline_reputation_gain = 5
 costs_per_second = -5000
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -10,7 +10,6 @@ email_content = "Hello there C.E.O. I have a very serious buisness proposal in r
 accept_stock_percentage = -0.3
 accept_money_gain = 1
 accept_reputation_gain = -50
-decline_reputation_gain = 5
 costs_per_second = 1000
 repeatable = true
 appears_at_reply_count = 3

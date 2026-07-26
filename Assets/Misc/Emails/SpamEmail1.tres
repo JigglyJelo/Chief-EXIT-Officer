@@ -11,7 +11,6 @@ email_content = "Hello Sir!  We are here to inform that your company {INSERT COM
 accept_stock_percentage = -0.02
 accept_money_gain = -100
 accept_reputation_gain = -5
-decline_reputation_gain = 5
 images = Array[Texture2D]([ExtResource("1_qjf1o")])
 costs_per_second = 1000
 repeatable = true

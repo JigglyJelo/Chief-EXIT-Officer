@@ -9,7 +9,6 @@ sender = "Brian D. from Accounting"
 email_content = "Hello BOSS! I am from accounting and I learned that a company we have merged with: Lintendo Co has gone under!  They are requesting a bailout of 100,000. I am not sure if this is a good idea but we should do the best for the companies under our umbrella."
 accept_stock_percentage = 0.1
 accept_money_gain = -100000
-accept_reputation_gain = 5
 decline_money_gain = 0
 decline_reputation_gain = -2
 costs_per_second = 1
