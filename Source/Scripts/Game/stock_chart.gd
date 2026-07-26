@@ -37,6 +37,14 @@ func _ready() -> void:
 	panel.draw.connect(_draw_axes)
 	if Game.instance == null:
 		return
+		
+	# Seed the chart using duplicate() to preserve Game.gd's strict Array type (e.g. Array[int])
+	if points.is_empty() or (points.size() == 1 and points[0] == 0):
+		var initial_points = points.duplicate()
+		initial_points.clear()
+		initial_points.append(int(Game.instance.stock_price))
+		points = initial_points
+		
 	Game.instance.stock_chart_updated.connect(update_chart)
 	panel.resized.connect(update_chart)
 	update_chart.call_deferred()
@@ -51,7 +59,7 @@ func _exit_tree() -> void:
 	if panel != null and panel.resized.is_connected(update_chart):
 		panel.resized.disconnect(update_chart)
 
-func add_point(new_y_position : int):
+func add_point(new_y_position : int) -> void:
 	var updated_points := points.duplicate()
 	if updated_points.size() > 30:
 		updated_points.clear()
@@ -73,9 +81,11 @@ func _plot_rect() -> Rect2:
 # Returns the padded [min, max] value range currently on the chart.
 # The floor is always the lowest value reached (never floored at 0),
 # so the chart rescales as the low-water mark moves.
+# Returns the padded [min, max] value range currently on the chart.
 func _value_bounds() -> Vector2:
 	if points.is_empty():
-		return Vector2(0.0, 1.0)
+		var current_price := float(Game.instance.stock_price) if Game.instance != null else 0.0
+		return Vector2(current_price - 0.5, current_price + 0.5)
 
 	var min_val : float = points[0]
 	var max_val : float = points[0]
@@ -83,14 +93,12 @@ func _value_bounds() -> Vector2:
 		min_val = minf(min_val, p)
 		max_val = maxf(max_val, p)
 
-	# keep zero visible on the chart when the data doesn't already cross it
-	min_val = minf(min_val, 0.0)
-	max_val = maxf(max_val, 0.0)
-
 	var raw_range := max_val - min_val
 	if raw_range <= 0.0:
 		raw_range = 1.0
-		max_val = min_val + raw_range
+		# Center the flat line instead of forcing it to the bottom
+		min_val -= 0.5
+		max_val += 0.5
 
 	var pad := raw_range * y_padding_ratio
 	return Vector2(min_val - pad, max_val + pad)
@@ -125,7 +133,7 @@ func _value_to_y(value: float, bounds: Vector2, plot: Rect2) -> float:
 
 # --------------------------------------------------------------------------
 
-func update_chart():
+func update_chart() -> void:
 	if panel == null or line2d == null:
 		return
 
