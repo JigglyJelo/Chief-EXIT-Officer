@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://ddtijx18tdub4"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Quarterly Vendor Discount Offer"
+sender = "Bulk Supplies Co."
+email_content = "Order early this quarter and lock in our loyalty discount. Same offer, every quarter, for as long as you keep buying."
+accept_money_gain = -10000
+accept_stock_percentage = 0.01
+accept_reputation_gain = 1
+decline_reputation_gain = -1
+repeatable = true
+appears_at_reply_count = 5
+accept_message = "Stocked up and saved a bit."
+decline_message = "Guess we're paying full price again."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://bqcknv7wetara"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Tabloid Wants a Quote"
+sender = "Daily Buzz Reporter"
+email_content = "We're running a hit piece on companies like yours next week whether you comment or not. Pay for a 'sponsored rebuttal' or take the story as-is."
+accept_money_gain = -25000
+accept_reputation_gain = 0
+decline_reputation_gain = -3
+repeatable = true
+appears_at_reply_count = 10
+accept_message = "Your rebuttal ran, buried on page 12."
+decline_message = "The hit piece ran. It stings a little less each time."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://bwr6drdvrp5mi"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "I Have the Toy Brick"
+sender = "Big Bricks & Co"
+email_content = "That's right! I got the brick.  You want it?  You can have a piece for 5k!"
+accept_money_gain = -5000
+accept_reputation_gain = 5
+decline_reputation_gain = -1
+repeatable = true
+appears_at_reply_count = 10
+accept_message = "5000 for a toy huh"
+decline_message = "The toy cannot be that valuable... right?"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

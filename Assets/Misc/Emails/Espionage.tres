@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://xyrexenwme5h"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "we know what you did in server room 3"
+sender = "???"
+email_content = "One of your employees has been feeding VellCorp your internal reports for months. We have the emails. We'll expose him quietly for a fee, or let it all go public along with a few... other things we found."
+accept_money_gain = -90000
+accept_reputation_gain = 1
+decline_reputation_gain = -7
+decline_stock_percentage = -0.15
+appears_at_reply_count = 15
+accept_message = "The mole was quietly let go. No headlines."
+decline_message = "He leaked our documents..."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

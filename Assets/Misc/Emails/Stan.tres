@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://cocrnt7whtasl"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "i have a shrine of you sir"
+sender = "your #1 fan (Kevin)"
+email_content = "Sir. SIR. I have collected every press photo of you since 2016. I even bought your new video game! Please just reply to this email, ANYTHING, and I will love you forever. I already tattooed the logo."
+accept_reputation_gain = 3
+accept_money_gain = -500
+decline_reputation_gain = -1
+appears_at_reply_count = 11
+accept_message = "Kevin cried tears of joy. He's outside now."
+decline_message = "Kevin has started a forum thread about you."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

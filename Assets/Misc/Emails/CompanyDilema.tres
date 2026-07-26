@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://drdkxxa0gtava"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "A Friendly Proposal From a Competitor"
+sender = "Marcus Vell, CEO of VellCorp"
+email_content = "Let's not pretend we like each other. I'm proposing a price-fixing arrangement: we both raise prices, we both profit, nobody's the wiser. Or don't, and I'll undercut you into the ground. Your call."
+accept_money_gain = 120000
+accept_stock_percentage = 0.05
+accept_reputation_gain = -6
+decline_stock_percentage = -0.1
+decline_reputation_gain = 2
+appears_at_reply_count = 13
+accept_message = "Marcus sends a bottle of champagne. And a threat."
+decline_message = "VellCorp just slashed their prices 40%."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

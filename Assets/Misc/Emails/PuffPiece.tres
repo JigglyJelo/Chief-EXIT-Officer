@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://mapmtcwhtasa"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Weekly Industry Newsletter Feature"
+sender = "Trade Weekly Editor"
+email_content = "We run a spotlight feature every week. Pay the sponsorship fee and it's your company this time!"
+accept_money_gain = -3000
+accept_reputation_gain = 5
+decline_reputation_gain = 0
+repeatable = true
+appears_at_reply_count = 4
+accept_message = "Nice little write-up this week."
+decline_message = "Someone else got the spotlight."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"
