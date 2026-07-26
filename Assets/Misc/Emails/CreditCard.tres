@@ -9,6 +9,6 @@ sender = "Marcus Fell"
 email_content = "Good afternoon, our underwriting team has pre-approved your company for an emergency line of credit. Funds can be wired same-day. Note that interest accrues immediately regardless of usage, so ongoing overhead will rise slightly once the line is active. Shall we proceed?"
 accept_money_gain = 8000
 accept_reputation_gain = -1
-costs_per_second = 3
+costs_per_second = 10000
 repeatable = true
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

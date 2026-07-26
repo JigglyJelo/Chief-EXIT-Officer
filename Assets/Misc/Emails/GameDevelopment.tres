@@ -13,4 +13,5 @@ accept_reputation_gain = -2
 decline_stock_percentage = 3.0
 decline_money_gain = 50
 decline_reputation_gain = 3
+costs_per_second = 100000
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

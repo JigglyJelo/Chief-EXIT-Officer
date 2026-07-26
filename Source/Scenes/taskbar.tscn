@@ -54,7 +54,8 @@ atlas = SubResource("CompressedTexture2D_u3asn")
 region = Rect2(0, 64, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l4hh0"]
-region = Rect2(0, 0, 64, 64)
+atlas = ExtResource("2_avdbb")
+region = Rect2(0, 320, 64, 64)
 
 [node name="Taskbar" type="Panel" unique_id=1680170918]
 anchors_preset = 12
