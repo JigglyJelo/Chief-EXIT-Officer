@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://ds420fgiykiov"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+[ext_resource type="Texture2D" uid="uid://cm8dhodr32yqf" path="res://Assets/Images/Gold.png" id="1_nfs2r"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "BUY GOLD BEFORE THE APOCALYPSE"
+sender = "BC"
+email_content = "BUY GOLD HAHAHAHAHHAHAHAHAHAHHA"
+accept_stock_percentage = 0.75
+accept_money_gain = -350000
+accept_reputation_gain = 10
+decline_money_gain = 100000
+decline_reputation_gain = 5
+images = Array[Texture2D]([ExtResource("1_nfs2r")])
+repeatable = true
+appears_at_reply_count = 10
+accept_message = "BUY GOLD BYEEEEEEEEEEEEEE!"
+decline_message = "SUCKER!"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

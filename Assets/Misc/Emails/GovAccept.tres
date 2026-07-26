@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://d08lea3xerc2j"]
+
+[ext_resource type="Texture2D" uid="uid://uopog5j0hhvh" path="res://Assets/Images/FBI.png" id="1_gux0c"]
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_wwckj"]
+
+[resource]
+script = ExtResource("1_wwckj")
+subject = "Gratitude for Compliance"
+sender = "MichaelSteve@fbi.org"
+email_content = "Hello sir or madam! Thank you for your compliance! Turns out we overcharged and thus have returned some extra cash!{img}"
+accept_stock_percentage = 0.05
+accept_money_gain = 500000
+accept_reputation_gain = 3
+decline_stock_percentage = 0.05
+decline_money_gain = 500000
+decline_reputation_gain = 3
+images = Array[Texture2D]([ExtResource("1_gux0c")])
+accept_message = "Thank You!"
+decline_message = "Thank You!"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

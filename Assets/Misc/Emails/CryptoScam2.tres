@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://c7n4v1wq0htme"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Exclusive Crypto Opportunity"
+sender = "Chad from BlockChainz LLC"
+email_content = "Bro. BRO. This coin is about to 100x. Put company reserves in NOW before the whales notice. Trust me."
+accept_money_gain = -400000
+accept_stock_percentage = -0.2
+accept_reputation_gain = -6
+decline_money_gain = 5000
+decline_reputation_gain = 3
+appears_at_reply_count = 6
+accept_message = "It's probably just a dip..."
+decline_message = "Smart move. Chad is now in jail."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

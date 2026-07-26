@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://b2ekk3tbrnsrg"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_wwckj"]
+
+[resource]
+script = ExtResource("1_wwckj")
+subject = "Need more bait for fishing"
+sender = "Freaky Fish Guy"
+email_content = "hello, i am in need of bait to bait myself : D"
+accept_stock_percentage = 0.15
+accept_money_gain = -3500
+accept_reputation_gain = 2
+decline_stock_percentage = 0.15
+decline_reputation_gain = 2
+accept_message = "oh goody"
+decline_message = "damn!"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

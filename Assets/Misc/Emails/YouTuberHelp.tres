@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://ye65o4pax2fu"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+[ext_resource type="Texture2D" uid="uid://cm8dhodr32yqf" path="res://Assets/Images/Gold.png" id="1_nfs2r"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Need Help to fund my life dream"
+sender = "TL"
+email_content = "Hello, my king died of cancer.  This is very rough on me and my family and I want to honor him and I need 400,000 to fund his funeral.  He was a great man.  Thank you...."
+accept_stock_percentage = 0.15
+accept_money_gain = -400000
+accept_reputation_gain = 40
+decline_money_gain = 100000
+decline_reputation_gain = 10
+images = Array[Texture2D]([ExtResource("1_nfs2r")])
+repeatable = true
+appears_at_reply_count = 15
+accept_message = "Thank you!"
+decline_message = "I shouldn't burden you with this..."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

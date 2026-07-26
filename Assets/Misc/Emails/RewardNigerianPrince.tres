@@ -13,4 +13,5 @@ accept_money_gain = 5000
 accept_reputation_gain = 25
 decline_reputation_gain = -1
 images = Array[Texture2D]([ExtResource("1_x06kv")])
+costs_per_second = -50000
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://be5612sidkp28"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "URGENT: Warehouse Fire"
+sender = "Regional Operations"
+email_content = "Warehouse 4 is on fire. We can pay for emergency suppression now, or let it burn and deal with the insurance claim later. Either way it's expensive."
+accept_money_gain = -150000
+accept_reputation_gain = -1
+decline_money_gain = -300000
+decline_reputation_gain = -8
+decline_stock_percentage = -0.12
+appears_at_reply_count = 12
+accept_message = "Fire's out. Ouch, the bill."
+decline_message = "It's all over the news now."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

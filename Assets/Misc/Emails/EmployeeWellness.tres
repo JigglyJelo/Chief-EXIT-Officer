@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://5ee0ud3oojk"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Employee Wellness Program"
+sender = "HR Department"
+email_content = "We're proposing a voluntary wellness stipend for staff. Costs a bit either way, but morale matters. Approve the full program or a scaled-back version?"
+accept_money_gain = -20000
+accept_reputation_gain = 6
+accept_stock_percentage = 0.03
+decline_money_gain = -5000
+decline_reputation_gain = 2
+appears_at_reply_count = 4
+repeatable = true
+accept_message = "Employees are thrilled!"
+decline_message = "A modest gesture, but appreciated."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

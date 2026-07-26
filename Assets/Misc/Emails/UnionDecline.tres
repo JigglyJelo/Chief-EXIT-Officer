@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://ddxqgsh56yoqo"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Union Takes More Power"
+sender = "Warehouse Workers Council"
+email_content = "We are taking more money.  20% raise or we walk"
+accept_money_gain = -100000
+accept_reputation_gain = 7
+decline_stock_percentage = -0.06
+decline_reputation_gain = -4
+costs_per_second = -1000
+repeatable = true
+appears_at_reply_count = 12
+accept_message = "Good Choice"
+decline_message = "You Will hear from us again!"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

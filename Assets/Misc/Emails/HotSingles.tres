@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://m2omtdv860uv"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+[ext_resource type="Texture2D" uid="uid://cm8dhodr32yqf" path="res://Assets/Images/Gold.png" id="1_nfs2r"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "HOT SINGLES 2M AWAY FROM YOU"
+sender = "YouKnowWho"
+email_content = "Hey There baby!  Are you in need of a stress-free environment away from work?  Well call us and throw us some money and we will fix all of your problems ;)"
+accept_money_gain = -35000
+accept_reputation_gain = -5
+decline_money_gain = 10000
+decline_reputation_gain = 5
+images = Array[Texture2D]([ExtResource("1_nfs2r")])
+repeatable = true
+appears_at_reply_count = 5
+accept_message = "Good Choice"
+decline_message = ";)"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

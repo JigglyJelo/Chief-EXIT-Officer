@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://cyfq348i73fr"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Local Charity Invitation"
+sender = "City Foundation"
+email_content = "Attend our funrun as a sponsor, or just send a smaller donation instead. Either way, good press for you."
+accept_money_gain = -15000
+accept_reputation_gain = 5
+accept_stock_percentage = 0.02
+decline_money_gain = -2000
+decline_reputation_gain = 1
+appears_at_reply_count = 3
+repeatable = true
+accept_message = "Great photos in the paper tomorrow."
+decline_message = "A quiet, tasteful gesture."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://dldo2grplxqpt"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_wwckj"]
+
+[resource]
+script = ExtResource("1_wwckj")
+subject = "Need loan for Cookie Shop"
+sender = "doughy"
+email_content = "Hello Sir!, I am requesting a 50k loan for my new cookie shop.  We will be selling chocolate, vanilia, and raisin cookie!"
+accept_stock_percentage = 0.25
+accept_money_gain = -50000
+accept_reputation_gain = 5
+decline_stock_percentage = -0.05
+decline_reputation_gain = -3
+costs_per_second = 5000
+accept_message = "Thank You!"
+decline_message = "Next Time!"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

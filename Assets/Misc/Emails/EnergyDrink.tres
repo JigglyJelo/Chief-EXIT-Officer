@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://b3yak2mfjqrpl"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Partnership Proposal - Synergy Corp"
+sender = "Synergy Corp Business Dev"
+email_content = "We'd love to co-brand a product line with you. Big exposure, minimal effort on your end. Say yes and we handle everything!"
+accept_stock_percentage = 0.15
+accept_money_gain = 75000
+accept_reputation_gain = 4
+decline_stock_percentage = -0.08
+decline_reputation_gain = -2
+appears_at_reply_count = 8
+accept_message = "Excited to get started!"
+decline_message = "Their loss. Or ours."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"
