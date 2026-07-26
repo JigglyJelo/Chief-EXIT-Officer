@@ -9,4 +9,6 @@ sender = "fkl;afjklnle;"
 email_content = "jgkdlfgnsd;gj;klfdujglk;gsdgjdsklgjhndfklgnuiopgdsgiodfsguiopdsfgjodijgmdg;dlkfgndsjgkbgfsgkl;sdgjd;fklsgjmdfksnbfbjhg;jnl;sdgjdfslkg;usdk;fg"
 repeatable = true
 appears_at_reply_count = 3
+accept_message = "fl;dsjfkl;gjdkaklsdajf"
+decline_message = "fl;dsjfkl;gjdkaklsdajf"
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

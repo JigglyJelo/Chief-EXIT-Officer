@@ -8,4 +8,6 @@ subject = "HELP WITH MATH"
 sender = "son"
 email_content = "DAD I need help with my math homework it is asking for what the answer to 479 / 5 i think it is 95.9 but i want to double check with you is my answer right?"
 accept_reputation_gain = -10
+accept_message = "i got it wrong"
+decline_message = "thanks"
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

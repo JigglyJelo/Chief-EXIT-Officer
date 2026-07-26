@@ -8,7 +8,7 @@ static var instance: NotificationManager
 
 func _ready() -> void:
 	instance = self
-	notify("bruh")
+	notify("NEW: Email from Board of Directors", "Notification")
 
 
 

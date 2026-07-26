@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://db145jgce0osv" path="res://Source/Scenes/Windows/draggable_calculator.tscn" id="6_abkdu"]
 [ext_resource type="PackedScene" uid="uid://7uj002cgqudo" path="res://Source/Scenes/Windows/finance_window.tscn" id="9_feaok"]
 [ext_resource type="PackedScene" uid="uid://wl3d28r0s4bf" path="res://Source/Scenes/Windows/performance_window.tscn" id="10_bcqjf"]
-[ext_resource type="PackedScene" uid="uid://w1g45cbo6u" path="res://Source/Scenes/Windows/draggable_credits.tscn" id="12_lwt1i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wr65w"]
 atlas = ExtResource("2_avdbb")
@@ -52,10 +51,6 @@ load_path = "res://.godot/imported/UI.png-5316f7f135b94c3e36c1f6f7fce42a9b.ctex"
 [sub_resource type="AtlasTexture" id="AtlasTexture_jqm85"]
 atlas = SubResource("CompressedTexture2D_u3asn")
 region = Rect2(0, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l4hh0"]
-atlas = ExtResource("2_avdbb")
-region = Rect2(0, 320, 64, 64)
 
 [node name="Taskbar" type="Panel" unique_id=1680170918]
 anchors_preset = 12
@@ -211,19 +206,6 @@ script = ExtResource("2_rlqra")
 app_scene = ExtResource("5_7rax1")
 app_title = "Settings"
 app_icon = Vector2i(0, 1)
-
-[node name="CreditsButton" type="Button" parent="StartMenu/HFlowContainer" unique_id=554744397]
-texture_filter = 3
-layout_mode = 2
-theme = ExtResource("1_wr65w")
-theme_type_variation = &"TaskBarButton"
-text = "Credits"
-icon = SubResource("AtlasTexture_l4hh0")
-icon_alignment = 2
-script = ExtResource("2_rlqra")
-app_scene = ExtResource("12_lwt1i")
-app_title = "Credits"
-app_icon = Vector2i(0, 5)
 
 [node name="ClockLabel" type="Label" parent="." unique_id=1266846179]
 layout_mode = 1
