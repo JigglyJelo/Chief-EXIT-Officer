@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dl3g1wwb571y8" path="res://Source/Scripts/global.gd" id="1_jcera"]
 [ext_resource type="Script" uid="uid://bqy7qoqr73o08" path="res://Source/Scripts/sfx_manager.gd" id="2_unkqf"]
-[ext_resource type="AudioStream" uid="uid://cwjoy1bs5pbqe" path="res://Assets/Audio/Sound/coinsplash.ogg" id="3_0hv76"]
 [ext_resource type="AudioStream" uid="uid://du6r63vjalpux" path="res://Assets/Audio/Sound/click_3.ogg" id="4_0otrw"]
 [ext_resource type="AudioStream" uid="uid://bos4h2gx8pb35" path="res://Assets/Audio/Sound/click_4.ogg" id="5_43or0"]
 [ext_resource type="AudioStream" uid="uid://y2w0lrctcw48" path="res://Assets/Audio/Sound/alert.wav" id="6_ef2ov"]
@@ -14,9 +13,6 @@ script = ExtResource("1_jcera")
 [node name="SFXManager" type="Node" parent="." unique_id=74054931]
 process_mode = 3
 script = ExtResource("2_unkqf")
-
-[node name="Test" type="AudioStreamPlayer" parent="SFXManager" unique_id=2957514]
-stream = ExtResource("3_0hv76")
 
 [node name="Accept" type="AudioStreamPlayer" parent="SFXManager" unique_id=2000250322]
 stream = ExtResource("4_0otrw")
