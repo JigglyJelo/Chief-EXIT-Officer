@@ -13,9 +13,9 @@ polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
 
 [node name="MenuButton" type="Button" parent="." unique_id=1752643193]
 offset_left = 407.0
-offset_top = 1015.0
+offset_top = 1029.0
 offset_right = 1533.0
-offset_bottom = 1046.0
+offset_bottom = 1076.0
 theme = ExtResource("2_pmouj")
 theme_type_variation = &"TaskBarButton"
 text = "return to main menu"
@@ -27,9 +27,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -640.0
-offset_top = -403.0
+offset_top = -540.0
 offset_right = 640.0
-offset_bottom = 403.0
+offset_bottom = 464.5
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -48,7 +48,7 @@ horizontal_alignment = 1
 
 [node name="EndingRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=924179306]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(1200, 800)
+custom_minimum_size = Vector2(1200, 720)
 layout_mode = 2
 texture = ExtResource("3_r2pvo")
 expand_mode = 1
@@ -56,9 +56,15 @@ stretch_mode = 5
 
 [node name="EndingLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=184681260]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 text = "game over"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StatsLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1964737623]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Final Stats:"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

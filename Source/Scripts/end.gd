@@ -31,6 +31,7 @@ func _ready() -> void:
 			_sued_liable_ending()
 		elif end_condition == EndingCondition.FIRED:
 			_sued_guilty_ending()
+	%StatsLabel.text = "Final Stats:\n Company Balance: $" + str(Game.money) + " | C.E.O. Approval Rating: " + str(Game.reputation) + "% | Stock Price: $" + str(Game.stock_price)
 
 func _on_menu_button_pressed() -> void:
 	Global.switch_scene(Global.SceneType.MENU)
