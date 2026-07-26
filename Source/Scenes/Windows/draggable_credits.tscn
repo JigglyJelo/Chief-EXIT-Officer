@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://w1g45cbo6u"]
+
+[ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_xvgi3"]
+[ext_resource type="Script" uid="uid://g2ug1144vrfi" path="res://Source/Scripts/Windows/credits_window.gd" id="2_b7bbl"]
+
+[node name="DraggableWindow" unique_id=1119667702 instance=ExtResource("1_xvgi3")]
+
+[node name="Control" parent="VBoxContainer/ContentArea" parent_id_path=PackedInt32Array(1676292024) index="0" unique_id=515228305]
+script = ExtResource("2_b7bbl")
+
+[node name="CreditsLabel" type="Label" parent="VBoxContainer/ContentArea/Control" index="0" unique_id=1523460615]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(-1, 200)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -182.5
+offset_right = 0.5
+offset_bottom = 182.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "xyz"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
