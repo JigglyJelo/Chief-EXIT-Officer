@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_87d8t")
 subject = "Local Nigerian Prince"
-sender = "DaRealNigeranPrince@fmail.com"
+sender = "RealNigerianPrince@fmail.com"
 email_content = "Hello! I am your local Nigerian Prince!  I am requesting a wire transfer of $20000 in order to fund my next oil venture!  I will be sure to double your profits in the vast amount of gold I got haha!  I even put a picture of one in my mail! {img}"
 accept_stock_percentage = -0.05
 accept_money_gain = -50000

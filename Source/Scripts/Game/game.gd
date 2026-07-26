@@ -6,7 +6,7 @@ static var windows_node: Node
 
 const STARTING_MONEY: int = 10000000
 const STARTING_REPUTATION: int = 50
-const STARTING_STOCK_PRICE: float = 10.0
+const STARTING_STOCK_PRICE: float = 12.0
 const STARTING_COSTS_PER_SECOND: int = 8000
 const END_TIME: int = 480
 

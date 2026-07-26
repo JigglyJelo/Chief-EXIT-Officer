@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://bgy64k113xcv2"]
 
-[ext_resource type="Texture2D" uid="uid://uopog5j0hhvh" path="res://Assets/Images/FBI.png" id="1_gux0c"]
 [ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_wwckj"]
 
 [resource]
@@ -9,11 +8,8 @@ subject = "Luxury Car Shop GRAND OPENING"
 sender = "Dr. Tires"
 email_content = "I am Dr. Tires. The master of all tires and I need half of a million dollars for my luxury car shop!"
 accept_stock_percentage = 0.15
-accept_money_gain = -5000000
+accept_money_gain = -500000
 accept_reputation_gain = 2
-decline_stock_percentage = 0
-decline_money_gain = 0
-decline_reputation_gain = 0
 accept_message = "oh goody"
 decline_message = "damn!"
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

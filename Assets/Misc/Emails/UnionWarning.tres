@@ -11,7 +11,6 @@ sender = "Warehouse Workers Council"
 email_content = "We're asking for a modest raise and better break schedules. Reasonable people, reasonable ask. Don't make this ugly."
 accept_money_gain = -60000
 accept_reputation_gain = 7
-decline_stock_percentage = -0.06
 decline_reputation_gain = -4
 costs_per_second = -1000
 next_email_on_accept = ExtResource("1_2a65s")
