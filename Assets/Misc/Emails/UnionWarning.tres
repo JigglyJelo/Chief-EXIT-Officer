@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://d1bvcbnnpule7"]
+
+[ext_resource type="Resource" uid="uid://b83c870q3fujk" path="res://Assets/Misc/Emails/UnionAccept.tres" id="1_2a65s"]
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+[ext_resource type="Resource" uid="uid://ddxqgsh56yoqo" path="res://Assets/Misc/Emails/UnionDecline.tres" id="2_qc028"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Union Negotiation Request"
+sender = "Warehouse Workers Council"
+email_content = "We're asking for a modest raise and better break schedules. Reasonable people, reasonable ask. Don't make this ugly."
+accept_money_gain = -60000
+accept_reputation_gain = 7
+decline_stock_percentage = -0.06
+decline_reputation_gain = -4
+costs_per_second = -1000
+next_email_on_accept = ExtResource("1_2a65s")
+next_email_on_decline = ExtResource("2_qc028")
+appears_at_reply_count = 9
+accept_message = "Deal. Productivity's already up."
+decline_message = "They're organizing a walkout."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

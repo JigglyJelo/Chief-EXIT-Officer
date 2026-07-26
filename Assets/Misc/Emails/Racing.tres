@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://dcb7561q1kx4u"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Sponsor Our Racing Team"
+sender = "Vroom Motorsports"
+email_content = "Put your logo on our car and get your brand in front of MILLIONS. Small upfront cost, guaranteed exposure (results not guaranteed)."
+accept_money_gain = -200000
+accept_reputation_gain = -2
+decline_money_gain = 2000
+decline_reputation_gain = 1
+repeatable = true
+appears_at_reply_count = 7
+accept_message = "The car crashed lap 2."
+decline_message = "Bullet, dodged."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

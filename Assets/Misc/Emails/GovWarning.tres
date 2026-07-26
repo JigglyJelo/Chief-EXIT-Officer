@@ -18,6 +18,7 @@ decline_reputation_gain = -1
 images = Array[Texture2D]([ExtResource("1_gux0c")])
 next_email_on_accept = ExtResource("2_0x6p3")
 next_email_on_decline = ExtResource("3_2kr57")
+appears_at_reply_count = 10
 accept_message = "Thank you for your cooportation"
 decline_message = "You will regret it."
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

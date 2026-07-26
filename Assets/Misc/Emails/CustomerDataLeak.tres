@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://cj1gow6fk71fs"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "Data Breach Disclosure Deadline"
+sender = "Chief Legal Counsel"
+email_content = "Customer data was leaked three weeks ago. We can disclose now and eat the backlash, or stay quiet and risk a much bigger scandal if it leaks."
+accept_reputation_gain = -4
+accept_money_gain = -80000
+decline_reputation_gain = -10
+decline_stock_percentage = -0.18
+decline_money_gain = -50000
+appears_at_reply_count = 14
+accept_message = "Painful, but honest."
+decline_message = "A whistleblower just went public."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

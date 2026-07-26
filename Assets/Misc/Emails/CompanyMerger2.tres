@@ -11,4 +11,5 @@ accept_stock_percentage = 1
 accept_money_gain = -500000
 accept_reputation_gain = 20
 costs_per_second = 30000
+appears_at_reply_count = 20
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://c6tlvvb06brf6"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_87d8t"]
+[ext_resource type="Texture2D" uid="uid://cm8dhodr32yqf" path="res://Assets/Images/Gold.png" id="1_nfs2r"]
+
+[resource]
+script = ExtResource("1_87d8t")
+subject = "We need to hide the truth"
+sender = "The Shareholders"
+email_content = "We need to bury the illegal activities that have occured at this company.  You will need to approve or we are leaving and revealing this information to you all!"
+accept_stock_percentage = 0.35
+accept_money_gain = 500000
+accept_reputation_gain = 2
+decline_stock_percentage = -0.1
+decline_reputation_gain = -5
+images = Array[Texture2D]([ExtResource("1_nfs2r")])
+costs_per_second = -10000
+appears_at_reply_count = 10
+accept_message = "Good Choice!"
+decline_message = "We Warned You"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"
