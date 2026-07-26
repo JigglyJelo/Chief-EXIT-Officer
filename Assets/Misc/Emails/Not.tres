@@ -9,6 +9,7 @@ sender = "Shady Inc."
 email_content = "Do you not want to not not not get an investment opportunity of not getting a large investment of $100,000?"
 decline_stock_percentage = 0.1
 decline_money_gain = 100000
+repeatable = true
 appears_at_reply_count = 3
 accept_message = "Guess you didn't want it"
 decline_message = "You wanted it"

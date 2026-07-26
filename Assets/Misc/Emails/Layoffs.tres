@@ -12,4 +12,5 @@ accept_reputation_gain = -10
 decline_stock_percentage = -0.05
 decline_reputation_gain = 10
 costs_per_second = -2000
+repeatable = true
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"
