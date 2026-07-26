@@ -4,14 +4,13 @@
 
 [resource]
 script = ExtResource("1_acq1")
-subject = "I Found You!"
+subject = "Professional buisness deal!"
 sender = "SonuTheNecro"
-email_content = "Are you reading my emails? If you accept this email, I'm taking half of your company : D"
-accept_stock_percentage = -0.5
-accept_money_gain = -1
-accept_reputation_gain = -2
+email_content = "Hello there C.E.O. I have a very serious buisness proposal in regards to your company. In exchange for half of your stock I will give you one dollar."
+accept_stock_percentage = -50
+accept_money_gain = 1
+accept_reputation_gain = -50
 decline_stock_percentage = 1
-decline_money_gain = 10000
-decline_reputation_gain = 10
-costs_per_second = 1
+decline_reputation_gain = 5
+costs_per_second = 1000
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://dim0fi33vx53y"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_oivl7"]
+
+[resource]
+script = ExtResource("1_oivl7")
+subject = "Yearly Employee Holiday Bonus"
+sender = "Finance Department"
+email_content = "Hello C.E.O. as you know it is nearing time for our companies annual Holiday bonus. After looking at the finances it would end up costing $100,000 which would have to come directly out of our dividend payouts. Should we proceed with the bonuses regardless?"
+accept_money_gain = -100000
+accept_reputation_gain = 10
+decline_stock_percentage = 10.0
+decline_reputation_gain = -12
+accept_message = "Happy Holidays!"
+decline_message = "Gotta think about the shareholders."
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

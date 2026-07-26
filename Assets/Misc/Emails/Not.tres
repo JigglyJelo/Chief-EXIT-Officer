@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://htaaktbj83gu"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_y2ll2"]
+
+[resource]
+script = ExtResource("1_y2ll2")
+subject = "Do you not want it"
+sender = "Shady Inc."
+email_content = "Do you not want to not not not get an investment opportunity of not getting a large investment of $100,000?"
+decline_stock_percentage = 10
+decline_money_gain = 100000
+appears_at_reply_count = 3
+accept_message = "Guess you didn't want it"
+decline_message = "You wanted it"
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://cyv6k08f6k5cl"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_nar8c"]
+
+[resource]
+script = ExtResource("1_nar8c")
+subject = "HELP WITH MATH"
+sender = "son"
+email_content = "DAD I need help with my math homework it is asking for what the answer to 479 / 5 i think it is 95.9 but i want to double check with you is my answer right?"
+accept_reputation_gain = -10
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

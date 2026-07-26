@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://dvicy84rxt04e"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_d0rr6"]
+
+[resource]
+script = ExtResource("1_d0rr6")
+subject = "Legal action against former employee"
+sender = "Legal Department"
+email_content = "Good Day C.E.O. recently we have found one of our employees has created a very successful piece of software that is making a lot of money. All employees including this one have signed invention assignment agreements stating that all inventions they make belong solely to the Company. Should we pursue legal action to establish ownership and get the revenue this invention has created?"
+accept_stock_percentage = 5.0
+accept_money_gain = -100000
+accept_reputation_gain = -10
+decline_reputation_gain = 5
+repeatable = true
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

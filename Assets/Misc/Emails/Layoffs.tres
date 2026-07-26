@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EmailEventData" format=3 uid="uid://ylykew2pvs0e"]
+
+[ext_resource type="Script" uid="uid://d1w11dqkuic3h" path="res://Source/Scripts/Game/Email/email_data.gd" id="1_5qadv"]
+
+[resource]
+script = ExtResource("1_5qadv")
+subject = "New round of Layoffs"
+sender = "Finance Department"
+email_content = "Hello C.E.O. after some recent estimates here in the finance department we believe that we can trim the fat of our Company and reduce overhead by 25%. New advancements in A.I. technology would allow us to layoff approximately 25% of employees while still maintaining full scale production. We just need your approval to go through with this."
+accept_stock_percentage = 25.0
+accept_reputation_gain = -10
+decline_stock_percentage = -5.0
+decline_reputation_gain = 10
+costs_per_second = -2000
+metadata/_custom_type_script = "uid://d1w11dqkuic3h"

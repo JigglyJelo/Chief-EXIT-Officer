@@ -6,11 +6,11 @@
 script = ExtResource("1_jj6yq")
 subject = "I need a swimming pool!"
 sender = "Naya <3"
-email_content = "Hello sir, for the upcoming pool party we plan on hosting; my pool has broken and I do not have funds between my child's horse back riding lessons and my $800 per week meals.  I am looking for a raise in order to pay for the pool repairs so the pool party can continue!  Please approve this request soon! Love Naya <3 "
+email_content = "Good day C.E.O. because of the Companies recent growth the board of directors are willing to approve a raise for the executives!"
 accept_stock_percentage = 0.05
 accept_money_gain = -1000
-accept_reputation_gain = 10
-decline_stock_percentage = -0.5
-decline_reputation_gain = -2
-costs_per_second = 1
+accept_reputation_gain = -10
+decline_stock_percentage = -0.05
+decline_reputation_gain = 10
+costs_per_second = 10000
 metadata/_custom_type_script = "uid://d1w11dqkuic3h"
