@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://igidoddw2c57" path="res://Source/Scenes/Windows/draggable_window.tscn" id="1_xvgi3"]
 [ext_resource type="Script" uid="uid://g2ug1144vrfi" path="res://Source/Scripts/Windows/credits_window.gd" id="2_b7bbl"]
 
+[sub_resource type="Theme" id="Theme_j6dh8"]
+
 [node name="DraggableWindow" unique_id=1119667702 instance=ExtResource("1_xvgi3")]
 custom_minimum_size = Vector2(638, 200)
 offset_right = -1282.0
@@ -48,6 +50,7 @@ autowrap_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 8
+theme = SubResource("Theme_j6dh8")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
 text = "abc"

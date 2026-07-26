@@ -13,6 +13,8 @@ config_version=5
 config/name="Chief. EXIT. Officer."
 run/main_scene="res://Source/Scenes/global.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/image="uid://c54cqd7lcwagn"
+config/icon="uid://but4l7voimjv4"
 
 [display]
 

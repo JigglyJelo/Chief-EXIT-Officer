@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://c6shhqvej5idf" path="res://Source/Scripts/Game/notifications.gd" id="4_3vbow"]
 [ext_resource type="PackedScene" uid="uid://bdb4n1ialhy13" path="res://Source/Scenes/Game/background.tscn" id="4_fpa02"]
 [ext_resource type="PackedScene" uid="uid://dygri6n83jbqn" path="res://Source/Scenes/notification_item.tscn" id="5_nyhw0"]
-[ext_resource type="Script" uid="uid://pfwo40powpqs" path="res://Source/Scripts/email_manager.gd" id="6_nyhw0"]
+[ext_resource type="Script" uid="uid://pfwo40powpqs" path="res://Source/Scripts/Game/Email/email_manager.gd" id="6_nyhw0"]
 
 [node name="GameScene" type="Node" unique_id=2093587990]
 script = ExtResource("1_fpa02")

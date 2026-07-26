@@ -12,19 +12,19 @@ const EMAIL_PATH: String = "res://Assets/Misc/Emails/"
 @export_group("Dynamic Difficulty (Logistic Curve)")
 
 # Timer Speed Settings
-@export var initial_spawn_interval: float = 15.0     # The slowest speed (starts here)
-@export var min_spawn_interval: float = 4.0          # The fastest speed (caps here)
+@export var initial_spawn_interval: float = 10    # The slowest speed (starts here)
+@export var min_spawn_interval: float = 2.0          # The fastest speed (caps here)
 @export var timer_steepness: float = 0.15            # How suddenly the speed ramps up (higher = sharper ramp)
-@export var timer_midpoint: int = 30                 # At what reply count the speed is exactly halfway between initial and min
+@export var timer_midpoint: int = 15              # At what reply count the speed is exactly halfway between initial and min
 
 # Burst Chance Settings
 @export var initial_reply_chance: float = 0.2        # The lowest chance (starts here)
 @export var max_reply_chance: float = 0.8            # The highest chance (caps here)
 @export var chance_steepness: float = 0.15           # How suddenly the chance ramps up
-@export var chance_midpoint: int = 30                # At what reply count the chance is exactly halfway
+@export var chance_midpoint: int = 15                # At what reply count the chance is exactly halfway
 
 const INBOX_SIZE: int = 8
-const MISSED_EMAIL_REP_LOSS: int = 3
+const MISSED_EMAIL_REP_LOSS: int = 5
 @export var steady_spawn_threshold: int = 5
 
 var event_list : Array[EmailEventData] = [] 
@@ -164,16 +164,18 @@ static func handle_email_completed(email: EmailEventData, accepted: bool) -> voi
 		instance.event_list.append(next_email)
 
 	var amount_to_spawn: int = 0
+	var current_size: int = instance.email_list.size()
 	
-	# --- NEW: Empty Inbox Logic ---
-	if instance.email_list.is_empty():
+	# 1. Calculate if we need to spawn new emails immediately
+	if current_size == 0:
 		amount_to_spawn = 1
-		# If the background timer is running, reset it so we don't get 
-		# a burst spawn AND a background spawn immediately after.
-		if not instance.steady_spawn_timer.is_stopped():
-			instance.steady_spawn_timer.start() 
-	elif randf() <= instance.current_reply_chance: 
+	elif current_size < (INBOX_SIZE * 0.75) and randf() <= instance.current_reply_chance: 
 		amount_to_spawn = randi_range(1, 3)
+
+	# 2. Reset the background timer if the inbox has 0 emails, or 4 or more
+	if current_size >= (INBOX_SIZE / 2) or current_size == 0:
+		if not instance.steady_spawn_timer.is_stopped():
+			instance.steady_spawn_timer.start()
 
 	instance.inbox_updated.emit()
 

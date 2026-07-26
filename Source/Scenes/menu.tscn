@@ -5,7 +5,7 @@
 [ext_resource type="Theme" uid="uid://bnmlsx3j1q3cq" path="res://Assets/Misc/Theme.tres" id="3_2pwif"]
 [ext_resource type="Texture2D" uid="uid://1dshh5ry2833" path="res://Assets/Images/Logo.png" id="4_n4ced"]
 [ext_resource type="Texture2D" uid="uid://m6vsg4s5iw6h" path="res://Assets/Misc/UI.png" id="5_pt2lf"]
-[ext_resource type="Script" uid="uid://beyk2tiemu7yw" path="res://Source/Scripts/menu_taskbar.gd" id="6_weo5w"]
+[ext_resource type="Script" uid="uid://beyk2tiemu7yw" path="res://Source/Scripts/Menus/menu_taskbar.gd" id="6_weo5w"]
 
 [sub_resource type="Gradient" id="Gradient_qauuv"]
 colors = PackedColorArray(0, 0, 1, 1, 1, 0, 1, 1)
@@ -13,6 +13,10 @@ colors = PackedColorArray(0, 0, 1, 1, 1, 0, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_je06m"]
 gradient = SubResource("Gradient_qauuv")
 fill_from = Vector2(0.057692308, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdps1"]
+atlas = ExtResource("5_pt2lf")
+region = Rect2(0, 320, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j6dh8"]
 atlas = ExtResource("5_pt2lf")
@@ -60,6 +64,7 @@ horizontal_alignment = 1
 
 [node name="PasswordEntry" type="LineEdit" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=1005542204]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 placeholder_text = "Enter Password Here"
@@ -103,6 +108,12 @@ grow_vertical = 2
 theme_override_constants/separation = 5
 alignment = 2
 
+[node name="CreditsButton" type="Button" parent="Taskbar/HBoxContainer" unique_id=1429013170]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TaskBarButton"
+icon = SubResource("AtlasTexture_hdps1")
+
 [node name="SettingsButton" type="Button" parent="Taskbar/HBoxContainer" unique_id=487716165]
 unique_name_in_owner = true
 layout_mode = 2
@@ -124,4 +135,5 @@ horizontal_alignment = 2
 [node name="Windows" type="Node" parent="." unique_id=730533090]
 
 [connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Start" to="MainMenu" method="_on_start_pressed"]
+[connection signal="pressed" from="Taskbar/HBoxContainer/CreditsButton" to="Taskbar" method="_on_credits_button_pressed"]
 [connection signal="pressed" from="Taskbar/HBoxContainer/SettingsButton" to="Taskbar" method="_on_settings_button_pressed"]

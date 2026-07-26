@@ -11,6 +11,8 @@ func _ready() -> void:
 	var os_name := OS.get_environment("USERNAME") if OS.get_name() == "Windows" \
 		else OS.get_environment("USER")
 	username_label.text = os_name if os_name != "" else "Player"
+	if username_label.text == "web_user":
+		username_label.text = "C.E.O."
 
 	password_entry.text = ""
 	password_entry.secret = true
