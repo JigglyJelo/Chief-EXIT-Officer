@@ -12,7 +12,7 @@
 
 
 
-**[Play on itch.io](https://jigglyjell0.itch.io/dont-die-now)**
+**[Play on itch.io](https://jigglyjello.itch.io/chief-exit-officer)**
 
 
 
