@@ -22,7 +22,7 @@
 
 ## Built With
 
-* **Engine:** [Godot 4.7.1](https://gdevelop.io/)
+* **Engine:** [Godot 4.7.1](https://godotengine.org/license/)
 
 
 
