@@ -33,7 +33,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 16
-text = "Game by JigglyJello & SonuTheNecro"
+text = "Game by JigglyJello & SonuTheNecro
+Open-Source at https://github.com/JigglyJelo/Chief-EXIT-Officer
+Code licensed under GPL-3.0-or-later
+Assets licensed under CC BY 4.0"
 horizontal_alignment = 1
 
 [node name="AttributionLabel" type="Label" parent="VBoxContainer/ContentArea/Control/ScrollContainer/VBoxContainer" index="1" unique_id=1523460615]
