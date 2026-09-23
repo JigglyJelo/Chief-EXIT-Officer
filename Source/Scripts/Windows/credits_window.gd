@@ -4,9 +4,11 @@ extends Control
 func _ready() -> void:
 	%AttributionLabel.text = FileAccess.get_file_as_string("res://Credits/ATTRIBUTIONS.txt")
 	%CodeLabel.text = "Additional open-source code used:\n" + FileAccess.get_file_as_string("res://Credits/Window_LICENSE.txt")
-	%GodotLabel.text = "Game made in Godot 4.7.1\n" + get_all_licenses_string()
+	%CodeLabel.text += "\nFont used Barlow-Black:\n" + FileAccess.get_file_as_string("res://Credits/OFL.txt")
+	var version: Dictionary = Engine.get_version_info()
+	%GodotLabel.text = "Game made in Godot %d.%d.%d\n" % [version.major, version.minor, version.patch] + get_all_licenses_string()
+	%GodotLabel.text += "\n Chief. EXIT. Officer. code license: GPL 3.0-or-later\n" + FileAccess.get_file_as_string("res://LICENSE")
 	%VersionLabel.text = "V" + str(ProjectSettings.get_setting("application/config/version")) + " "
-
 
 static func get_all_licenses_string() -> String:
 	var full_text: String = ""

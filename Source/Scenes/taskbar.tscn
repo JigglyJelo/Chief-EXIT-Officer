@@ -79,11 +79,13 @@ theme_override_constants/separation = 9
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1476414873]
 unique_name_in_owner = true
+texture_filter = 3
 layout_mode = 2
 theme_override_constants/separation = 5
 
 [node name="StartButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=487716165]
 unique_name_in_owner = true
+texture_filter = 3
 layout_mode = 2
 theme_type_variation = &"TaskBarButton"
 icon = SubResource("AtlasTexture_wr65w")

@@ -14,13 +14,17 @@ colors = PackedColorArray(0, 0, 1, 1, 1, 0, 1, 1)
 gradient = SubResource("Gradient_qauuv")
 fill_from = Vector2(0.057692308, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hdps1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_weo5w"]
 atlas = ExtResource("5_pt2lf")
-region = Rect2(0, 320, 64, 64)
+region = Rect2(64, 320, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j6dh8"]
 atlas = ExtResource("5_pt2lf")
 region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdps1"]
+atlas = ExtResource("5_pt2lf")
+region = Rect2(0, 320, 64, 64)
 
 [node name="MenuScene" type="Node" unique_id=204958597]
 
@@ -62,22 +66,6 @@ layout_mode = 2
 text = "C.E.O."
 horizontal_alignment = 1
 
-[node name="PasswordEntry" type="LineEdit" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=1005542204]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-placeholder_text = "Enter Password Here"
-
-[node name="ErrorMessageLabel" type="Label" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=1112422964]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(0.97095317, 0, 0.17917532, 1)
-theme_override_font_sizes/font_size = 16
-text = "Wrong Password! Try Again"
-horizontal_alignment = 1
-
 [node name="Start" type="Button" parent="MainMenu/CenterContainer/VBoxContainer" unique_id=1481811982]
 unique_name_in_owner = true
 self_modulate = Color(0, 1, 1, 1)
@@ -105,27 +93,36 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 5
-alignment = 2
 
-[node name="CreditsButton" type="Button" parent="Taskbar/HBoxContainer" unique_id=1429013170]
+[node name="ExitButton" type="Button" parent="Taskbar/HBoxContainer" unique_id=1653723431]
 unique_name_in_owner = true
+texture_filter = 1
 layout_mode = 2
 theme_type_variation = &"TaskBarButton"
-icon = SubResource("AtlasTexture_hdps1")
+icon = SubResource("AtlasTexture_weo5w")
 
 [node name="SettingsButton" type="Button" parent="Taskbar/HBoxContainer" unique_id=487716165]
 unique_name_in_owner = true
+texture_filter = 1
 layout_mode = 2
 theme_type_variation = &"TaskBarButton"
 icon = SubResource("AtlasTexture_j6dh8")
+
+[node name="CreditsButton" type="Button" parent="Taskbar/HBoxContainer" unique_id=1429013170]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_type_variation = &"TaskBarButton"
+icon = SubResource("AtlasTexture_hdps1")
 
 [node name="ClockLabel" type="Label" parent="Taskbar" unique_id=1266846179]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
+offset_left = 1759.0
 offset_top = -19.5
-offset_right = 156.0
+offset_right = 1915.0
 offset_bottom = 19.5
 grow_vertical = 2
 text = "12:00 PM"
@@ -134,5 +131,6 @@ horizontal_alignment = 2
 [node name="Windows" type="Node" parent="." unique_id=730533090]
 
 [connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Start" to="MainMenu" method="_on_start_pressed"]
-[connection signal="pressed" from="Taskbar/HBoxContainer/CreditsButton" to="Taskbar" method="_on_credits_button_pressed"]
+[connection signal="pressed" from="Taskbar/HBoxContainer/ExitButton" to="Taskbar" method="_on_exit_button_pressed"]
 [connection signal="pressed" from="Taskbar/HBoxContainer/SettingsButton" to="Taskbar" method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Taskbar/HBoxContainer/CreditsButton" to="Taskbar" method="_on_credits_button_pressed"]

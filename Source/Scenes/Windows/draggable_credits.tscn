@@ -29,6 +29,7 @@ size_flags_vertical = 3
 mouse_filter = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/ContentArea/Control/ScrollContainer/VBoxContainer" index="0" unique_id=1204680361]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
@@ -41,7 +42,7 @@ horizontal_alignment = 1
 
 [node name="AttributionLabel" type="Label" parent="VBoxContainer/ContentArea/Control/ScrollContainer/VBoxContainer" index="1" unique_id=1523460615]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(-1, 200)
+custom_minimum_size = Vector2(600, 20)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -53,6 +54,7 @@ autowrap_mode = 3
 
 [node name="CodeLabel" type="Label" parent="VBoxContainer/ContentArea/Control/ScrollContainer/VBoxContainer" index="2" unique_id=1221189128]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 20)
 layout_mode = 2
 size_flags_vertical = 8
 theme = SubResource("Theme_j6dh8")
@@ -65,6 +67,7 @@ autowrap_mode = 2
 
 [node name="GodotLabel" type="Label" parent="VBoxContainer/ContentArea/Control/ScrollContainer/VBoxContainer" index="3" unique_id=847674162]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 20)
 layout_mode = 2
 size_flags_vertical = 8
 theme = SubResource("Theme_j6dh8")
@@ -77,6 +80,7 @@ autowrap_mode = 2
 
 [node name="VersionLabel" type="Label" parent="VBoxContainer/ContentArea/Control/ScrollContainer/VBoxContainer" index="4" unique_id=836397308]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_colors/font_color = Color(0, 0, 0, 1)

@@ -5,6 +5,11 @@ extends Panel
 func _process(_delta: float) -> void:
 	if clock_label.text != Taskbar.get_12_hour_time():
 		clock_label.text = Taskbar.get_12_hour_time()
+	if OS.has_feature("web"):
+		%ExitButton.queue_free()
+
+func _on_exit_button_pressed() -> void:
+	_spawn_window("res://Source/Scenes/Windows/sign_out_window.tscn")
 
 func _on_credits_button_pressed() -> void:
 	_spawn_window("res://Source/Scenes/Windows/draggable_credits.tscn")
